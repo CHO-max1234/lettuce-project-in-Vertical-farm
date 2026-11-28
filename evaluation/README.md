@@ -1,45 +1,20 @@
-# Table calculations from saved results
+# Table reproduction
 
-`code/` recalculates available numerical summaries using the supplied files in
-`data/`. Paths are repository-relative. These scripts require NumPy and pandas
-from the repository-root `requirements.txt`; they do not run training or new
-image/model inference.
+The editable Word tables and their calculation or implementation sources are listed in the [table index](Index.md).
 
-## Run
-
-From this directory, choose a new output directory:
+From the repository root, run the scripts with NumPy and pandas. CatBoost 1.2.10 is used for the optional E05 checkpoint replay. Use a fresh output directory for each verification run.
 
 ```text
-python "code/Table_09.py" --output-dir "outputs/Table_09"
+python "evaluation/codes/reproduce_mva.py" --output-dir outputs/tables --replay-models
+python "evaluation/codes/Table 3.py" --output-dir outputs/tables
+python "evaluation/codes/Table 9.py" --output-dir outputs/tables
+python "evaluation/codes/Table S1.py" --output-dir outputs/tables
 ```
 
-The same form applies to the other `Table_*.py` scripts. Tables 3, 8, 9 and S4
-accept `--data-dir`; Tables 4-7 accept `--input` to use another compatible CSV.
-Use `--help` for the individual options. Outputs include calculated summaries
-and source hashes; unavailable values remain unavailable.
+The first command writes the ten metric tables. A numbered script for any of those ten tables writes its individual CSV. The three standalone scripts each write a comparison CSV and a verification JSON.
 
-| Scripts | Available calculation |
-| --- | --- |
-| `Table_03.py` | Saved preprocessing inventories and matched-observation counts |
-| `Table_04.py` | Stage-classification metrics from saved predictions |
-| `Table_05.py` | A-step weight-prediction metrics |
-| `Table_06.py` | Baseline and fusion weight-prediction metrics |
-| `Table_07.py` | Fixed stage/weight harvest-rule calculations |
-| `Table_08.py` | Retained example cases, area history and growth QC |
-| `Table_09.py` | External-cycle metrics and fixed-rule calculations |
-| `Table_S04.py` | Retained segmentation training logs and configuration metadata |
+Table 9 uses the original saved predictions and growth histories for the four illustrative images. Table 10 uses single-frame slot decisions and separately tabulated daily-area counts. Table 11 uses saved E05 Blend predictions and archived heading-stage records. The Cycle 1 heading-stage result is reported from the reference classifier's evaluation receipt. Cycle 2 and Cycle 3 macro-F1 are recalculated from their saved observations.
 
-## Interpretation and limits
+The segmentation checks use saved validation logs and training configurations. Table 1 summarizes the manuscript's environmental records. Tables S2–S6 describe definitions and settings and link to their implementation or experiment records.
 
-Metrics from saved predictions are distinct from new inference results. Changes
-to data, missing predictors, preprocessing or the evaluation cohort can change
-them. Original training, image-based segmentation evaluation, sampling decisions
-and manual case selection are not repeated by these scripts. Archived logs and
-case summaries support only the quantities retained in the included data; some
-manuscript entries cannot be independently reconstructed from these files.
-
-Tables without a numerical script are not regenerated here. Cycle-4 harvest
-calculations apply the fixed rule to saved predictions and are separate from
-the cycle-4 CNN/A/C pipeline, which does not run D-step. Research cycles 2/3/4
-correspond to manuscript cycles 1/2/3. Keep the declared target/history separation
-and unavailable-row handling when interpreting the calculated metrics.
+The original experiment scripts under `codes/research` document the source workflows and use the archives specified in their path settings.

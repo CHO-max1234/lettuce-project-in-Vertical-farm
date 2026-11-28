@@ -1,0 +1,387 @@
+{
+  "complete": true,
+  "finished_at": "2026-11-27T22:57:50.910416+09:00",
+  "thresholds": {
+    "p4_min": 0.3,
+    "predicted_weight_min_g": 120
+  },
+  "references": "Manually assigned Stage 4 and measured fresh weight >= 120 g",
+  "feature_counts": {
+    "stacking": 303,
+    "residual": 302
+  },
+  "seed_ids": [
+    260725,
+    260726,
+    260727
+  ],
+  "model_fits_this_run": 0,
+  "prediction_seconds": 0.08438230003230274,
+  "elapsed_seconds": 0.39181549998465925,
+  "cycles": {
+    "Cycle 1": {
+      "target": 268,
+      "valid": 268,
+      "reference_eligible": 51,
+      "heading_stage": {
+        "macro_f1": 0.782,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 668,
+        "source": "Original Table 9"
+      },
+      "observed_environment_per_column": {
+        "capped_gdd_cum": 258,
+        "capped_gdd_day": 258,
+        "past_7d_capped_gdd_sum": 258,
+        "heat_hours_28_ratio": 258,
+        "heat_degree_hours_28": 258,
+        "vpd_hours_ratio_1_8": 258,
+        "vpd_degree_hours_1_8": 258,
+        "hot_dry_load_28_1_8": 258,
+        "past_7d_hot_dry_load_sum": 258,
+        "daily_average_ec": 258,
+        "water_air_gap_day": 258,
+        "water_air_gap_day_abs": 258
+      },
+      "image_based": {
+        "n": 268,
+        "mae": 16.64049275450742,
+        "rmse": 24.000776045363654,
+        "r2": 0.7471657458391928
+      },
+      "previous": {
+        "regression": {
+          "n": 268,
+          "mae": 13.569475370090453,
+          "rmse": 19.318642435369416,
+          "r2": 0.8361907010358983
+        },
+        "harvest": {
+          "tp": 37,
+          "fp": 14,
+          "fn": 14,
+          "tn": 203,
+          "eligible": 51,
+          "f1": 0.7254901960784313,
+          "recall": 0.7254901960784313
+        }
+      },
+      "e5": {
+        "regression": {
+          "n": 268,
+          "mae": 13.530562026138952,
+          "rmse": 19.251480381420677,
+          "r2": 0.8373277006941511
+        },
+        "harvest": {
+          "tp": 36,
+          "fp": 14,
+          "fn": 15,
+          "tn": 203,
+          "eligible": 51,
+          "f1": 0.7128712871287128,
+          "recall": 0.7058823529411765
+        }
+      },
+      "changed_harvest_sample_ids": [
+        "211"
+      ],
+      "excluded_sample_ids": []
+    },
+    "Cycle 2": {
+      "target": 32,
+      "valid": 31,
+      "reference_eligible": 3,
+      "heading_stage": {
+        "macro_f1": 0.5216908212560386,
+        "labels": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 31
+      },
+      "observed_environment_per_column": {
+        "capped_gdd_cum": 0,
+        "capped_gdd_day": 0,
+        "past_7d_capped_gdd_sum": 0,
+        "heat_hours_28_ratio": 0,
+        "heat_degree_hours_28": 0,
+        "vpd_hours_ratio_1_8": 0,
+        "vpd_degree_hours_1_8": 0,
+        "hot_dry_load_28_1_8": 0,
+        "past_7d_hot_dry_load_sum": 0,
+        "daily_average_ec": 0,
+        "water_air_gap_day": 0,
+        "water_air_gap_day_abs": 0
+      },
+      "image_based": {
+        "n": 31,
+        "mae": 19.436800655241935,
+        "rmse": 26.88013728812676,
+        "r2": 0.8168706581132639
+      },
+      "previous": {
+        "regression": {
+          "n": 31,
+          "mae": 22.453080953414645,
+          "rmse": 32.043453588509436,
+          "r2": 0.7397602670835941
+        },
+        "harvest": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "tn": 28,
+          "eligible": 3,
+          "f1": 0.0,
+          "recall": 0.0
+        }
+      },
+      "e5": {
+        "regression": {
+          "n": 31,
+          "mae": 22.34227320813104,
+          "rmse": 32.30154320421619,
+          "r2": 0.7355512539181632
+        },
+        "harvest": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "tn": 28,
+          "eligible": 3,
+          "f1": 0.0,
+          "recall": 0.0
+        }
+      },
+      "changed_harvest_sample_ids": [],
+      "excluded_sample_ids": [
+        "bed08_260521_b4"
+      ]
+    },
+    "Cycle 3": {
+      "target": 89,
+      "valid": 85,
+      "reference_eligible": 0,
+      "heading_stage": {
+        "macro_f1": 0.6620043883554848,
+        "labels": [
+          0,
+          1,
+          2
+        ],
+        "n": 85
+      },
+      "observed_environment_per_column": {
+        "capped_gdd_cum": 85,
+        "capped_gdd_day": 85,
+        "past_7d_capped_gdd_sum": 85,
+        "heat_hours_28_ratio": 85,
+        "heat_degree_hours_28": 85,
+        "vpd_hours_ratio_1_8": 85,
+        "vpd_degree_hours_1_8": 85,
+        "hot_dry_load_28_1_8": 85,
+        "past_7d_hot_dry_load_sum": 85,
+        "daily_average_ec": 85,
+        "water_air_gap_day": 0,
+        "water_air_gap_day_abs": 0
+      },
+      "image_based": {
+        "n": 85,
+        "mae": 23.265455824908088,
+        "rmse": 29.636769435941414,
+        "r2": -1.4105273200796722
+      },
+      "previous": {
+        "regression": {
+          "n": 85,
+          "mae": 14.283212928595006,
+          "rmse": 18.166180738742504,
+          "r2": 0.09431412100322911
+        },
+        "harvest": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 85,
+          "eligible": 0,
+          "f1": null,
+          "recall": null
+        }
+      },
+      "e5": {
+        "regression": {
+          "n": 85,
+          "mae": 13.287407060439994,
+          "rmse": 17.113072942906467,
+          "r2": 0.19627710855163072
+        },
+        "harvest": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 85,
+          "eligible": 0,
+          "f1": null,
+          "recall": null
+        }
+      },
+      "changed_harvest_sample_ids": [],
+      "excluded_sample_ids": [
+        "S005",
+        "S013",
+        "S029",
+        "S096"
+      ]
+    }
+  },
+  "environment_policy": {
+    "Cycle 2": "All 12 fields missing under the original Cycle 2 sensor-data policy.",
+    "Cycle 3": "E5 formulas applied to archived hourly and daily measurements. Both daytime water–air fields missing."
+  },
+  "sources": {
+    "c2_eval": {
+      "path": "개체별결과.csv",
+      "sha256": "41266a70d1306ff0dcb0d0e74e897559adcee3ab7e935ef910fea9ab0b9f1818"
+    },
+    "c2_features": {
+      "path": "02_C_step_model_features.csv",
+      "sha256": "d3772f3be78ea443837ccff344c5c7c54ad21fbee72494102a5b484a08bd1a94"
+    },
+    "c2_predictions": {
+      "path": "01_C_step_predictions.csv",
+      "sha256": "0a918d377bcd7df2a062f5c1dc7ffa779032f0b9af48e55ae6cb8e60e74f8722"
+    },
+    "c2_probabilities": {
+      "path": "stage_probabilities.npy",
+      "sha256": "b5e831b12ef0d914f91d5911a48404bd90b2a383bde9d0e31384bfccec439370"
+    },
+    "c2_receipt": {
+      "path": "completion.json",
+      "sha256": "a7e1cb8a6354063289b94bd2360c0f931121be0410d6af8eee987cdfed2fdf9c"
+    },
+    "c3_eval": {
+      "path": "01_current89_A_C_comparison.csv",
+      "sha256": "bfc269906cc38e6b8f61aae4e299a984963d959826b451eaa1665531856a0bec"
+    },
+    "c3_features": {
+      "path": "02_C_step_model_features.csv",
+      "sha256": "60767f21037402e0cd16fbd883badcf812a65214d02b54912647d27358079f86"
+    },
+    "c3_predictions": {
+      "path": "01_C_step_predictions.csv",
+      "sha256": "b0ba09153fe335fbe12ef1a9c1503fd49df7f7ba542434fced7452b2f673084f"
+    },
+    "c3_probabilities": {
+      "path": "stage_probabilities.npy",
+      "sha256": "4ee8175831c0b4c77c599faf4178149f74073fa86547b043bb7b4260e74c7318"
+    },
+    "c3_receipt": {
+      "path": "completion.json",
+      "sha256": "f7ac55a550d5861352474e2e169f1e6ec2c6df5b28b84d4c053438f947085a74"
+    },
+    "c2_decisions": {
+      "path": "04_개체별판정_32개체.csv",
+      "sha256": "9c463d031709d4c9f02a61f3edf8bceaed8bac7d17351b80f114f5c29418a493"
+    },
+    "c3_hourly": {
+      "path": "02_environment_hourly_audit.csv",
+      "sha256": "70fafb20e0f598c04f8dfc853becfe3b10b71d41bfc5c462f1691d3955fab04f"
+    },
+    "c3_daily": {
+      "path": "03_environment_daily_base_Cstep.csv",
+      "sha256": "88b28333878bcab6c7ba78e2eabf0e013dffb02835f2025d095238795fe910c8"
+    },
+    "e5_code": {
+      "path": "01_run_E5.py",
+      "sha256": "5cd1e8d2d83e75b2e9d7b514739095e54dc7eb5233893b074ae586d41749c9ab"
+    },
+    "e5_receipt": {
+      "path": "E5_실행기록.json",
+      "sha256": "9398aeb398e49aa6c9f0f31e5bfbda968dbdee5847a0c3f6cb763065d2fa547d"
+    },
+    "e5_predictions": {
+      "path": "E5_행별예측.csv",
+      "sha256": "a003f009c8d2c7d437c016d8c6fb645b8d95ecab415e53610612846d31f25faa"
+    },
+    "e5_design": {
+      "path": "E5_학습입력.npz",
+      "sha256": "dcb3790376da673ac848972633616a7681299b4bddc80b7e441d0a5adaf64b37"
+    },
+    "harvest_contract": {
+      "path": "input_contract.json",
+      "sha256": "b67b7fcc27cd3057fad6980687b98d0c0953853c74af512d950748592ff06a63"
+    },
+    "harvest_selection": {
+      "path": "selection_before_test.json",
+      "sha256": "b5959f46c3a860d283fc911f31df0c75a683e9d845f93fcfa60e0bd7274592e6"
+    },
+    "c1_harvest": {
+      "path": "D_step_predictions_1288.csv",
+      "sha256": "97fc6d7a35c1ef4eecd7a2036784dbef4e1f94d173ec4439998287a38dc2bd9f"
+    },
+    "stacking_260725_checkpoint": {
+      "path": "stacking_260725.cbm",
+      "sha256": "165714ae88fa132b574ff22bf65523ff1100652fe7078901509f593eb3b15209"
+    },
+    "stacking_260725_checkpoint_receipt": {
+      "path": "stacking_260725.json",
+      "sha256": "f2e68c7cc1258af0cbd89dc5225f11b8ec69895163077c85fb7fe9679cb327d8"
+    },
+    "stacking_260726_checkpoint": {
+      "path": "stacking_260726.cbm",
+      "sha256": "b9109a0c4d3402c2247efb4104e7e5c820b92bbe42e2705972a1e3654a587561"
+    },
+    "stacking_260726_checkpoint_receipt": {
+      "path": "stacking_260726.json",
+      "sha256": "c7c30b7cbd07d33b673632f1272b7a8ba771ade7dc22381ade2a14e6eea7f046"
+    },
+    "stacking_260727_checkpoint": {
+      "path": "stacking_260727.cbm",
+      "sha256": "a9672366e11a7706ebb2eeaa636d6fe61f8dad0b258207e43df1778dd5b9c103"
+    },
+    "stacking_260727_checkpoint_receipt": {
+      "path": "stacking_260727.json",
+      "sha256": "a413c4f5eb01422fdc8cf6f2c93504f068e2cb650e309b5bc6fc43568d62ad43"
+    },
+    "residual_260725_checkpoint": {
+      "path": "residual_260725.cbm",
+      "sha256": "c16d0f8efbcd874af998a256b73e7a707e4f873890bc2ce620fd758d74f18615"
+    },
+    "residual_260725_checkpoint_receipt": {
+      "path": "residual_260725.json",
+      "sha256": "d1f438ffd991a4f2e50281c7d9196fa69bd4c52583130f02e765ba30d7f1aedc"
+    },
+    "residual_260726_checkpoint": {
+      "path": "residual_260726.cbm",
+      "sha256": "a0fb1545cacafce0b96216bf97d0fbc063ed84de84adade97149714277954c37"
+    },
+    "residual_260726_checkpoint_receipt": {
+      "path": "residual_260726.json",
+      "sha256": "9e1debb635d91c19922c1da50e7cd86e56658ceb707574f43afcc4a58e97d378"
+    },
+    "residual_260727_checkpoint": {
+      "path": "residual_260727.cbm",
+      "sha256": "063198ffa61dcd19e058b7a6813fbc683b2dcb25a2f31ec21657fe3aeb34424c"
+    },
+    "residual_260727_checkpoint_receipt": {
+      "path": "residual_260727.json",
+      "sha256": "f5df9a21e67737caefdea748c7a6b46bde5db792f7227f84746aa45f35a84a66"
+    }
+  },
+  "script_sha256": "4e0fa66996b3e4c97d3d3105c939e0090130cc78f6c6138f58f31ae051d1c963",
+  "predictions": {
+    "path": "3.6_행별예측.csv",
+    "sha256": "7b12fa3be7b0a3fe60de7afa848245ebdd782afd7f753cf1637f2982153ef501",
+    "rows": 389
+  }
+}

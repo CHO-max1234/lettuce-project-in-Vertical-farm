@@ -1,0 +1,898 @@
+{
+  "cam1": {
+    "name": "bed45_20260504_021630_cam1_rf.jpg",
+    "raw_path": "bed45_20260504_021630_cam1_rf.jpg",
+    "raw_sha256": "ba49dfce35d74a6c64e313af3a978873846ce18cc40df50bfde1a9093f9f53de",
+    "final_roi": "D:\\Googledrive\\newfolder\\양상추사진\\양상추_테라웨이브\\RGB_윗면\\2. ROI_BOX\\2작기\\0. ROI CROP\\ver2_cam1\\260504\\bed45_20260504_021630_cam1_rf.jpg",
+    "final_roi_registration": {
+      "matches": 785,
+      "inliers": 780,
+      "median_inlier_residual_px": 0.094,
+      "scale": 0.99999,
+      "tx_px": 5.018,
+      "ty_px": 430.006
+    },
+    "final_box": [
+      [
+        5.02,
+        430.01
+      ],
+      [
+        2392.99,
+        430.0
+      ],
+      [
+        2393.0,
+        1055.99
+      ],
+      [
+        5.02,
+        1056.0
+      ]
+    ],
+    "final": {
+      "t5": {
+        "prior": [
+          80.05,
+          599.02
+        ],
+        "seg": [
+          55.33,
+          694.2
+        ],
+        "visibility": "VISIBLE",
+        "legacy": "t3",
+        "seg_status": "SEG_ASSIGNED"
+      },
+      "b5": {
+        "prior": [
+          80.05,
+          908.89
+        ],
+        "seg": [
+          45.19,
+          888.74
+        ],
+        "visibility": "VISIBLE",
+        "legacy": "b3",
+        "seg_status": "SEG_ASSIGNED"
+      },
+      "t6": {
+        "prior": [
+          364.59,
+          599.02
+        ],
+        "seg": null,
+        "visibility": "UNKNOWN",
+        "legacy": "t4",
+        "seg_status": "NO_SEG_PRIOR_CELL"
+      },
+      "b6": {
+        "prior": [
+          364.59,
+          900.17
+        ],
+        "seg": [
+          403.51,
+          908.66
+        ],
+        "visibility": "VISIBLE",
+        "legacy": "b4",
+        "seg_status": "SEG_ASSIGNED"
+      },
+      "t7": {
+        "prior": [
+          649.13,
+          599.02
+        ],
+        "seg": null,
+        "visibility": "UNKNOWN",
+        "legacy": "t5",
+        "seg_status": "NO_SEG_PRIOR_CELL"
+      },
+      "b7": {
+        "prior": [
+          649.13,
+          891.45
+        ],
+        "seg": [
+          634.39,
+          891.9
+        ],
+        "visibility": "VISIBLE",
+        "legacy": "b5",
+        "seg_status": "SEG_ASSIGNED"
+      },
+      "t8": {
+        "prior": [
+          933.66,
+          599.02
+        ],
+        "seg": null,
+        "visibility": "UNKNOWN",
+        "legacy": "t6",
+        "seg_status": "NO_SEG_PRIOR_CELL"
+      },
+      "b8": {
+        "prior": [
+          933.66,
+          882.73
+        ],
+        "seg": [
+          918.93,
+          877.94
+        ],
+        "visibility": "VISIBLE",
+        "legacy": "b6",
+        "seg_status": "SEG_ASSIGNED"
+      },
+      "t9": {
+        "prior": [
+          1218.2,
+          599.02
+        ],
+        "seg": null,
+        "visibility": "UNKNOWN",
+        "legacy": "t7",
+        "seg_status": "NO_SEG_PRIOR_CELL"
+      },
+      "b9": {
+        "prior": [
+          1218.2,
+          874.01
+        ],
+        "seg": [
+          1240.57,
+          866.51
+        ],
+        "visibility": "VISIBLE",
+        "legacy": "b7",
+        "seg_status": "SEG_ASSIGNED"
+      },
+      "t10": {
+        "prior": [
+          1502.73,
+          599.02
+        ],
+        "seg": null,
+        "visibility": "UNKNOWN",
+        "legacy": "t8",
+        "seg_status": "NO_SEG_PRIOR_CELL"
+      },
+      "b10": {
+        "prior": [
+          1502.73,
+          865.3
+        ],
+        "seg": [
+          1558.85,
+          866.79
+        ],
+        "visibility": "VISIBLE",
+        "legacy": "b8",
+        "seg_status": "SEG_ASSIGNED"
+      },
+      "t11": {
+        "prior": [
+          1787.27,
+          599.02
+        ],
+        "seg": null,
+        "visibility": "OCCLUDED",
+        "legacy": "t9",
+        "seg_status": "NO_SEG_PRIOR_CELL"
+      },
+      "b11": {
+        "prior": [
+          1787.27,
+          856.58
+        ],
+        "seg": null,
+        "visibility": "OCCLUDED",
+        "legacy": "b9",
+        "seg_status": "NO_SEG_PRIOR_CELL"
+      },
+      "t12": {
+        "prior": [
+          2071.81,
+          599.02
+        ],
+        "seg": null,
+        "visibility": "OCCLUDED",
+        "legacy": "t10",
+        "seg_status": "NO_SEG_PRIOR_CELL"
+      },
+      "b12": {
+        "prior": [
+          2071.81,
+          847.86
+        ],
+        "seg": null,
+        "visibility": "OCCLUDED",
+        "legacy": "b10",
+        "seg_status": "NO_SEG_PRIOR_CELL"
+      }
+    },
+    "final_status": "OK",
+    "final_details": {
+      "map_status": "CAM1_SLOT_MAP_OK",
+      "qc_flags": [
+        "OTHER_BED_EVIDENCE_REJECTED"
+      ],
+      "slot_count": 20,
+      "unexported_slot_count": 4
+    },
+    "old": {
+      "archive": "D:\\Googledrive\\newfolder\\양상추사진\\양상추_테라웨이브\\RGB_윗면\\3. ROI_LETTUCE\\2작기\\ver1_cam1.zip",
+      "assignment_member": "ver1_cam1/0. assignment_all.csv",
+      "crop_member": "ver1_cam1/0. crop_save_results.csv",
+      "crop_registrations": [
+        {
+          "crop": "ver1_cam1/royal_crop_match/bed45_20260504_021630_cam1_rf_b7.png",
+          "origin": [
+            353.07,
+            460.47
+          ],
+          "matches": 29,
+          "inliers": 28,
+          "median_inlier_residual_px": 0.147,
+          "scale": 1.000784,
+          "tx_px": 1356.827,
+          "ty_px": 676.767
+        },
+        {
+          "crop": "ver1_cam1/royal_crop_match/bed45_20260504_021630_cam1_rf_b6.png",
+          "origin": [
+            353.95,
+            460.86
+          ],
+          "matches": 29,
+          "inliers": 28,
+          "median_inlier_residual_px": 0.105,
+          "scale": 1.000133,
+          "tx_px": 1047.016,
+          "ty_px": 672.961
+        }
+      ],
+      "legacy_roi_origin": [
+        353.51,
+        460.665
+      ],
+      "slots": {
+        "t8": {
+          "prior": [
+            1802.95,
+            574.56
+          ],
+          "seg": null
+        },
+        "t7": {
+          "prior": [
+            1552.53,
+            584.11
+          ],
+          "seg": null
+        },
+        "t6": {
+          "prior": [
+            1302.1,
+            593.66
+          ],
+          "seg": [
+            1232.18,
+            606.7
+          ]
+        },
+        "t5": {
+          "prior": [
+            1051.67,
+            603.21
+          ],
+          "seg": [
+            936.03,
+            609.15
+          ]
+        },
+        "t4": {
+          "prior": [
+            801.25,
+            612.76
+          ],
+          "seg": null
+        },
+        "t3": {
+          "prior": [
+            550.82,
+            622.31
+          ],
+          "seg": null
+        },
+        "t2": {
+          "prior": [
+            300.39,
+            631.85
+          ],
+          "seg": null
+        },
+        "b8": {
+          "prior": [
+            1802.95,
+            839.12
+          ],
+          "seg": null
+        },
+        "b7": {
+          "prior": [
+            1552.53,
+            848.67
+          ],
+          "seg": [
+            1562.21,
+            862.04
+          ]
+        },
+        "b6": {
+          "prior": [
+            1302.1,
+            858.22
+          ],
+          "seg": [
+            1233.24,
+            854.63
+          ]
+        },
+        "b5": {
+          "prior": [
+            1051.67,
+            867.77
+          ],
+          "seg": null
+        },
+        "b4": {
+          "prior": [
+            801.25,
+            877.32
+          ],
+          "seg": [
+            918.33,
+            875.96
+          ]
+        },
+        "b3": {
+          "prior": [
+            550.82,
+            886.86
+          ],
+          "seg": [
+            630.05,
+            889.74
+          ]
+        },
+        "b2": {
+          "prior": [
+            300.39,
+            896.41
+          ],
+          "seg": [
+            423.81,
+            898.49
+          ]
+        }
+      },
+      "endpoint": [
+        [
+          1802.95,
+          574.56
+        ],
+        [
+          1802.95,
+          839.12
+        ]
+      ]
+    }
+  },
+  "cam2": {
+    "name": "bed45_20260411_104654_cam2_rf.jpg",
+    "raw_path": "bed45_20260411_104654_cam2_rf.jpg",
+    "raw_sha256": "1d8a835d00e6234d95653f3e807b227e7c118c80950817c518483d96a1a22f24",
+    "final_roi": "D:\\Googledrive\\newfolder\\양상추사진\\양상추_테라웨이브\\RGB_정면\\2. ROI_BOX\\2작기\\0. ROI BOX 원본\\ver2_cam2\\260411\\bed45_20260411_104654_cam2_rf.jpg",
+    "final_roi_registration": {
+      "matches": 277,
+      "inliers": 268,
+      "median_inlier_residual_px": 0.171,
+      "scale": 0.999948,
+      "tx_px": 35.04,
+      "ty_px": 986.945
+    },
+    "final_box": [
+      [
+        35.04,
+        986.95
+      ],
+      [
+        2473.91,
+        987.03
+      ],
+      [
+        2473.9,
+        1370.01
+      ],
+      [
+        35.03,
+        1369.93
+      ]
+    ],
+    "final": {
+      "t1": {
+        "prior": [
+          146.72,
+          1150.0
+        ],
+        "seg": null,
+        "visibility": "",
+        "legacy": "",
+        "seg_status": "NO_SEG_PRIOR"
+      },
+      "b1": {
+        "prior": [
+          52.92,
+          1284.51
+        ],
+        "seg": null,
+        "visibility": "",
+        "legacy": "",
+        "seg_status": "NO_SEG_PRIOR"
+      },
+      "t2": {
+        "prior": [
+          367.17,
+          1150.0
+        ],
+        "seg": null,
+        "visibility": "",
+        "legacy": "",
+        "seg_status": "NO_SEG_PRIOR"
+      },
+      "b2": {
+        "prior": [
+          257.86,
+          1284.51
+        ],
+        "seg": null,
+        "visibility": "",
+        "legacy": "",
+        "seg_status": "NO_SEG_PRIOR"
+      },
+      "t3": {
+        "prior": [
+          604.96,
+          1148.24
+        ],
+        "seg": [
+          611.12,
+          1129.74
+        ],
+        "visibility": "",
+        "legacy": "",
+        "seg_status": "SEG_ASSIGNED"
+      },
+      "b3": {
+        "prior": [
+          523.85,
+          1282.72
+        ],
+        "seg": [
+          540.12,
+          1269.38
+        ],
+        "visibility": "",
+        "legacy": "",
+        "seg_status": "SEG_ASSIGNED"
+      },
+      "t4": {
+        "prior": [
+          832.56,
+          1146.55
+        ],
+        "seg": null,
+        "visibility": "",
+        "legacy": "",
+        "seg_status": "NO_SEG_PRIOR"
+      },
+      "b4": {
+        "prior": [
+          787.14,
+          1280.95
+        ],
+        "seg": [
+          797.23,
+          1264.37
+        ],
+        "visibility": "",
+        "legacy": "",
+        "seg_status": "SEG_ASSIGNED"
+      },
+      "t5": {
+        "prior": [
+          1058.35,
+          1144.88
+        ],
+        "seg": [
+          1076.13,
+          1099.13
+        ],
+        "visibility": "",
+        "legacy": "",
+        "seg_status": "SEG_ASSIGNED"
+      },
+      "b5": {
+        "prior": [
+          1039.34,
+          1279.25
+        ],
+        "seg": [
+          1060.79,
+          1259.15
+        ],
+        "visibility": "",
+        "legacy": "",
+        "seg_status": "SEG_ASSIGNED"
+      },
+      "t6": {
+        "prior": [
+          1284.74,
+          1143.2
+        ],
+        "seg": [
+          1310.44,
+          1092.27
+        ],
+        "visibility": "",
+        "legacy": "",
+        "seg_status": "SEG_ASSIGNED"
+      },
+      "b6": {
+        "prior": [
+          1287.73,
+          1277.58
+        ],
+        "seg": [
+          1322.15,
+          1267.18
+        ],
+        "visibility": "",
+        "legacy": "",
+        "seg_status": "SEG_ASSIGNED"
+      },
+      "t7": {
+        "prior": [
+          1510.23,
+          1141.53
+        ],
+        "seg": null,
+        "visibility": "",
+        "legacy": "",
+        "seg_status": "NO_SEG_PRIOR"
+      },
+      "b7": {
+        "prior": [
+          1533.02,
+          1275.93
+        ],
+        "seg": [
+          1567.01,
+          1271.64
+        ],
+        "visibility": "",
+        "legacy": "",
+        "seg_status": "SEG_ASSIGNED"
+      },
+      "t8": {
+        "prior": [
+          1735.22,
+          1139.86
+        ],
+        "seg": null,
+        "visibility": "",
+        "legacy": "",
+        "seg_status": "NO_SEG_PRIOR"
+      },
+      "b8": {
+        "prior": [
+          1784.41,
+          1274.23
+        ],
+        "seg": [
+          1822.1,
+          1247.69
+        ],
+        "visibility": "",
+        "legacy": "",
+        "seg_status": "SEG_ASSIGNED"
+      },
+      "t9": {
+        "prior": [
+          1957.72,
+          1138.21
+        ],
+        "seg": null,
+        "visibility": "",
+        "legacy": "",
+        "seg_status": "NO_SEG_PRIOR"
+      },
+      "b9": {
+        "prior": [
+          2040.6,
+          1272.51
+        ],
+        "seg": [
+          2073.97,
+          1235.01
+        ],
+        "visibility": "",
+        "legacy": "",
+        "seg_status": "SEG_ASSIGNED"
+      },
+      "t10": {
+        "prior": [
+          2189.21,
+          1136.49
+        ],
+        "seg": null,
+        "visibility": "",
+        "legacy": "",
+        "seg_status": "NO_SEG_PRIOR"
+      },
+      "b10": {
+        "prior": [
+          2296.89,
+          1270.78
+        ],
+        "seg": [
+          2323.36,
+          1254.75
+        ],
+        "visibility": "",
+        "legacy": "",
+        "seg_status": "SEG_ASSIGNED"
+      },
+      "t11": {
+        "prior": [
+          2417.7,
+          1134.8
+        ],
+        "seg": null,
+        "visibility": "",
+        "legacy": "",
+        "seg_status": "NO_SEG_PRIOR"
+      },
+      "b11": {
+        "prior": [
+          2549.64,
+          1269.08
+        ],
+        "seg": null,
+        "visibility": "OUT_OF_FOV",
+        "legacy": "",
+        "seg_status": "NO_SEG_PRIOR"
+      }
+    },
+    "final_status": "OK",
+    "final_details": {
+      "assigned": 11,
+      "date": "20260411",
+      "error": "",
+      "front_rail_mode": "SOBEL_CONTINUITY",
+      "front_rail_y": 331.0,
+      "image_name": "bed45_20260411_104654_cam2_rf.png",
+      "image_qc": "OK",
+      "merge_review": 0,
+      "rail_a": -0.697297,
+      "rail_b": 225.395,
+      "rail_candidate_count": 9,
+      "rail_front_x": -5.411,
+      "seg_count": 11,
+      "source_height": 383,
+      "source_rel_path": "20260411/bed45_20260411_104654_cam2_rf.png",
+      "source_width": 2439,
+      "unassigned": 0,
+      "visible_cols": 11
+    },
+    "rail": [
+      [
+        171.13,
+        1115.0
+      ],
+      [
+        29.62,
+        1317.93
+      ]
+    ],
+    "old": {
+      "archive": "D:\\Googledrive\\newfolder\\양상추사진\\양상추_테라웨이브\\RGB_정면\\3. ROI_LETTUCE\\2작기_lettuce_ver1.zip",
+      "member": "2작기_lettuce_ver1/이름변경 후_to 0412/0. crops_to260412/260425_slot_crop_meta_결구전af.csv",
+      "saved_crop_names": [
+        "bed45_20260411_104654_cam2_rf_b4_p01.png",
+        "bed45_20260411_104654_cam2_rf_b3_p01.png",
+        "bed45_20260411_104654_cam2_rf_b5_p01.png",
+        "bed45_20260411_104654_cam2_rf_b6_p01.png",
+        "bed45_20260411_104654_cam2_rf_b2_p01.png",
+        "bed45_20260411_104654_cam2_rf_b1_p01.png",
+        "bed45_20260411_104654_cam2_rf_t3_p01.png",
+        "bed45_20260411_104654_cam2_rf_t5_p01.png",
+        "bed45_20260411_104654_cam2_rf_t4_p01.png",
+        "bed45_20260411_104654_cam2_rf_t1_p01.png"
+      ],
+      "roi_path": "D:\\Googledrive\\newfolder\\양상추사진\\양상추_테라웨이브\\RGB_정면\\2. ROI_BOX\\2작기\\0. ROI BOX 원본\\ver1\\이름변경 후_to 0412\\260411\\bed45_20260411_104654_cam2_rf.jpg",
+      "working_image": "D:\\Googledrive\\newfolder\\양상추사진\\양상추_테라웨이브\\RGB_정면\\2. ROI_BOX\\2작기\\5. 밝기보정\\ver1\\이름변경 후_to 0412\\bed45_20260411_104654_cam2_rf.jpg",
+      "roi_registration": {
+        "matches": 170,
+        "inliers": 169,
+        "median_inlier_residual_px": 0.038,
+        "scale": 1.00002,
+        "tx_px": -0.034,
+        "ty_px": 1092.029
+      },
+      "working_image_registration": {
+        "matches": 117,
+        "inliers": 115,
+        "median_inlier_residual_px": 0.539,
+        "scale": 1.003073,
+        "tx_px": -2.863,
+        "ty_px": 1088.324
+      },
+      "legacy_box": [
+        [
+          -0.03,
+          1092.03
+        ],
+        [
+          2156.01,
+          1092.0
+        ],
+        [
+          2156.01,
+          1350.0
+        ],
+        [
+          -0.03,
+          1350.03
+        ]
+      ],
+      "anchors": {
+        "p1": [
+          151.39,
+          1143.36
+        ],
+        "p2": [
+          386.29,
+          1142.79
+        ],
+        "p3": [
+          282.55,
+          1286.01
+        ],
+        "p4": [
+          20.93,
+          1287.24
+        ]
+      },
+      "slots": {
+        "t1": {
+          "prior": [
+            598.69,
+            1180.52
+          ],
+          "seg": [
+            604.69,
+            1138.71
+          ]
+        },
+        "b1": {
+          "prior": [
+            546.22,
+            1276.65
+          ],
+          "seg": [
+            552.85,
+            1262.36
+          ]
+        },
+        "t2": {
+          "prior": [
+            841.44,
+            1180.29
+          ],
+          "seg": null
+        },
+        "b2": {
+          "prior": [
+            807.03,
+            1275.47
+          ],
+          "seg": [
+            818.8,
+            1233.15
+          ]
+        },
+        "t3": {
+          "prior": [
+            1084.18,
+            1181.07
+          ],
+          "seg": [
+            1068.35,
+            1145.55
+          ]
+        },
+        "b3": {
+          "prior": [
+            1068.83,
+            1275.31
+          ],
+          "seg": [
+            1061.71,
+            1263.91
+          ]
+        },
+        "t4": {
+          "prior": [
+            1327.93,
+            1180.84
+          ],
+          "seg": [
+            1304.66,
+            1134.99
+          ]
+        },
+        "b4": {
+          "prior": [
+            1329.63,
+            1275.13
+          ],
+          "seg": [
+            1329.35,
+            1270.46
+          ]
+        },
+        "t5": {
+          "prior": [
+            1570.67,
+            1180.61
+          ],
+          "seg": [
+            1536.15,
+            1141.95
+          ]
+        },
+        "b5": {
+          "prior": [
+            1590.43,
+            1274.96
+          ],
+          "seg": [
+            1565.69,
+            1270.46
+          ]
+        },
+        "t6": {
+          "prior": [
+            1814.42,
+            1180.39
+          ],
+          "seg": null
+        },
+        "b6": {
+          "prior": [
+            1851.23,
+            1274.79
+          ],
+          "seg": [
+            1820.19,
+            1248.02
+          ]
+        }
+      }
+    }
+  }
+}

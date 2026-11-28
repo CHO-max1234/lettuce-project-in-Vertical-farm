@@ -33,7 +33,10 @@ import numpy as np
 import pandas as pd
 from openpyxl import load_workbook
 from tqdm import tqdm
-ALLOWED = ['heat_hours_28_ratio', 'heat_degree_hours_28', 'vpd_hours_ratio_1_8', 'vpd_degree_hours_1_8', 'hot_dry_load_28_1_8', 'past_7d_hot_dry_load_sum']
+ALLOWED = ['capped_gdd_cum', 'capped_gdd_day', 'past_7d_capped_gdd_sum',
+           'heat_hours_28_ratio', 'heat_degree_hours_28', 'vpd_hours_ratio_1_8',
+           'vpd_degree_hours_1_8', 'hot_dry_load_28_1_8', 'past_7d_hot_dry_load_sum',
+           'daily_average_ec']
 RAW_OUTPUT = ['source_excel_row', 'date', 'time', 'timestamp_local', 'epoch_raw', 'temp_raw', 'rh_raw', 'ec_raw', 'EC_source_formula_value', 'ph_raw', 'water_temp_raw', 'ec_observed_mS_cm', 'temp_rh_model_valid', 'ec_conversion_zero_from_missing', 'ph_outside_review_0_14', 'qc_reasons']
 
 def sha(path):
@@ -77,7 +80,7 @@ def load_c_contract():
     spec = resolved_spec('frozen_c_environment', C_CODE)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    assert len(module.ENV_COLS) == 17 and len(module.RAW) == 12
+    assert len(module.ENV_COLS) == 12 and len(module.RAW) == 12
     return module
 
 def source_minutes(out):
@@ -159,7 +162,7 @@ def aggregate_minutes(frame, out, contract):
         h = hourly[hourly.date.eq(day)]
         s = h[h.stress_hour_valid]
         n = len(s)
-        base = dict(date=day, temp_mean=v._t.mean(), heat_hours_28_ratio=(s.temp_mean > 28).mean() if n else np.nan, heat_degree_hours_28=(s.temp_mean - 28).clip(lower=0).sum() if n else np.nan, vpd_hours_ratio_1_8=(s.vpd_mean > 1.8).mean() if n else np.nan, vpd_degree_hours_1_8=(s.vpd_mean - 1.8).clip(lower=0).sum() if n else np.nan, hot_dry_load_28_1_8=((s.temp_mean - 28).clip(lower=0) * (s.vpd_mean - 1.8).clip(lower=0)).sum() if n else np.nan, water_air_gap_day=np.nan, water_air_gap_day_abs=np.nan, ec_mean=v.ec_scaled.mean(), minute_count=len(v), valid_stress_hour_count=n)
+        base = dict(date=day, temp_mean=v._t.mean(), heat_hours_28_ratio=(s.temp_mean > 28).mean() if n else np.nan, heat_degree_hours_28=(s.temp_mean - 28).clip(lower=0).sum() if n else np.nan, vpd_hours_ratio_1_8=s.vpd_mean.ge(1.8).mean() if n else np.nan, vpd_degree_hours_1_8=(s.vpd_mean - 1.8).clip(lower=0).sum() if n else np.nan, hot_dry_load_28_1_8=((s.temp_mean - 28).clip(lower=0) * (s.vpd_mean - 1.8).clip(lower=0)).sum() if n else np.nan, water_air_gap_day=np.nan, water_air_gap_day_abs=np.nan, ec_mean=v.ec_scaled.mean(), minute_count=len(v), valid_stress_hour_count=n)
         base_rows.append(base)
         gap_minutes = pd.to_datetime(a.timestamp_local).sort_values().diff().dt.total_seconds().div(60)
         row = dict(date=day, observed_minutes=len(a), temp_rh_valid_minutes=len(v), coverage_ratio=len(a) / 1440, hour_count=len(h), valid_stress_hour_count=n, incomplete_stress_hours=int((~h.stress_hour_valid).sum()), max_gap_between_observed_minutes=gap_minutes.max(), temp_mean_raw=a._t.mean(), temp_min_raw=a._t.min(), temp_max_raw=a._t.max(), rh_mean_raw=a._rh.mean(), rh_min_raw=a._rh.min(), rh_max_raw=a._rh.max(), ec_raw_count=a._ec.count(), ec_raw_mean=a._ec.mean(), ec_raw_min=a._ec.min(), ec_raw_max=a._ec.max(), ec_observed_mS_cm_mean=a.ec_scaled.mean(), EC_formula_mean_including_missing_as_zero=pd.to_numeric(a.EC_source_formula_value).mean(), EC_formula_zero_from_missing_count=int(a.ec_conversion_zero_from_missing.sum()), ph_raw_count=a._ph.count(), ph_raw_mean=a._ph.mean(), ph_raw_min=a._ph.min(), ph_raw_max=a._ph.max(), ph_outside_review_0_14_count=int(a.ph_outside_review_0_14.sum()), water_raw_count=a._water.count(), water_raw_mean=a._water.mean(), water_raw_min=a._water.min(), water_raw_max=a._water.max(), daynight_basis='UNAVAILABLE_NO_CONFIRMED_SCHEDULE', light_status='EXCLUDED_USER_CONFIRMED_SENSOR_FAILURE')
@@ -171,12 +174,10 @@ def aggregate_minutes(frame, out, contract):
     return (base, audit, hourly)
 
 def derive_available(base, contract):
-    blocked = base.copy()
-    blocked['ec_mean'] = np.nan
-    derived = contract.derive(blocked)
-    derived['ec_mean_observed_preserved'] = base.ec_mean.to_numpy()
-    assert derived.ec_penalty.isna().all() and derived.water_air_gap_day.isna().all()
+    derived = contract.derive(base)
+    assert derived[['water_air_gap_day', 'water_air_gap_day_abs']].isna().all().all()
     return derived
+
 
 def asof_frames(derived, contract):
     dates = pd.DataFrame({'manifest_row_id': range(len(derived)), 'prediction_cutoff': derived.date})
@@ -191,20 +192,20 @@ def asof_frames(derived, contract):
     current = meta.merge(contract.join_current(meta, derived), on=['manifest_row_id', 'prediction_cutoff'], validate='one_to_one')
     for df in [by_day, current]:
         df['available_model_environment_count'] = df[ALLOWED].notna().sum(axis=1)
-        df['blocked_environment_reason'] = 'EC_TARGET_UNDOCUMENTED;DAYNIGHT_UNDOCUMENTED;IS_EC_SHOCK_FROZEN_NAN'
+        df['blocked_environment_reason'] = 'DAYNIGHT_UNDOCUMENTED'
         source = pd.to_datetime(df.env_daily_source_date)
         cutoff = pd.to_datetime(df.prediction_cutoff).dt.normalize()
         assert (source.isna() | (source == cutoff - pd.Timedelta(days=1))).all()
     return (by_day, current)
 
 def column_audit(contract, by_day, current, out):
-    selected = {}
-    for mode in ['direct_stacking', 'residual']:
-        p = MODEL_ROOT / mode / 'ensemble.json'
-        selected[mode] = json.loads(p.read_text(encoding='utf-8'))['features']
+    selected = {mode: meta['features']
+                for mode, (_, meta) in contract.component_contracts(MODEL_ROOT).items()}
     rows = []
     for name in contract.ENV_COLS:
-        reason = 'OBSERVED_TEMP_RH_HOURLY_48MIN_CALENDAR_PAST' if name in ALLOWED else 'FROZEN_NAN_NOT_SELECTED' if name == 'is_ec_shock' else 'DAYNIGHT_UNDOCUMENTED' if name.startswith('water_air_gap') else 'EC_TARGET_UNDOCUMENTED_OR_DEPENDENT'
+        reason = ('OBSERVED_EC_MS_CM' if name == 'daily_average_ec'
+                  else 'OBSERVED_TEMP_RH_HOURLY_48MIN_CALENDAR_PAST' if name in ALLOWED
+                  else 'DAYNIGHT_UNDOCUMENTED')
         rows.append(dict(column=name, model_usable=name in ALLOWED, reason=reason, selected_direct_stacking=name in selected['direct_stacking'], selected_residual=name in selected['residual'], finite_calendar_days=int(by_day[name].notna().sum()), total_calendar_days=len(by_day), finite_current89=int(current[name].notna().sum()), current89_min=current[name].min(), current89_max=current[name].max()))
     result = pd.DataFrame(rows)
     result.to_csv(out / '06_Cstep_column_availability.csv', index=False, encoding='utf-8-sig')
@@ -228,7 +229,7 @@ def verify_saved(out, source_metadata, base, derived, by_day, current, contract)
     for r in base.itertuples():
         a = valid[valid.date.eq(r.date)]
         h = groups[(groups.index.normalize() == r.date) & (groups.n >= MIN_STRESS_MINUTES)]
-        expected = [a.temp_raw.mean(), (h.t > 28).mean(), (h.t - 28).clip(lower=0).sum(), (h.v > 1.8).mean(), (h.v - 1.8).clip(lower=0).sum(), ((h.t - 28).clip(lower=0) * (h.v - 1.8).clip(lower=0)).sum(), pd.to_numeric(a.ec_raw).where(pd.to_numeric(a.ec_raw) >= 0).mean() / RAW_EC_DIVISOR]
+        expected = [a.temp_raw.mean(), (h.t > 28).mean(), (h.t - 28).clip(lower=0).sum(min_count=1), h.v.ge(1.8).mean(), (h.v - 1.8).clip(lower=0).sum(min_count=1), ((h.t - 28).clip(lower=0) * (h.v - 1.8).clip(lower=0)).sum(min_count=1), pd.to_numeric(a.ec_raw).where(pd.to_numeric(a.ec_raw) >= 0).mean() / RAW_EC_DIVISOR]
         actual = [r.temp_mean, r.heat_hours_28_ratio, r.heat_degree_hours_28, r.vpd_hours_ratio_1_8, r.vpd_degree_hours_1_8, r.hot_dry_load_28_1_8, r.ec_mean]
         assert np.allclose(actual, expected, atol=1e-10, rtol=1e-10, equal_nan=True)
         errors.extend((abs(x - y) for (x, y) in zip(actual, expected) if math.isfinite(x) and math.isfinite(y)))
@@ -288,7 +289,7 @@ def main():
             rs = [r for r in it if r[0] is not None]
             reference.update(rows=len(rs), date_min=str(min((r[0] for r in rs))), date_max=str(max((r[0] for r in rs))), cstep_columns_present=[c for c in contract.ENV_COLS if c in hd])
     save_json(out / '09_2nd_crop_comparison_reference.json', reference)
-    report = dict(status='ENVIRONMENT_PROCESSING_COMPLETE_WITH_LIMITATIONS', started_local=stamp, finished_local=str(datetime.now(ZoneInfo('Asia/Seoul'))), elapsed_seconds=timer.monotonic() - begun, run=str(out), source_hashes=hashes, period=[START, END], metadata=metadata, days=len(base), hourly_rows=len(hourly), cstep_environment_columns=contract.ENV_COLS, selected_environment_count={k: len(set(v) & set(contract.ENV_COLS)) for (k, v) in selected.items()}, usable_columns=ALLOWED, blocked_columns=[c for c in contract.ENV_COLS if c not in ALLOWED], current89_usable_count_distribution=current.available_model_environment_count.value_counts().to_dict(), ready_for_unmodified_cstep=False, season4_adapter_must_load_explicit_17column_asof=True, no_model_inference=True, validation=validation, policies=dict(light='USER_CONFIRMED_SENSOR_FAILURE; raw original only; excluded from input and interpretation', ec='raw ec retained; fixed /1000 conversion checked against source EC; no missing-to-zero', ph='raw retained including outside 0..14 review values; not a frozen-model feature', ec_target='undocumented; penalty and dependent variables remain NaN', daynight='undocumented; model daytime water-air difference remains NaN', daily_partial='observed-minute estimates and >=48-minute hourly rule; coverage explicit; no filling'))
+    report = dict(status='ENVIRONMENT_PROCESSING_COMPLETE_WITH_LIMITATIONS', started_local=stamp, finished_local=str(datetime.now(ZoneInfo('Asia/Seoul'))), elapsed_seconds=timer.monotonic() - begun, run=str(out), source_hashes=hashes, period=[START, END], metadata=metadata, days=len(base), hourly_rows=len(hourly), cstep_environment_columns=contract.ENV_COLS, selected_environment_count={k: len(set(v) & set(contract.ENV_COLS)) for (k, v) in selected.items()}, usable_columns=ALLOWED, blocked_columns=[c for c in contract.ENV_COLS if c not in ALLOWED], current89_usable_count_distribution=current.available_model_environment_count.value_counts().to_dict(), c_step_model=CYCLE.C_MODEL_TAG, environment_asof_schema='e05_manuscript12', no_model_inference=True, validation=validation, policies=dict(light='USER_CONFIRMED_SENSOR_FAILURE; raw original only; excluded from input and interpretation', ec='raw ec retained; fixed /1000 conversion checked against source EC; no missing-to-zero', ph='raw retained including outside 0..14 review values; not a frozen-model feature', ec_target='undocumented; penalty and dependent variables remain NaN', daynight='undocumented; model daytime water-air difference remains NaN', daily_partial='observed-minute estimates and >=48-minute hourly rule; coverage explicit; no filling'))
     report['outputs'] = {p.name: dict(bytes=p.stat().st_size, sha256=sha(p)) for p in sorted(out.iterdir()) if p.is_file()}
     save_json(out / 'completion.json', report)
     save_json(args.output_root / 'latest_completed.json', dict(run=str(out)))

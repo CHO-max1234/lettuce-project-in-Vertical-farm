@@ -1,4 +1,4 @@
-"""Fuse image history with frozen legacy16 models. Calculate manuscript12 environmental features, retain equivalent fields and pass unavailable model inputs as NaN. Paths are configured in settings.py."""
+"""Apply the released E05 Blend to top-view observations and causal plant histories."""
 import sys as _sys
 from pathlib import Path as _Path
 _CYCLE_ROOT = _Path(__file__).resolve().parents[1]
@@ -6,8 +6,7 @@ if str(_CYCLE_ROOT) not in _sys.path:
     _sys.path.insert(0, str(_CYCLE_ROOT))
 import settings as CYCLE
 _sys.path.insert(0, str(_CYCLE_ROOT / 'pipeline'))
-from model_contract import (ENVIRONMENT_FEATURES, MODEL_ENVIRONMENT_FEATURES,
-                            align_model_environment, environment_contract, component_contracts)
+from model_contract import ENVIRONMENT_FEATURES, environment_contract, component_contracts
 from pathlib import Path
 DATA_ROOT = CYCLE.DATA_ROOT
 A_ROOT = CYCLE.ARTIFACT_ROOT
@@ -18,7 +17,7 @@ OUTPUT_DIR = CYCLE.OUTPUT_ROOT / '04_C-step'
 MODEL_ROOT = CYCLE.C_MODELS
 GEN = CYCLE.DATA_ROOT
 PCA_FILE = CYCLE.PCA_FILE
-ENV_BASE = CYCLE.OUTPUT_ROOT / '03_environment' / 'environment_daily_from_raw.csv'
+ENV_BASE = CYCLE.OUTPUT_ROOT / '03_environment' / 'environment_daily_base.csv'
 SUPPORTED_SEASON = CYCLE.SEASON_ID
 SEASON_START = CYCLE.SEASON_START
 SEASON_END = CYCLE.SEASON_END
@@ -241,7 +240,9 @@ def history_tracking_features(history: pd.DataFrame, current: pd.Series) -> dict
     else:
         for col in ['stage_transition_count', 'last_stage_change_date', 'days_since_last_stage_change', 'days_in_current_stage', 'cnn_stage_current', 'cnn_stage_min_history', 'cnn_stage_max_history', 'cnn_stage_transition_count', 'cnn_expected_stage_at_last_change', 'cnn_expected_stage_delta_since_last_change']:
             out[col] = np.nan if col != 'last_stage_change_date' else ''
-    stage3_dates = h.loc[stage.ge(3), 'history_date'].dropna()
+    stage3_dates = h.loc[stage.eq(3), 'history_date'].dropna()
+    if stage3_dates.empty:
+        stage3_dates = h.loc[stage.ge(3), 'history_date'].dropna()
     out['days_since_stage3'] = date_days(cutoff, stage3_dates.min()) if len(stage3_dates) else np.nan
     p4_dates = h.loc[pd.to_numeric(h.get('cnn_p4'), errors='coerce').gt(0.5), 'history_date'].dropna() if 'cnn_p4' in h else []
     out['days_since_p4_over_0_5'] = date_days(cutoff, min(p4_dates)) if len(p4_dates) else np.nan
@@ -345,13 +346,13 @@ def derive(raw):
     """Calculate capped GDD and preserve observed daily environmental values.
 
     Cumulative GDD begins on the first supplied sensor date. Missing days are
-    not interpolated; a missing observed value propagates through the cumulative
-    series. No EC, VPD, temperature or water-gap penalty is applied.
+    represented as missing. The cumulative sum uses observed daily values.
     """
     d = raw[RAW].copy().sort_values('date').reset_index(drop=True)
     d['date'] = pd.to_datetime(d['date']).dt.normalize()
     d['capped_gdd_day'] = (d['temp_mean'].clip(upper=23) - 5).clip(lower=0)
-    d['capped_gdd_cum'] = d['capped_gdd_day'].cumsum(skipna=False)
+    d['capped_gdd_cum'] = d['capped_gdd_day'].cumsum()
+    d['daily_average_ec'] = d['ec_mean']
     return d
 
 def join_current(frame, daily):
@@ -376,14 +377,15 @@ def join_current(frame, daily):
     return pd.DataFrame(rows)
 
 def load_models():
-    """Load saved components only after validating the frozen legacy16 input contract."""
-    from catboost import CatBoostRegressor
+    """Load the released E05 components with verified features and checksums."""
+    from catboost import CatBoostRegressor, __version__ as catboost_version
     loaded = {}
     sources = {}
     for (mode, (folder, metadata)) in component_contracts(MODEL_ROOT).items():
+        require(catboost_version == metadata['catboost'], 'Use the CatBoost version recorded in the E05 receipt')
         ensemble = []
         for record in metadata['seeds']:
-            path = folder / f"seed_{record['seed']}.cbm"
+            path = folder / record['model']
             digest = sha(path)
             require(digest == record['model_sha256'], f'Model checksum mismatch: {path}')
             estimator = CatBoostRegressor()
@@ -392,7 +394,7 @@ def load_models():
             ensemble.append(estimator)
             sources[str(path)] = digest
         loaded[mode] = (metadata['features'], ensemble)
-        sources[str(folder / 'ensemble.json')] = sha(folder / 'ensemble.json')
+        sources[str(metadata['receipt'])] = sha(metadata['receipt'])
     for path in [PCA_FILE, A_MODEL / 'selected_model_bundle.json', CYCLE.BACKBONE_FILE]:
         require(path.is_file(), f'Required model artifact is missing: {path}')
         sources[str(path)] = sha(path)
@@ -707,7 +709,7 @@ def export_predictions(db, headers, models, daily, out, n):
     names = models['direct_stacking'][0]
     dates = [r[0] for r in db.execute('SELECT DISTINCT substr(ts,1,10) FROM rows')]
     dummy = pd.DataFrame({'manifest_row_id': range(len(dates)), 'prediction_cutoff': dates})
-    env = align_model_environment(join_current(dummy, daily))
+    env = join_current(dummy, daily)
     envmap = {str(pd.Timestamp(r.prediction_cutoff).date()): r._asdict() for r in env.itertuples(index=False)}
     env.to_csv(out / '03_environment_by_capture_day.csv', index=False, encoding='utf-8-sig')
     identities = [r[0] for r in db.execute('SELECT DISTINCT identity FROM rows ORDER BY identity')]
@@ -752,9 +754,11 @@ def export_predictions(db, headers, models, daily, out, n):
                     v = json.loads(feat)
                     (hist, h) = causal_history(history, cutoff)
                     v.update(hist)
+                    v['roi_area_px'] = safe_num(source['roi_area_px'])
                     e = envmap[str(cutoff.date())]
-                    v.update({c: e[c] for c in MODEL_ENVIRONMENT_FEATURES})
-                    require(set(names) <= v.keys(), 'Validation condition failed in export_predictions: set(names) <= v.keys()')
+                    v.update({name: e[name] for name in ENVIRONMENT_FEATURES})
+                    missing = set(names) - v.keys()
+                    require(not missing, f'Missing E05 inputs for {source["record_id"]}: {sorted(missing)}')
                     require(pd.to_datetime(h.capture_ts).max() <= cutoff, 'Validation condition failed in export_predictions: pd.to_datetime(h.capture_ts).max() <= cutoff')
                     meta.update(c_step_status='OK', c_step_history_n_days=len(h), c_step_history_first_date=str(h.history_date.min().date()), c_step_history_last_timestamp=str(pd.to_datetime(h.capture_ts).max()), c_step_env_source_date='' if pd.isna(e['env_daily_source_date']) else str(pd.Timestamp(e['env_daily_source_date']).date()), c_step_env_7d_observed_days=int(e['env_past_7d_observed_days']), c_step_env_missing_reason=e['env_missing_reason'], c_step_missing_feature_count=sum((pd.isna(v[c]) for c in names)))
                     stats['missing_previous_day_environment'] += int(bool(e['env_missing_reason']))
@@ -827,9 +831,9 @@ def main():
     hashes[str(args.env_base)] = sha(args.env_base)
     for path in [run / 'completion.json', run / '01_A_step_predictions.csv'] + [run / f'fold_{i}' / 'predictions.csv' for i in range(1, 6)]:
         hashes[str(path)] = sha(path)
-    report = dict(status='RUNNING', script_sha256=sha(__file__), a_run=str(run), source_hashes=hashes, selected=CYCLE.C_MODEL_TAG, prediction_role='operational_ensemble_not_oof', model_scope=MODEL_ROLE, season_id=SUPPORTED_SEASON, environment_schema='manuscript12', environment_features=ENV_COLS, environment_input_audit=raw.attrs.get('missing_value_audit', {}), model_environment_adapter=environment_contract(), history_scope='Same physical plant; capture_ts<=cutoff; latest valid observation per day', environment_scope='Exactly D-1 and calendar [D-7,D); unmatched legacy inputs remain NaN; no interpolation', missing_policy='Unavailable rows and missing features remain unavailable', negative_policy='Raw model predictions retained without extra clipping')
+    report = dict(status='RUNNING', script_sha256=sha(__file__), a_run=str(run), source_hashes=hashes, selected=CYCLE.C_MODEL_TAG, prediction_role='operational_ensemble_not_oof', model_scope=MODEL_ROLE, season_id=SUPPORTED_SEASON, environment_schema='manuscript12', environment_features=ENV_COLS, environment_input_audit=raw.attrs.get('missing_value_audit', {}), environment_contract=environment_contract(), history_scope='Same physical plant; capture_ts<=cutoff; latest valid observation per day', environment_scope='Exactly D-1 and calendar [D-7,D); missing environmental inputs remain NaN', missing_policy='Unavailable rows and missing features remain unavailable', negative_policy='Raw model predictions retained without extra clipping')
     js(out / 'started.json', report)
-    js(out / 'feature_contract.json', dict(features={k: v[0] for (k, v) in models.items()}, embedding='ImageNet EfficientNet-B0 plus frozen train-only PCA128', ensemble='Mean saved seeds per component; equal stacking/residual blend', cutoff='Actual capture timestamp; completed previous environment day', scope='Operational inference; no labels, training or OOF generation', environment_adapter=environment_contract()))
+    js(out / 'feature_contract.json', dict(features={k: v[0] for (k, v) in models.items()}, embedding='ImageNet EfficientNet-B0 plus frozen train-only PCA128', ensemble='Mean saved seeds per component; equal stacking/residual blend', cutoff='Actual capture timestamp; completed previous environment day', scope='Operational inference; no labels, training or OOF generation', environment_contract=environment_contract()))
     try:
         db = sqlite3.connect(out / 'working.sqlite3')
         try:

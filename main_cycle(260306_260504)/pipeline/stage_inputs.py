@@ -220,7 +220,7 @@ def preflight(paths: dict[str, Path], *, check_hashes: bool=True) -> tuple[set[s
                 raise FileNotFoundError(paths['a_model'] / item['path'])
     for (mode, (folder, metadata)) in component_contracts(paths['c_models']).items():
         for item in metadata['seeds']:
-            model = folder / f"seed_{item['seed']}.cbm"
+            model = folder / item['model']
             if not model.is_file():
                 raise FileNotFoundError(model)
     if check_hashes:

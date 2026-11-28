@@ -1,0 +1,17 @@
+{
+  "frozen_utc": "2026-09-22T14:44:32.465222+00:00",
+  "selection_split": "valid",
+  "test_read_for_selection": false,
+  "target_definition": "actual_stage == 4 AND fresh_weight_g >= 120",
+  "weight_model": "e05_blend50",
+  "threshold_source": "harvest_rule.json",
+  "threshold_source_sha256": "b5959f46c3a860d283fc911f31df0c75a683e9d845f93fcfa60e0bd7274592e6",
+  "threshold_source_weight_model": "454columns_blend50",
+  "selected": {
+    "fusion_selected": {
+      "strategy": "fusion_selected",
+      "p4_threshold": 0.3,
+      "weight_threshold_g": 120
+    }
+  }
+}

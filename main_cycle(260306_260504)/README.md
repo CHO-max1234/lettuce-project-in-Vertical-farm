@@ -1,30 +1,24 @@
 # Main development cycle
 
-Research cycle 2, 6 March-4 May 2026. Install the repository-root
-[requirements](../requirements.txt) and keep the bundled [models](artifacts/README.md)
-in place. No training is performed by the integrated runner.
+Manuscript Cycle 1 covers 6 March–4 May 2026 and corresponds to research cycle 2. Install the [repository requirements](../requirements.txt) and keep the [model artifacts](artifacts/README.md) in place.
 
-## Inputs and paths
+## Inputs
 
-Edit the user paths in `settings.py` before running.
+Set the paths in `settings.py` or use its environment variables.
 
-| Setting | Required input |
+| Setting | Study input |
 | --- | --- |
-| `PREPROCESSED_INPUT` | Existing crop list/manifest, feature workbook and growth-QC workbook in the declared source layout |
-| `CROP_ROOT` | RGB plant crops referenced by those records |
-| `ENVIRONMENT_FILE` | Minute sensor workbook with date, time, temperature and humidity; EC, water temperature and day/night labels are optional |
-| `GROWTH_FILE` | Survey date, bed ID, plant number and measured fresh weight |
-| `ARTIFACT_ROOT` | Included model checkpoints, preprocessing settings, PCA and harvest rule |
-| `OUTPUT_ROOT` | New outputs, separate from source data and models |
+| `PREPROCESSED_INPUT` | Final crop list, crop manifest, feature workbook and growth-QC workbook |
+| `CROP_ROOT` | Plant crops referenced by the preprocessing records |
+| `ENVIRONMENT_FILE` | Released E05 daily records by default. An original minute sensor workbook can be supplied for a fresh aggregation. |
+| `GROWTH_FILE` | Survey date, bed, plant slot and measured weight |
+| `OUTPUT_ROOT` | Separate output location |
 
-If manifests record an old absolute crop root, set `LEGACY_PREPROCESSED_ROOT`
-and the actual `CROP_ROOT`. The prefix is mapped in memory; filenames, identities
-and image hashes remain checked. Individual data paths also have `LETTUCE_*`
-environment overrides declared in `settings.py`.
+When a saved crop manifest contains a former absolute path, set `LEGACY_PREPROCESSED_ROOT` and `CROP_ROOT` to map the prefix in memory. The runner checks crop identity and checksums. The default E05 location is the repository's `evaluation/data/mva/e5` folder. The bundled daily record preserves the 19 March–4 May sensor coverage used in E05. `LETTUCE_E5_MODEL_ROOT` can point to a relocated copy.
 
-## Execution
+## Run commands
 
-From this cycle directory:
+Run these commands from this cycle directory.
 
 ```text
 python "pipeline/1. Run_cycle.py" --check-models
@@ -32,37 +26,19 @@ python "pipeline/1. Run_cycle.py" --check
 python "pipeline/1. Run_cycle.py" --output "C:/lettuce_outputs/main"
 ```
 
-Order: survey/environment processing -> saved feature and mask checks -> CNN
-stage prediction -> A-step weight prediction -> C-step history fusion -> D-step
-harvest decision -> `predictions.xlsx`. The runner passes each newly completed
-model run to the next stage. D uses the fixed stage-probability and weight rule
-stored in `artifacts/harvest_rule.json`.
-
-To start from raw images, also configure `RAW_IMAGE_ROOT` and run:
+To regenerate preprocessing products, configure `RAW_IMAGE_ROOT` and use a fresh output directory.
 
 ```text
 python "pipeline/1. Run_cycle.py" --start preprocessing --check
 python "pipeline/1. Run_cycle.py" --start preprocessing --output "C:/lettuce_outputs/main_raw"
 ```
 
-This runs the numbered preprocessing stages before the model chain. Source
-geometry, slot/camera registration and required source records must be valid.
-Use `--device cpu` if needed. The default saved-product run records stage status
-in `00_input/execution_state.json`; reuse requires unchanged inputs and code.
+Preprocessing uses the physical slot and camera rules with stored target masks. The shared contour and mask extractor gives projected area in cm² when scale is available. OCR review and image-identity eligibility are carried forward from the processing records. See the [E02–E04 evaluation inputs and code](../evaluation/Index.md) for the manual comparisons.
 
-## Environmental and output handling
+## Model outputs
 
-Compatible environmental observations are joined from the completed previous
-day and `[D-7, D)` history. Unavailable or incompatible model predictors remain
-`NaN`. Missing daily columns, nonnumeric values and invalid numeric ranges are
-treated as missing; date identity errors remain errors. No interpolation, zero
-fill or substitution of one environmental quantity for another is performed.
-Without recorded daytime labels, the daytime water-air temperature gap remains
-missing.
+The reference heading-stage CNN is run separately. The five paired stage and weight models supply the stage probability vector and baseline weight used by C-step. E07 and E08 are reported in the [evaluation workflow](../evaluation/Index.md).
 
-The saved models retain their original input order and weights. Missing-input
-conditions can change predictions, so a new inference run need not reproduce
-the archived table values. Missing predictions remain unavailable. Outputs
-include stage predictions, model inputs, completion records, available-weight
-metrics and the final workbook. See the [repository guide](../README.md) for
-application scope and the separate figure/table workflows.
+C-step uses the released 303-input Direct Stacking and 302-input Residual ensembles. It averages each component across three seeds, then averages the two component weights. For `days_since_stage3`, it uses the first observed Stage 3 within the causal history and falls back to the first observed Stage ≥ 3. Sensor inputs use the previous completed day and the seven completed days preceding capture. Missing inputs remain `NaN`.
+
+D-step applies the fixed p₄ ≥ 0.30 and E05 Blend ≥ 120 g rule. The output workbook is `06_final/predictions.xlsx`. The run records each stage and its input paths in `00_input/execution_state.json`. The runner uses frozen models for new inference.

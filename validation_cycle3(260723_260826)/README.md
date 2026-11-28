@@ -1,78 +1,30 @@
-# External validation: research cycle 4
+# External validation for Cycle 3
 
-23 July-26 August 2026. Install the repository-root [requirements](../requirements.txt).
-Keep both sibling cycle directories: `MAIN_ROOT` supplies the shared models/code,
-and `THIRD_ROOT` supplies cycle-3 preprocessing functions. The additional
-front-view bed model and its inference policy are in this directory's `artifacts/`.
+Manuscript Cycle 3 covers 23 July–26 August 2026 and corresponds to research cycle 4. Install the [repository requirements](../requirements.txt). Keep this directory beside the other two cycle folders and the evaluation folder.
 
-## Inputs and paths
+## Inputs
 
-Edit the user paths in `settings.py`; `LETTUCE_S4_*` variables provide optional
-overrides.
+Set the paths in `settings.py`. Supply the reviewed 89-target top-view workbook at `TARGET_FILE`, its causal history sheet, the 115-target workbook at `SOURCE115`, the matching crop files and database, the survey workbook and the original minute sensor workbook. Source identity, scale and censoring records follow the study archive.
 
-| Setting | Required input |
-| --- | --- |
-| `SOURCE_ROOT` | Preserved preprocessing layout, RGB crops and finalized crop/mask database |
-| `TARGET_FILE` | Reviewed top-view target workbook, with `생육매칭` and `과거Feature` sheets |
-| `SOURCE115` | Reviewed survey workbook containing all targets, including the separate front-view group |
-| `GROWTH_FILE` | Original destructive-survey workbook |
-| `ENVIRONMENT_FILE` | Original minute sensor workbook; retain distinct raw/converted sensor columns |
-| `MAIN_ROOT`, `THIRD_ROOT` | Sibling common-model and preprocessing directories |
-| `OUTPUT_ROOT` | New outputs, separate from source data and models |
-
-The adapter retains the study's 89 top-view targets and separate 26 front-view
-targets. Preserve the reviewed row identities, physical slots, camera routing
-and complete history sheet. Weights and human stage labels are used only for
-evaluation. Saved source paths are mapped in memory; databases must be finalized
-and checkpointed before immutable reading.
-
-## Model execution
-
-From this cycle directory:
+## Run commands
 
 ```text
 python "pipeline/1. Run_cycle.py" --check-models
 python "pipeline/1. Run_cycle.py" --check
-python "pipeline/1. Run_cycle.py" --output "C:/lettuce_outputs/cycle4"
+python "pipeline/1. Run_cycle.py" --output "C:/lettuce_outputs/cycle3"
 ```
 
-Order: environment processing -> crop/mask/identity checks and label separation
--> standalone CNN -> A-step prediction/evaluation -> causal history and environment
-join -> C-step prediction/evaluation -> separate front-view CNN assessment.
-Use `--skip-front` to omit the front assessment or `--device cpu` when needed.
-Models remain frozen; D-step is not run for this cycle.
+The runner prepares the daily environment, checks the reviewed image inputs, runs the reference classifier and five paired stage/weight models, predicts with E05 and applies the fixed harvest rule. Ten of the 12 environment inputs use verified observed temperature, humidity and EC. Both daytime water–air inputs remain `NaN`. Models use previous-day and prior seven-day sensor data at the capture cutoff.
 
-Each `run_<timestamp>/` contains `execution.json`, `predictions_top89.csv`,
-optional `predictions_front26.csv`, and `models/` with stage outputs and metrics.
-New environment, A and evaluation runs are passed explicitly to C.
+The top-view outputs include `predictions_top89.csv` and `harvest_metrics.json`. A separate front-view assessment covers 26 observations. Use `--skip-front` to omit that assessment and `--device cpu` if needed. Positive-class recall and F1 are reported as unavailable when the evaluated cohort contains zero reference-eligible plants.
 
-## Preprocessing from reviewed checkpoints
+## Reviewed preprocessing
 
-The preprocessing branch requires reviewed OCR, renamed bed crops and ROI
-manifests, a preserved base-layout database, scale/reference records and the
-review/calibration ledgers listed in `settings.py` and the numbered stages.
-It does not reconstruct historical human decisions from raw images.
+The preprocessing branch uses reviewed OCR records, renamed bed crops, ROI manifests, the preserved layout database and the scale/review ledgers specified in `settings.py`.
 
 ```text
 python "pipeline/1. Run_cycle.py" --start preprocessing --check
-python "pipeline/1. Run_cycle.py" --start preprocessing --output "C:/lettuce_outputs/cycle4_preprocessing"
+python "pipeline/1. Run_cycle.py" --start preprocessing --output "C:/lettuce_outputs/cycle3_preprocessing"
 ```
 
-This runs reviewed OCR loading -> brightness -> scale -> geometry -> plant crops
--> features -> calibration, then stops with `PREPROCESSING_COMPLETE_REVIEW_REQUIRED`.
-Review the survey matches and configure the reviewed input workbooks before
-starting model evaluation. Separate numbered bed-segmentation entry points are
-provided; new bed crops require renewed OCR/identity review.
-
-## Environmental and evaluation scope
-
-Supported temperature/humidity stress features are calculated; unsupported
-environmental terms remain `NaN`. Inputs use the completed previous day and
-`[D-7, D)` history without zero fill or interpolation. Plant histories respect
-the physical identity and capture-time cutoff. Missing predictions, identity
-review and unverified scale remain explicit.
-
-Front-view results are reported separately from top-view A/C results. Growth
-QC is an image-based indicator and restarts across camera, resolution or
-observation-gap boundaries. See the [repository guide](../README.md) for broader
-application limits and the separate figure/table workflows.
+This runs reviewed OCR loading, brightness correction, scale, geometry, crop extraction, shared contour features and calibration. After `PREPROCESSING_COMPLETE_REVIEW_REQUIRED`, review survey matching and point the model workflow to the reviewed workbooks. Separate numbered bed segmentation entry points are available for preparing new inputs.

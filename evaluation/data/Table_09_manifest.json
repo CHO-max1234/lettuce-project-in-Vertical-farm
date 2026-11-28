@@ -1,0 +1,23 @@
+{
+  "table": "Table 9",
+  "scope": "Fixed saved cases and their original eligible daily area histories.",
+  "case_rows": 4,
+  "daily_rows": 176,
+  "files": [
+    {
+      "relative": "codes/Table 9.py",
+      "sha256": "355a73398c150282040fb4abf00c8cdf3f9882b15ecf6f479b3ecbec79bee127",
+      "bytes": 7128
+    },
+    {
+      "relative": "data/Table_09_cases.csv",
+      "sha256": "d882630c7b3038929c5cdcff2ce7af73883bca71ace60919aa1cfe000b61b49f",
+      "bytes": 1274
+    },
+    {
+      "relative": "data/Table_09_daily_history.csv",
+      "sha256": "7dde7358f905a68a2a20374c57b4bf51fd74fbf9740cc408bd2449624978e6f7",
+      "bytes": 34673
+    }
+  ]
+}

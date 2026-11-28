@@ -155,12 +155,13 @@ def contract():
     if completion['verification'] != 'PASS' or completion['masked_crops'] != EXPECTED_ROWS or completion['errors'] or completion['remaining']:
         raise ValueError('Invalid input or execution contract')
     files = {name: digest(HERE / name) for name in ('7. Extract_features.py', 'feature_calculation.py', 'camera_selection.py', 'cam01_selection_policy.py', 'workbook_stream.py', '261011_04_엑셀서식.mjs')}
-    value = dict(version=VERSION, source_crop_signature=completion['signature'], source_database=str(SOURCE_DATABASE), source_database_bytes=SOURCE_DATABASE.stat().st_size, source_database_mtime_ns=SOURCE_DATABASE.stat().st_mtime_ns, source_feature_manifest=str(INPUT_ROOT / 'crops/feature_input_manifest.csv'), expected_rows=EXPECTED_ROWS, expected_keys=EXPECTED_KEYS, code_hashes=files, default_camera_boundary='CAM0 t/b1..4; CAM1 t/b5..12', policy='FROZEN_TRACK_QUALITY_AND_OBSERVATION_FALLBACK', raw_values_preserved=True, imputation_executed=False, feature_definitions='2작기 기본30종+정면3종 동결', camera_measurement_adapter='old measure() on current explicit crop-local mask + native bbox; slot_center preserved; absent confidence uses policy default zero')
+    files['mva_features.py'] = digest(CYCLE.MAIN_PREPROCESS / 'mva_features.py')
+    value = dict(version=VERSION, source_crop_signature=completion['signature'], source_database=str(SOURCE_DATABASE), source_database_bytes=SOURCE_DATABASE.stat().st_size, source_database_mtime_ns=SOURCE_DATABASE.stat().st_mtime_ns, source_feature_manifest=str(INPUT_ROOT / 'crops/feature_input_manifest.csv'), expected_rows=EXPECTED_ROWS, expected_keys=EXPECTED_KEYS, code_hashes=files, default_camera_boundary='CAM0 t/b1..4; CAM1 t/b5..12', policy='FROZEN_TRACK_QUALITY_AND_OBSERVATION_FALLBACK', raw_values_preserved=True, imputation_executed=False, feature_definitions='Shared contour and mask definitions; Table S2', camera_measurement_adapter='old measure() on current explicit crop-local mask + native bbox; slot_center preserved; absent confidence uses policy default zero')
     value['signature'] = hashlib.sha256(js(value).encode()).hexdigest()
     import ast
     tree = ast.parse(Path(__file__).read_text(encoding='utf-8'))
     bodies = [ast.dump(n, include_attributes=False) for n in tree.body if isinstance(n, ast.FunctionDef) and n.name in ('calculate', 'decode_mask', 'lettuce_key')]
-    value['calculation_signature'] = hashlib.sha256(js(dict(input_signature=completion['signature'], source_bytes=value['source_database_bytes'], source_mtime=value['source_database_mtime_ns'], feature_class=files['feature_calculation.py'], measurement=files['camera_selection.py'], calculation_bodies=bodies, metadata=META, features=FEATURES)).encode()).hexdigest()
+    value['calculation_signature'] = hashlib.sha256(js(dict(input_signature=completion['signature'], source_bytes=value['source_database_bytes'], source_mtime=value['source_database_mtime_ns'], feature_class=files['mva_features.py'], measurement=files['camera_selection.py'], calculation_bodies=bodies, metadata=META, features=FEATURES)).encode()).hexdigest()
     return value
 
 def source_records(conn):

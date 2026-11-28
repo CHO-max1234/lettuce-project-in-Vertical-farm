@@ -395,7 +395,7 @@ def run(mode, workers):
     completion = json.loads((CROP_ROOT / 'completion.json').read_text(encoding='utf-8'))
     if completion['verification_status'] != 'PASS' or completion['crop_count'] != 244456:
         raise ValueError("Invalid input or state in run (completion['verification_status'] != 'PASS' or completion['crop_count'] != 244456)")
-    signature = hashlib.sha256((sha(Path(__file__)) + sha(OLD_FEATURE) + completion['signature'] + mode).encode()).hexdigest()
+    signature = hashlib.sha256((sha(Path(__file__)) + sha(OLD_FEATURE) + sha(OLD_FEATURE.with_name('mva_features.py')) + completion['signature'] + mode).encode()).hexdigest()
     out = CROP_ROOT
     state = out / '_feature_run'
     state.mkdir(parents=True, exist_ok=True)

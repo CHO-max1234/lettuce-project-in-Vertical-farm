@@ -1,4 +1,4 @@
-"""Apply the frozen main C models to current targets and causal same-plant history. Environmental observations remain excluded and all legacy environment columns remain NaN."""
+"""Apply the released E05 Blend to the second cycle and causal same-plant history."""
 import sys as _sys
 from pathlib import Path as _Path
 _CYCLE_ROOT = _Path(__file__).resolve().parents[1]
@@ -160,7 +160,7 @@ def prepare():
         s3.require([Path(p).stat().st_size, Path(p).stat().st_mtime_ns] == before, 'Source SQLite changed')
     s3.require(not any((set(r) & {'human_label', 'fresh_weight_g', 'survey_date', 'lead_days'} for r in rows)), 'Labels in history model input')
     counts = dict(targets=len(current), history_extra=len(rows), combined=len(current) + len(rows), history_gate_ok=sum((g['model_eligible'] for g in gates)), history_gate_review=sum((not g['model_eligible'] for g in gates)))
-    report = dict(status='INPUTS_PREPARED', target_a_run=str(target_run), counts=counts, source_hashes=protected, source_db_snapshots=snapshots, history_date_counts=dict(sorted(Counter((r['capture_date'] for r in rows)).items())), ocr_rejected_before_daily_selection=dict(rejected), history_selection='same season/bed/physical slot/camera; feature OK; confirmed OCR; latest per observed day <= individual target capture cutoff', environment_observed_days=0, environment_features=cm.ENV_COLS, environment_policy='May unavailable and June rejected; all 17 variables NaN, no zero-fill, no interpolation', ec_schedule_used=False, model_feature_counts={k: len(v[0]) for (k, v) in models.items()}, embedding_contract='A supervised: five separate fold Nx128; C common: fixed B0 + frozen train-only PCA Nx128; no coordinate mixing', scale_verified=False, model_training=False, future_qc_used=False)
+    report = dict(status='INPUTS_PREPARED', target_a_run=str(target_run), counts=counts, source_hashes=protected, source_db_snapshots=snapshots, history_date_counts=dict(sorted(Counter((r['capture_date'] for r in rows)).items())), ocr_rejected_before_daily_selection=dict(rejected), history_selection='same season/bed/physical slot/camera; feature OK; confirmed OCR; latest per observed day <= individual target capture cutoff', environment_observed_days=0, environment_features=cm.ENV_COLS, environment_policy='May unavailable and June rejected; all 12 E05 environment variables NaN, no zero-fill, no interpolation', ec_schedule_used=False, model_feature_counts={k: len(v[0]) for (k, v) in models.items()}, embedding_contract='A supervised: five separate fold Nx128; C common: fixed B0 + frozen train-only PCA Nx128; no coordinate mixing', scale_verified=False, model_training=False, future_qc_used=False)
     signature = s3.sha(s3.LABEL_FILE) + s3.sha(__file__) + s3.sha(target_run / '01_A_step_predictions.csv')
     prep = PREP_ROOT / ('run_' + s3.stamp())
     prep.mkdir(parents=True, exist_ok=False)
@@ -252,7 +252,7 @@ def run_c(prep, report, combined):
     (run, upstream) = cm.choose_a_run(combined)
     out = OUTPUT_ROOT / ('run_' + s3.stamp())
     out.mkdir(parents=True, exist_ok=False)
-    started = dict(status='RUNNING', a_run=str(run), target_a_run=report['target_a_run'], input_preparation=str(prep), model_scope='frozen_season2_external_season3_environment_missing', source_hashes=model_hashes, model_training=False, environment_observed_days=0, ec_schedule_used=False, prediction_role='operational_ensemble_not_oof', selected='454columns_blend50')
+    started = dict(status='RUNNING', a_run=str(run), target_a_run=report['target_a_run'], input_preparation=str(prep), model_scope='e05_external_cycle2_environment_missing', source_hashes=model_hashes, model_training=False, environment_observed_days=0, ec_schedule_used=False, prediction_role='operational_ensemble_not_oof', selected=CYCLE.C_MODEL_TAG)
     s3.write_json(out / 'started.json', started)
     t = time.time()
     with closing(sqlite3.connect(out / 'working.sqlite3')) as db:
@@ -329,7 +329,7 @@ def verify_and_evaluate(out, prep, report):
             pred = cm.predict(f, models)
             s3.require(math.isclose(float(c['c_step_pred_weight_g']), float(pred['blend50'][0]), rel_tol=1e-12), 'C saved prediction mismatch')
             s3.require(np.isfinite(cemb[idx]).all(), 'Target common embedding missing')
-        evaluated.append(dict(sample_key=label['sample_key'], record_id=a['record_id'], embedding_row_index=idx, survey_date=label['survey_date'].strftime('%Y-%m-%d'), capture_date=a['capture_date'], lead_days=label['lead_days'], bed_id=a['bed_id'], physical_slot=a['physical_slot'], human_label=label['human_label'], fresh_weight_g=label['fresh_weight_g'], a_step_status=a['a_step_status'], a_step_pred_weight_g=float(a['pred_weight_g']) if a['pred_weight_g'] else None, **{k: float(v) if k.endswith('_g') and v else int(v) if k == 'c_step_history_n_days' and v else v for (k, v) in c.items() if k.startswith('c_step_')}))
+        evaluated.append(dict(sample_key=label['sample_key'], record_id=a['record_id'], embedding_row_index=idx, survey_date=label['survey_date'].strftime('%Y-%m-%d'), capture_date=a['capture_date'], lead_days=label['lead_days'], bed_id=a['bed_id'], physical_slot=a['physical_slot'], human_label=label['human_label'], heading_stage_reference_prediction=c['cnn_pred_stage'], fresh_weight_g=label['fresh_weight_g'], a_step_status=a['a_step_status'], a_step_pred_weight_g=float(a['pred_weight_g']) if a['pred_weight_g'] else None, **{k: float(v) if k.endswith('_g') and v else int(v) if k == 'c_step_history_n_days' and v else v for (k, v) in c.items() if k.startswith('c_step_')}))
     metrics = []
     groups = [('ALL_MATCHED', evaluated)] + [(d, [r for r in evaluated if r['survey_date'] == d]) for d in sorted(set((r['survey_date'] for r in evaluated)))]
     groups += [('SAME_CALENDAR_DAY', [r for r in evaluated if r['lead_days'] == 0]), ('PAST_1_TO_3_DAYS', [r for r in evaluated if r['lead_days'] > 0])]
@@ -339,12 +339,22 @@ def verify_and_evaluate(out, prep, report):
             y = np.array([r['fresh_weight_g'] for r in good], float)
             p = np.array([r[col] for r in good], float)
             metrics.append(dict(group=group, model=name, targets=len(rr), predicted=len(good), unavailable=len(rr) - len(good), MAE_g=mean_absolute_error(y, p), RMSE_g=math.sqrt(mean_squared_error(y, p)), bias_g=float((p - y).mean()), R2=r2_score(y, p) if len(y) > 1 else None, environment_observed_days=0))
+    from sklearn.metrics import f1_score
+
+    heading = [row for row in evaluated
+               if row['c_step_status'] == 'OK' and row['heading_stage_reference_prediction'] != '']
+    heading_stage = dict(source='single_refitted_reference', n=len(heading),
+                         macro_f1=float(f1_score(
+                             [int(row['human_label']) for row in heading],
+                             [int(float(row['heading_stage_reference_prediction'])) for row in heading],
+                             labels=[0, 1, 2, 3, 4], average='macro', zero_division=0,
+                         )) if heading else None)
     ev = out / 'evaluation'
     ev.mkdir(exist_ok=False)
     save_csv(ev / 'metrics.csv', metrics)
     save_csv(ev / 'target_predictions.csv', evaluated)
     s3.save_workbooks([dict(path=str(ev / 'Cstep_evaluation.xlsx'), sheets=[s3.sheet_spec('Metrics', metrics), s3.sheet_spec('Target_predictions', evaluated)])], 'c_evaluation')
-    report_out = dict(status='PASS', targets=len(evaluated), predicted=sum((r['c_step_status'] == 'OK' for r in evaluated)), unavailable=sum((r['c_step_status'] != 'OK' for r in evaluated)), aligned_observations=n, supervised_embedding_shapes=[n, 128], common_embedding_shape=list(cemb.shape), stage_probabilities_shape=list(probs.shape), target_A_values_unchanged=True, environment_17_all_nan=True, future_history_used=False, future_injection_invariance_pass=True, five_fold_stage_mean_verified=True, generated_environment_feature_count=17, selected_environment_feature_count=sum((c in feature_rows[0] for c in cm.ENV_COLS)), verification_script_sha256=s3.sha(__file__), inference_script_sha256=report['source_hashes'][str(Path(__file__))], scope='32 external matched targets only; history-only rows excluded from metrics; not OOF or complete-environment validation', metrics=metrics, protected_sources_unchanged=True, model_training=False, output_hashes={str(p): s3.sha(p) for p in ev.iterdir() if p.is_file()})
+    report_out = dict(status='PASS', targets=len(evaluated), predicted=sum((r['c_step_status'] == 'OK' for r in evaluated)), unavailable=sum((r['c_step_status'] != 'OK' for r in evaluated)), aligned_observations=n, supervised_embedding_shapes=[n, 128], common_embedding_shape=list(cemb.shape), stage_probabilities_shape=list(probs.shape), target_A_values_unchanged=True, heading_stage=heading_stage, e05_environment_all_nan=True, future_history_used=False, future_injection_invariance_pass=True, five_fold_stage_mean_verified=True, generated_environment_feature_count=len(cm.ENV_COLS), selected_environment_feature_count=sum((c in feature_rows[0] for c in cm.ENV_COLS)), verification_script_sha256=s3.sha(__file__), inference_script_sha256=report['source_hashes'][str(Path(__file__))], scope='32 external matched targets only; history-only rows excluded from metrics; not OOF or complete-environment validation', metrics=metrics, protected_sources_unchanged=True, model_training=False, output_hashes={str(p): s3.sha(p) for p in ev.iterdir() if p.is_file()})
     s3.write_json(ev / 'completion.json', report_out)
     s3.write_json(OUTPUT_ROOT / 'latest_completed.json', dict(run=str(out), evaluation=str(ev)))
     print(json.dumps(report_out, ensure_ascii=False, indent=2), flush=True)

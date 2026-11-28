@@ -427,7 +427,8 @@ def main():
     out = args.output_dir / ('run_' + datetime.now().strftime('%Y%m%d_%H%M%S_%f'))
     out.mkdir(parents=True, exist_ok=False)
     before = args.input.stat()
-    summary = dict(status='RUNNING', input=str(args.input), model_run=str(args.run), model_bundle_sha256=sha256(args.run / 'selected_model_bundle.json'), script_sha256=sha256(__file__), device=str(device), torch=str(torch.__version__), batch_size=args.batch_size, selected_model='cnn_only', front_used_in_prediction=False, embedding_layout='fold_N/embedding.npy: row=embedding_row_index; columns=emb_000..127; separate coordinates per fold', prediction_role='operational_ensemble_not_oof', top_policy='all upstream-selected CAM01 rows retained', front_policy='same season/bed/image date/physical slot; nearest time; no cross-date; may be after top, see front_after_top')
+    summary = dict(status='RUNNING', input=str(args.input), model_run=str(args.run), model_bundle_sha256=sha256(args.run / 'selected_model_bundle.json'), script_sha256=sha256(__file__), device=str(device), torch=str(torch.__version__), batch_size=args.batch_size, selected_model='cnn_only', front_used_in_prediction=False, embedding_layout='fold_N/embedding.npy: row=embedding_row_index; columns=emb_000..127; separate coordinates per fold', prediction_role='operational_ensemble_not_oof',
+                   stage_probability_source='five_paired_stage_weight_folds', top_policy='all upstream-selected CAM01 rows retained', front_policy='same season/bed/image date/physical slot; nearest time; no cross-date; may be after top, see front_after_top')
     save_json(out / 'run_started.json', summary)
     try:
         with closing(sqlite3.connect(out / 'working.sqlite3')) as db:

@@ -1,4 +1,4 @@
-"""Run frozen cycle-4 environment, CNN, A and C evaluation in one new run."""
+"""Run third-cycle preprocessing and E05 temporal validation."""
 from pathlib import Path
 import sys
 PROJECT_ROOT=Path(__file__).resolve().parents[1]
@@ -16,14 +16,16 @@ from datetime import datetime
 def check_models():
     """Verify the shared artifacts and distinct cycle-4 front model."""
     inspector=load_module('cycle4_model_inspector',CYCLE.MAIN_PIPELINE/'model_contract.py')
-    report=inspector.inspect_artifacts(CYCLE.ARTIFACT_ROOT,CYCLE.C_MODEL_TAG)
-    policy=CYCLE.LOCAL_ARTIFACT_ROOT/'front_inference_policy.json'
-    front_ready=policy.is_file() and CYCLE.BED_FRONT_MODEL.is_file()
+    report = inspector.inspect_artifacts(CYCLE.ARTIFACT_ROOT, CYCLE.C_MODEL_TAG,
+                                         CYCLE.C_MODELS, CYCLE.HARVEST_RULE)
+    policy = CYCLE.LOCAL_ARTIFACT_ROOT / 'front_inference_policy.json'
+    front_ready = policy.is_file() and CYCLE.BED_FRONT_MODEL.is_file()
     if front_ready:
-        front_ready=digest(CYCLE.BED_FRONT_MODEL)==json.loads(policy.read_text(encoding='utf-8'))['model_sha256']
-    from runtime import load_legacy_components
-    models,hashes=load_legacy_components() if report['status']=='FILES_VERIFIED' else ({},{})
-    return dict(status='READY' if report['status']=='FILES_VERIFIED' and front_ready else 'MODELS_REQUIRED',shared=report,cycle4_front_ready=front_ready,feature_counts={k:len(v[0]) for k,v in models.items()},model_identity=CYCLE.C_MODEL_TAG,training=False,model_inference=False)
+        front_ready = digest(CYCLE.BED_FRONT_MODEL) == json.loads(
+            policy.read_text(encoding='utf-8'))['model_sha256']
+    return dict(status='READY' if report['pipeline_ready'] and front_ready else 'MODELS_REQUIRED',
+                shared=report, cycle4_front_ready=front_ready, model_identity=CYCLE.C_MODEL_TAG,
+                feature_counts=report['c_step']['feature_counts'], training=False, model_inference=False)
 
 def check_inputs(start="models"):
     """Check required source paths, labels and disjoint output placement."""
@@ -33,7 +35,7 @@ def check_inputs(start="models"):
     for p in PROJECT_ROOT.rglob('*.py'):
         compile(p.read_text(encoding='utf-8-sig'),str(p),'exec')
     out=CYCLE.OUTPUT_ROOT.resolve()
-    for source in [CYCLE.SOURCE_ROOT,CYCLE.ARTIFACT_ROOT,CYCLE.TARGET_FILE.parent,CYCLE.SOURCE115.parent,CYCLE.ENVIRONMENT_FILE.parent]:
+    for source in [CYCLE.SOURCE_ROOT,CYCLE.ARTIFACT_ROOT,CYCLE.TARGET_FILE.parent,CYCLE.SOURCE115.parent,CYCLE.ENVIRONMENT_FILE.parent,CYCLE.C_MODELS]:
         source=source.resolve()
         if out==source or source in out.parents or out in source.parents:problems.append('Use a separate output directory: '+str(out))
     if start=='preprocessing':
@@ -98,12 +100,17 @@ def execute(args):
         c_run=pointer('models/05_C-step');state['c_run']=str(c_run)
         c_pointer=json.loads((run/'models/05_C-step/latest_completed.json').read_text(encoding='utf-8'))
         evaluation=Path(c_pointer['evaluation']);assert evaluation.resolve().is_relative_to(run)
-        shutil.copy2(evaluation/'01_current89_A_C_comparison.csv',run/'predictions_top89.csv')
+        stage('harvest_decision', 'model/6. Decide_harvest.py',
+              ['--c-run', c_run, '--target-evaluation', evaluation / '01_current89_A_C_comparison.csv'])
+        d_run = pointer('models/07_D-step')
+        state['d_run'] = str(d_run)
+        shutil.copy2(d_run / 'target_predictions.csv', run / 'predictions_top89.csv')
+        shutil.copy2(d_run / 'target_harvest_metrics.json', run / 'harvest_metrics.json')
         if not args.skip_front:
             stage('front_cnn_separate','model/5. Evaluate_front_stage.py')
             front=pointer('models/06_front_CNN');state['front_run']=str(front)
             shutil.copy2(front/'02_front26_predictions_and_truth.csv',run/'predictions_front26.csv')
-        state.update(status='COMPLETE',final_output=str(run/'predictions_top89.csv'),d_step='NOT_RUN_NO_LATE_STAGE_TRUTH')
+        state.update(status='COMPLETE',final_output=str(run/'predictions_top89.csv'),d_step='COMPLETE_FIXED_E05_RULE')
         save();print('Cycle complete:',run,flush=True)
     except BaseException as exc:
         state.update(status='FAILED',error=f'{type(exc).__name__}: {exc}');save();raise

@@ -810,7 +810,8 @@ def main():
 
                 summary.append(['Item', 'Value'])
 
-                metadata = dict(input=str(FEATURE_XLSX), input_sheet=FEATURE_SHEET, model=str(MODEL_PT), model_sha256=model_hash, inference_signature=signature, device=str(device), image_size=size, completed_at=time.strftime('%Y-%m-%d %H:%M:%S'), elapsed_seconds=round(time.time() - started, 1), **dict(counters))
+                metadata = dict(input=str(FEATURE_XLSX), input_sheet=FEATURE_SHEET,
+                                heading_stage_role='single_reference_classifier', model=str(MODEL_PT), model_sha256=model_hash, inference_signature=signature, device=str(device), image_size=size, completed_at=time.strftime('%Y-%m-%d %H:%M:%S'), elapsed_seconds=round(time.time() - started, 1), **dict(counters))
 
                 for (key, value) in metadata.items():
 

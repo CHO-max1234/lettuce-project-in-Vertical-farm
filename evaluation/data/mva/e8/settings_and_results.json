@@ -1,0 +1,160 @@
+{
+  "metrics": [
+    {
+      "model": "soft_ce",
+      "n": 668,
+      "beds": 19,
+      "accuracy": 0.7949101796407185,
+      "macro_f1": 0.7765346264923702,
+      "stage3_recall": 0.45977011494252873,
+      "stage4_recall": 0.7978723404255319,
+      "stage4_correct": 75,
+      "stage4_n": 94,
+      "large_errors": 3,
+      "large_error_rate": 0.004491017964071856,
+      "expected_stage_mae": 0.21125091075800315,
+      "soft_ce": 0.5835666797355668,
+      "stage3_to_4": 12,
+      "stage4_to_3": 18
+    },
+    {
+      "model": "soft_ordinal",
+      "n": 668,
+      "beds": 19,
+      "accuracy": 0.7949101796407185,
+      "macro_f1": 0.7765346264923702,
+      "stage3_recall": 0.45977011494252873,
+      "stage4_recall": 0.7978723404255319,
+      "stage4_correct": 75,
+      "stage4_n": 94,
+      "large_errors": 3,
+      "large_error_rate": 0.004491017964071856,
+      "expected_stage_mae": 0.21137507045388065,
+      "soft_ce": 0.5837428525749123,
+      "stage3_to_4": 12,
+      "stage4_to_3": 18
+    }
+  ],
+  "ordinal_settings": {
+    "variant": "soft_ordinal",
+    "fold": 0,
+    "seed": 20260917,
+    "pilot_batches": null,
+    "parent": "best.pt",
+    "parent_sha256": "9d0f4cecb283d46de9c287d5da3f7d2ae6dbc06ae5aa9eba784bac776be06cc6",
+    "manifest_sha256": "24dfad1aec2b2b0c70215f73966ad13e1c101d1a7b2aa74c13718659a281f98a",
+    "image_cache_sha256": "cda1119681bb8cabfbd0581399668bbc28a5ff68a6b1b51b84d4c219bd25a953",
+    "source_sha256": "787b94a806b1443f707d60335ae0aad882ae533262afcc56d08506f32c13bc14",
+    "batch_size": 32,
+    "learning_rates": [
+      3e-05,
+      3e-05,
+      3e-05,
+      3e-05,
+      3e-05,
+      3e-05,
+      3e-05
+    ],
+    "weight_decay": 0.0001,
+    "amp_initial_scale": 1024.0,
+    "weight_reduction": "weighted mean",
+    "ordinal_lambda": 0.1,
+    "n_train": 2750,
+    "n_validation": 0,
+    "n_evaluation": 668,
+    "class_weights": {
+      "0": 1.1726039399558574,
+      "1": 0.9033403228420636,
+      "2": 0.7761505257063329,
+      "3": 1.1568057370976317,
+      "4": 1.25
+    },
+    "camera_weights": {
+      "cam0": 0.6313087395543334,
+      "cam1": 1.9834796954927585,
+      "cam2": 2.0
+    },
+    "sample_weight_sha256": "903ceb1c4ede2271a8b3cbb1e86e920610be6d5eadfdc9ee2165287cc6cf2817",
+    "torch": "2.11.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "checkpoint_selection": "fixed final epoch"
+  },
+  "paired_conditions_verified": true,
+  "test_image_ids_matched": 668,
+  "confusion_counts": {
+    "soft_ce": [
+      [
+        93,
+        10,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        138,
+        21,
+        1,
+        0
+      ],
+      [
+        0,
+        7,
+        185,
+        27,
+        1
+      ],
+      [
+        0,
+        0,
+        35,
+        40,
+        12
+      ],
+      [
+        0,
+        0,
+        1,
+        18,
+        75
+      ]
+    ],
+    "soft_ordinal": [
+      [
+        93,
+        10,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        138,
+        21,
+        1,
+        0
+      ],
+      [
+        0,
+        7,
+        185,
+        27,
+        1
+      ],
+      [
+        0,
+        0,
+        35,
+        40,
+        12
+      ],
+      [
+        0,
+        0,
+        1,
+        18,
+        75
+      ]
+    ]
+  }
+}

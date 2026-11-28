@@ -57,8 +57,8 @@ def inspect_configuration(start):
             problems.append('Missing stage code: ' + str(path))
     if start == 'preprocessing' and CYCLE.PREPROCESS_PROFILE:
         problems.append('Integrated raw-image execution uses settings.py; run an existing-bed profile with preprocessing/pipeline_runner.py separately.')
-    for source in (CYCLE.DATA_ROOT, CYCLE.ARTIFACT_ROOT, CYCLE.PREPROCESSED_INPUT):
-        if OUTPUT == source.resolve() or OUTPUT in source.resolve().parents:
+    for source in (CYCLE.DATA_ROOT, CYCLE.ARTIFACT_ROOT, CYCLE.C_MODELS, CYCLE.PREPROCESSED_INPUT):
+        if OUTPUT == source.resolve() or OUTPUT in source.resolve().parents or source.resolve() in OUTPUT.parents:
             problems.append('Output directory must not contain source data or model artifacts: ' + str(OUTPUT))
     required = {k: v for (k, v) in PATHS.items() if start == 'models' or k in {'environment', 'growth', 'stage_model', 'a_model', 'c_models', 'd_rule'}}
     if start == 'preprocessing':
@@ -72,7 +72,7 @@ def inspect_configuration(start):
             contracts = {mode: len(meta['features']) for (mode, (_, meta)) in components.items()}
             for (mode, (folder, meta)) in components.items():
                 for record in meta['seeds']:
-                    model = folder / f"seed_{record['seed']}.cbm"
+                    model = folder / record['model']
                     if not model.is_file():
                         missing.append({'input': mode, 'path': str(model)})
         except (ValueError, KeyError, FileNotFoundError) as exc:
@@ -120,13 +120,14 @@ def signature() -> dict:
     files.update({'wrapper': THIS, 'input_adapter': CODE_BASE / 'pipeline' / 'stage_inputs.py', 'metrics_adapter': CODE_BASE / 'pipeline' / 'stage_metrics.py', 'final_adapter': CODE_BASE / 'pipeline' / 'final_xlsx.py'})
     files['a_bundle'] = PATHS['a_model'] / 'selected_model_bundle.json'
     files['a_selection'] = PATHS['a_model'] / 'MODEL_SELECTION_FROZEN.json'
+    files['threshold_origin'] = CYCLE.LEGACY_HARVEST_RULE
     for fold in json.loads(files['a_bundle'].read_text(encoding='utf-8-sig'))['folds']:
         for item in fold['files']:
             files['a_artifact/' + item['path']] = PATHS['a_model'] / item['path']
     for (mode, (folder, metadata)) in component_contracts(PATHS['c_models']).items():
-        files[mode + '_ensemble'] = folder / 'ensemble.json'
+        files['e05_training_receipt'] = metadata['receipt']
         for record in metadata['seeds']:
-            files[f"{mode}_{record['seed']}"] = folder / f"seed_{record['seed']}.cbm"
+            files[f"{mode}_{record['seed']}"] = folder / record['model']
     for path in CODE_BASE.rglob('*.py'):
         files['code/' + path.relative_to(CODE_BASE).as_posix()] = path
     files['pca'] = CYCLE.PCA_FILE
@@ -193,8 +194,8 @@ def run_models() -> None:
     try:
         labels_csv = FOLDERS['raw'] / 'growth_labels.csv'
         stage(state, state_file, 'growth_raw', [labels_csv], lambda : build_growth(GROWTH, labels_csv))
-        environment_csv = FOLDERS['raw'] / 'environment_daily_from_raw.csv'
-        stage(state, state_file, 'environment_raw', [environment_csv], lambda : build_environment(ENVIRONMENT, environment_csv))
+        environment_csv = FOLDERS['raw'] / 'environment_daily_base.csv'
+        stage(state, state_file, 'environment_daily', [environment_csv], lambda : build_environment(ENVIRONMENT, environment_csv))
         labels = labels_from_csv(labels_csv)
         feature_subset = FOLDERS['input'] / 'model_feature_subset.xlsx'
         manifest_subset = FOLDERS['input'] / 'model_crop_manifest.csv'
@@ -278,7 +279,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     configure(args.start, args.output, args.device)
     if args.check_models:
-        report = inspect_artifacts(CYCLE.ARTIFACT_ROOT, CYCLE.C_MODEL_TAG)
+        report = inspect_artifacts(CYCLE.ARTIFACT_ROOT, CYCLE.C_MODEL_TAG, CYCLE.C_MODELS, CYCLE.HARVEST_RULE)
         print(json.dumps(report, indent=2))
         return 0 if report['status'] == 'FILES_VERIFIED' else 2
     report = inspect_configuration(args.start)

@@ -1,0 +1,4 @@
+﻿period,cam1_images,valid_human,agreement,disagreement,invalid_human,no_ocr_with_valid_human,agreement_percent
+2026-03-08 to 2026-04-12,7352,7081,6779,302,271,270,95.735066
+2026-04-13 to 2026-05-04,6214,6171,5941,230,43,216,96.272889
+combined,13566,13252,12720,532,314,486,95.985512

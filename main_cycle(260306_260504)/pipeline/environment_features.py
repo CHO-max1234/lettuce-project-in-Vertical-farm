@@ -28,6 +28,9 @@ def _column(header: list[str], names: tuple[str, ...], *, required: bool=True) -
     return None
 
 def inspect(path: Path) -> dict:
+    if path.suffix.lower() == '.csv':
+        rows = read_e05_daily(path)
+        return {'sheet': path.name, 'kind': 'e05_daily', 'days': len(rows)}
     book = load_workbook(path, read_only=True, data_only=True)
     try:
         sheet = book.worksheets[0]
@@ -60,7 +63,36 @@ def _vpd(temp_c: float, rh: float) -> float:
     saturation = 0.6108 * math.exp(17.27 * temp_c / (temp_c + 237.3))
     return saturation * (1 - rh / 100)
 
+def read_e05_daily(path: Path) -> list[dict]:
+    """Read the daily record used for the development-cycle E05 features."""
+    renamed = {'temp_mean': 'air_mean', 'ec_mean': 'daily_average_ec',
+               'minute_count': 'minute_n', 'valid_stress_hour_count': 'valid_hour_n'}
+    columns = {name: renamed.get(name, name) for name in BASE_COLUMNS}
+    with path.open(encoding='utf-8-sig', newline='') as source:
+        reader = csv.DictReader(source)
+        missing = set(columns.values()) - set(reader.fieldnames or ())
+        if missing:
+            raise ValueError(f'E05 daily inputs missing columns: {sorted(missing)}')
+        rows = [{name: row[column] for name, column in columns.items()} for row in reader]
+    dates = [date.fromisoformat(row['date']) for row in rows]
+    if not dates or dates != sorted(set(dates)):
+        raise ValueError('E05 daily sensor rows must have unique, ordered dates')
+    return rows
+
+
 def build(raw: Path, output: Path) -> dict:
+    if raw.suffix.lower() == '.csv':
+        rows = read_e05_daily(raw)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        with output.open('w', encoding='utf-8-sig', newline='') as handle:
+            writer = csv.DictWriter(handle, fieldnames=BASE_COLUMNS)
+            writer.writeheader()
+            writer.writerows(rows)
+        report = {'status': 'READY', 'source': str(raw), 'kind': 'e05_daily',
+                  'daily_output': str(output), 'days': len(rows),
+                  'method': 'Daily source used by the E05 development-cycle run'}
+        output.with_suffix('.summary.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
+        return report
     metadata = inspect(raw)
     ix = metadata['columns']
     book = load_workbook(raw, read_only=True, data_only=True)

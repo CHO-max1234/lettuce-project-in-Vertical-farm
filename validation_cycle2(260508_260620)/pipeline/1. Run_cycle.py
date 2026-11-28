@@ -16,17 +16,13 @@ from datetime import datetime
 PREPROCESSING = [('bed_top', '1. Segment_beds_top.py', []), ('bed_front', '1. Segment_beds_front.py', ['--mode', 'run']), ('ocr', '2. Read_bed_numbers.py', []), ('brightness', '3. Normalize_brightness.py', []), ('scale', '4. Estimate_scale.py', []), ('bboxes', '5. Build_plant_bboxes.py', []), ('coordinate_refinement', '6. Refine_slot_geometry.py', []), ('crops', '7. Extract_plant_crops.py', ['--run']), ('features', '8. Extract_features.py', ['--run-full']), ('growth_qc', '9. Assess_growth.py', [])]
 
 def check_models():
-    """Verify shared files and this external cycle's historical model contract."""
     inspector = load_shared('cycle3_artifact_inspector', 'pipeline/model_contract.py')
-    files = inspector.inspect_artifacts(CYCLE.ARTIFACT_ROOT, CYCLE.C_MODEL_TAG)
-    metadata = {}
-    for mode in ('direct_stacking', 'residual'):
-        path = CYCLE.C_MODELS / mode / 'ensemble.json'
-        if path.is_file():
-            metadata[mode] = json.loads(path.read_text(encoding='utf-8-sig'))
-    rule = json.loads(CYCLE.HARVEST_RULE.read_text(encoding='utf-8-sig')) if CYCLE.HARVEST_RULE.is_file() else {}
-    compatible = len(metadata) == 2 and metadata['direct_stacking']['features'] == metadata['residual']['features'] + ['pred_weight_cnn'] and (rule.get('weight_model') == CYCLE.C_MODEL_TAG) and (files.get('c_step', {}).get('packaged_model') == CYCLE.C_MODEL_TAG)
-    return dict(status='READY' if files['status'] == 'FILES_VERIFIED' and compatible else 'MODELS_REQUIRED', files_status=files['status'], files_checked=files['files_checked'], missing=files['missing'], mismatched=files['mismatched'], feature_counts={mode: len(item['features']) for (mode, item) in metadata.items()}, model_identity=CYCLE.C_MODEL_TAG, environment_protocol=CYCLE.ENVIRONMENT_SCHEMA, environment_observations_used=0, model_training=False, contract_compatible=compatible, model_inference=False, writes=0)
+    report = inspector.inspect_artifacts(CYCLE.ARTIFACT_ROOT, CYCLE.C_MODEL_TAG,
+                                         CYCLE.C_MODELS, CYCLE.HARVEST_RULE)
+    return dict(status='READY' if report['pipeline_ready'] else 'MODELS_REQUIRED',
+                shared=report, feature_counts=report['c_step']['feature_counts'],
+                model_identity=CYCLE.C_MODEL_TAG, environment_protocol=CYCLE.ENVIRONMENT_SCHEMA,
+                environment_observations_used=0, model_training=False, model_inference=False)
 
 def inspect_inputs(start):
     """Read-only checks; this does not establish full raw-batch completion."""
@@ -43,7 +39,7 @@ def inspect_inputs(start):
     else:
         paths.update(features=CYCLE.INPUT_FEATURE_DB, crops=CYCLE.INPUT_CROP_DB, masks=CYCLE.INPUT_MASK_DB, crop_images=CYCLE.INPUT_CROP_ROOT, crop_completion=CYCLE.PREPROCESSED_INPUT / CYCLE.CROP_FOLDER / 'completion.json', feature_completion=CYCLE.PREPROCESSED_INPUT / CYCLE.CROP_FOLDER / 'feature_completion.json')
     missing = {name: str(path) for (name, path) in paths.items() if not path.exists()}
-    source_roots = [CYCLE.PREPROCESSED_INPUT, CYCLE.RAW_TOP_ROOT, CYCLE.RAW_FRONT_ROOT, CYCLE.LABEL_FILE.parent, CYCLE.ARTIFACT_ROOT]
+    source_roots = [CYCLE.PREPROCESSED_INPUT, CYCLE.RAW_TOP_ROOT, CYCLE.RAW_FRONT_ROOT, CYCLE.LABEL_FILE.parent, CYCLE.ARTIFACT_ROOT, CYCLE.C_MODELS]
     output = CYCLE.OUTPUT_ROOT.resolve()
     for source in source_roots:
         source = source.resolve()

@@ -73,61 +73,12 @@ def load_module(name, path):
     sys.modules[name] = module
     spec.loader.exec_module(module)
     return module
-LEGACY_ENVIRONMENT_COLUMNS = ['effective_gdd_cum', 'effective_gdd_day', 'gdd_loss_ratio', 'daily_env_penalty', 'past_7d_env_penalty_mean', 'heat_hours_28_ratio', 'heat_degree_hours_28', 'vpd_hours_ratio_1_8', 'vpd_degree_hours_1_8', 'hot_dry_load_28_1_8', 'past_7d_hot_dry_load_sum', 'ec_penalty', 'water_air_gap_day', 'water_air_gap_day_abs', 'is_ec_shock', 'past_7d_effective_gdd_sum', 'past_7d_gdd_loss_ratio_mean']
-
-def load_legacy_components():
-    """Read the unchanged final C models for this missing-environment protocol."""
-    from catboost import CatBoostRegressor
-    (result, hashes) = ({}, {})
-    for mode in ('direct_stacking', 'residual'):
-        folder = CYCLE.C_MODELS / mode
-        path = folder / 'ensemble.json'
-        metadata = json.loads(path.read_text(encoding='utf-8-sig'))
-        if metadata['mode'] != mode or not metadata['seeds']:
-            raise ValueError('Invalid frozen ensemble: ' + str(path))
-        estimators = []
-        for item in metadata['seeds']:
-            model_path = folder / f"seed_{item['seed']}.cbm"
-            actual = digest(model_path)
-            if actual != item['model_sha256']:
-                raise ValueError('Frozen C model changed: ' + str(model_path))
-            model = CatBoostRegressor()
-            model.load_model(str(model_path))
-            if model.feature_names_ != metadata['features']:
-                raise ValueError('Frozen feature order differs: ' + str(model_path))
-            estimators.append(model)
-            hashes[str(model_path)] = actual
-        result[mode] = (metadata['features'], estimators)
-        hashes[str(path)] = digest(path)
-    if result['direct_stacking'][0] != result['residual'][0] + ['pred_weight_cnn']:
-        raise ValueError('Stacking/residual feature order differs')
-    for path in (CYCLE.PCA_FILE, CYCLE.BACKBONE_FILE, CYCLE.A_MODEL / 'selected_model_bundle.json'):
-        hashes[str(path)] = digest(path)
-    return (result, hashes)
-
-def missing_environment(frame, daily):
-    """Keep every legacy environment field unavailable for this external cycle."""
-    import numpy as np
-    import pandas as pd
-    if len(daily):
-        raise ValueError('This protocol requires excluded environmental observations')
-    rows = []
-    for row in frame.itertuples():
-        values = {name: np.nan for name in LEGACY_ENVIRONMENT_COLUMNS}
-        values.update(manifest_row_id=row.manifest_row_id, prediction_cutoff=row.prediction_cutoff, env_daily_source_date=pd.NaT, env_past_7d_observed_days=0, env_missing_reason='EXTERNAL_ENVIRONMENT_EXCLUDED', env_daily_join_source='missing', env_lag_join_source='missing')
-        rows.append(values)
-    return pd.DataFrame(rows)
 
 def load_shared(name, relative):
     """Use shared code with this cycle's paths and explicit frozen contract."""
     for path in (CYCLE.MAIN_ROOT, CYCLE.MAIN_PIPELINE, CYCLE.MAIN_PREPROCESS, CYCLE.MAIN_PREPROCESS / '_support' / 'cam01'):
         sys.path.insert(0, str(path))
-    module = load_module(name, CYCLE.MAIN_ROOT / relative)
-    if relative == 'model/3. Fuse_growth_history.py':
-        module.ENV_COLS = list(LEGACY_ENVIRONMENT_COLUMNS)
-        module.load_models = load_legacy_components
-        module.join_current = missing_environment
-    return module
+    return load_module(name, CYCLE.MAIN_ROOT / relative)
 
 def write_workbooks(specifications):
     """Write value-only XLSX without a Codex or Node runtime."""

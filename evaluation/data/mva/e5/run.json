@@ -1,0 +1,6839 @@
+{
+  "complete": true,
+  "finished_at": "2026-11-26T23:01:19.131411+09:00",
+  "catboost": "1.2.10",
+  "model_fits": 18,
+  "split_counts": {
+    "train": 801,
+    "valid": 219,
+    "test": 268
+  },
+  "params": {
+    "loss_function": "RMSE",
+    "eval_metric": "MAE",
+    "iterations": 4000,
+    "learning_rate": 0.02,
+    "depth": 6,
+    "l2_leaf_reg": 5.0,
+    "od_type": "Iter",
+    "od_wait": 250,
+    "nan_mode": "Min",
+    "task_type": "CPU",
+    "thread_count": -1,
+    "allow_writing_files": false,
+    "use_best_model": true
+  },
+  "random_seeds": [
+    260725,
+    260726,
+    260727
+  ],
+  "cases": [
+    {
+      "tag": "current",
+      "label": "현재 정보",
+      "count": 163
+    },
+    {
+      "tag": "current_env",
+      "label": "현재 + 환경",
+      "count": 175
+    },
+    {
+      "tag": "current_history",
+      "label": "현재 + 영상·추적 이력",
+      "count": 291
+    },
+    {
+      "tag": "stacking",
+      "label": "현재 + 환경 + 영상·추적 이력",
+      "count": 303
+    },
+    {
+      "tag": "direct",
+      "label": "Direct",
+      "count": 302
+    },
+    {
+      "tag": "residual",
+      "label": "Residual",
+      "count": 302
+    }
+  ],
+  "before_counts": {
+    "before_stacking": 311,
+    "before_direct": 310,
+    "before_residual": 310
+  },
+  "input_audit": {
+    "counts": {
+      "현재 영상": 25,
+      "현재 임베딩": 128,
+      "현재 단계 CNN": 9,
+      "영상 이력": 89,
+      "임베딩 이력": 11,
+      "CNN 이력": 17,
+      "추적·시간": 11,
+      "환경": 12,
+      "현재 생체중 CNN": 1
+    },
+    "split_by_date": {
+      "train": {
+        "5월 4일 당일": 723,
+        "5월 4일 이전": 78
+      },
+      "valid": {
+        "5월 4일 당일": 189,
+        "5월 4일 이전": 30
+      },
+      "test": {
+        "5월 4일 당일": 231,
+        "5월 4일 이전": 37
+      }
+    },
+    "stage3_changed_rows": 24,
+    "roi_matches_old_mask_rows": 1288,
+    "environment_source_days": [
+      "2026-03-19",
+      "2026-05-04"
+    ],
+    "minute_readings": 60100,
+    "valid_hourly_readings": 977,
+    "no_prior_environment_rows": 27,
+    "current_cnn_replay_max_difference_g": 0.125,
+    "case_counts": {
+      "current": 163,
+      "current_env": 175,
+      "current_history": 291,
+      "stacking": 303,
+      "direct": 302,
+      "residual": 302
+    }
+  },
+  "metrics": {
+    "valid": {
+      "전체": {
+        "cnn": {
+          "n": 219,
+          "mae": 15.30883060384491,
+          "rmse": 22.24929601026424,
+          "r2": 0.7610797940216206
+        },
+        "current": {
+          "n": 219,
+          "mae": 15.562297512604047,
+          "rmse": 21.78519238297184,
+          "r2": 0.7709432304568288
+        },
+        "current_env": {
+          "n": 219,
+          "mae": 14.677213437220155,
+          "rmse": 20.715387543863624,
+          "r2": 0.7928874301428704
+        },
+        "current_history": {
+          "n": 219,
+          "mae": 12.080773262576619,
+          "rmse": 17.004112283595926,
+          "r2": 0.8604505077609763
+        },
+        "stacking": {
+          "n": 219,
+          "mae": 12.122839510917842,
+          "rmse": 17.135723251506715,
+          "r2": 0.858281935790178
+        },
+        "direct": {
+          "n": 219,
+          "mae": 12.349741157865344,
+          "rmse": 17.310923553489367,
+          "r2": 0.8553691930068443
+        },
+        "residual": {
+          "n": 219,
+          "mae": 12.037959574057139,
+          "rmse": 16.95754480496528,
+          "r2": 0.8612138019023108
+        },
+        "blend": {
+          "n": 219,
+          "mae": 11.684613327307686,
+          "rmse": 16.635026223430298,
+          "r2": 0.866442797998694
+        },
+        "before_stacking": {
+          "n": 219,
+          "mae": 12.154252451707773,
+          "rmse": 17.06730571176849,
+          "r2": 0.8594113476754845
+        },
+        "before_direct": {
+          "n": 219,
+          "mae": 12.082168338057198,
+          "rmse": 17.046348793545327,
+          "r2": 0.8597563928815637
+        },
+        "before_residual": {
+          "n": 219,
+          "mae": 11.975417168282462,
+          "rmse": 17.036360629942628,
+          "r2": 0.8599206938380504
+        },
+        "before_blend": {
+          "n": 219,
+          "mae": 11.705142594441526,
+          "rmse": 16.66835393699492,
+          "r2": 0.8659071072238764
+        }
+      },
+      "5월 4일 이전": {
+        "cnn": {
+          "n": 30,
+          "mae": 9.996546277279656,
+          "rmse": 14.650802621502692,
+          "r2": 0.6891735828301648
+        },
+        "current": {
+          "n": 30,
+          "mae": 15.304786483149375,
+          "rmse": 19.01745551016466,
+          "r2": 0.4762791002656712
+        },
+        "current_env": {
+          "n": 30,
+          "mae": 8.240349210967116,
+          "rmse": 11.19890076374502,
+          "r2": 0.8183874401101385
+        },
+        "current_history": {
+          "n": 30,
+          "mae": 7.299316049428042,
+          "rmse": 9.298175257340933,
+          "r2": 0.8748039741908735
+        },
+        "stacking": {
+          "n": 30,
+          "mae": 7.148553053864723,
+          "rmse": 9.262222881443238,
+          "r2": 0.8757702697225984
+        },
+        "direct": {
+          "n": 30,
+          "mae": 7.102859780166201,
+          "rmse": 8.76007625861241,
+          "r2": 0.8888752335830465
+        },
+        "residual": {
+          "n": 30,
+          "mae": 7.651290770663703,
+          "rmse": 10.012288793149656,
+          "r2": 0.8548350318504041
+        },
+        "blend": {
+          "n": 30,
+          "mae": 5.898435322238465,
+          "rmse": 7.735801203394124,
+          "r2": 0.9133425932165253
+        },
+        "before_stacking": {
+          "n": 30,
+          "mae": 6.9157212847530865,
+          "rmse": 8.71485547330242,
+          "r2": 0.8900195567103707
+        },
+        "before_direct": {
+          "n": 30,
+          "mae": 6.654381066474062,
+          "rmse": 8.65920413905689,
+          "r2": 0.8914196983637019
+        },
+        "before_residual": {
+          "n": 30,
+          "mae": 7.438449148822654,
+          "rmse": 9.65741235323347,
+          "r2": 0.8649431431815987
+        },
+        "before_blend": {
+          "n": 30,
+          "mae": 5.869007423280369,
+          "rmse": 7.563574276840746,
+          "r2": 0.9171582547362013
+        }
+      },
+      "5월 4일 당일": {
+        "cnn": {
+          "n": 189,
+          "mae": 16.152050338220345,
+          "rmse": 23.227930454307778,
+          "r2": 0.5097225859287555
+        },
+        "current": {
+          "n": 189,
+          "mae": 15.603172279184154,
+          "rmse": 22.19279526379124,
+          "r2": 0.5524465946211994
+        },
+        "current_env": {
+          "n": 189,
+          "mae": 15.698937917577782,
+          "rmse": 21.848009511815327,
+          "r2": 0.5662448891127345
+        },
+        "current_history": {
+          "n": 189,
+          "mae": 12.839734724981154,
+          "rmse": 17.925173967505753,
+          "r2": 0.7080236929823962
+        },
+        "stacking": {
+          "n": 189,
+          "mae": 12.912408789815167,
+          "rmse": 18.072746342041295,
+          "r2": 0.7031964036561309
+        },
+        "direct": {
+          "n": 189,
+          "mae": 13.182579471785845,
+          "rmse": 18.30447081370235,
+          "r2": 0.695536519072186
+        },
+        "residual": {
+          "n": 189,
+          "mae": 12.734256209516417,
+          "rmse": 17.812648669624632,
+          "r2": 0.711677950197271
+        },
+        "blend": {
+          "n": 189,
+          "mae": 12.603054280493275,
+          "rmse": 17.639436747105368,
+          "r2": 0.7172580301507857
+        },
+        "before_stacking": {
+          "n": 189,
+          "mae": 12.985765335351372,
+          "rmse": 18.040913120389558,
+          "r2": 0.7042410587935256
+        },
+        "before_direct": {
+          "n": 189,
+          "mae": 12.943721873229125,
+          "rmse": 18.022198112037078,
+          "r2": 0.7048543603534858
+        },
+        "before_residual": {
+          "n": 189,
+          "mae": 12.695570822164969,
+          "rmse": 17.93050405318402,
+          "r2": 0.7078500277099091
+        },
+        "before_blend": {
+          "n": 189,
+          "mae": 12.6315132565306,
+          "rmse": 17.68768162431594,
+          "r2": 0.7157092838873333
+        }
+      }
+    },
+    "test": {
+      "전체": {
+        "cnn": {
+          "n": 268,
+          "mae": 16.64049275450742,
+          "rmse": 24.000776045363654,
+          "r2": 0.7471657458391928
+        },
+        "current": {
+          "n": 268,
+          "mae": 17.16739851442545,
+          "rmse": 24.8596004658436,
+          "r2": 0.7287475732861735
+        },
+        "current_env": {
+          "n": 268,
+          "mae": 16.39965510659861,
+          "rmse": 23.98014362473393,
+          "r2": 0.7476002601596681
+        },
+        "current_history": {
+          "n": 268,
+          "mae": 13.983221915090748,
+          "rmse": 20.112414265325917,
+          "r2": 0.8224528298104746
+        },
+        "stacking": {
+          "n": 268,
+          "mae": 13.93955423728729,
+          "rmse": 20.033173226550726,
+          "r2": 0.8238491123943256
+        },
+        "direct": {
+          "n": 268,
+          "mae": 13.913838470839154,
+          "rmse": 19.984766940385434,
+          "r2": 0.8246993529911562
+        },
+        "residual": {
+          "n": 268,
+          "mae": 13.989955938161428,
+          "rmse": 19.318600391959826,
+          "r2": 0.8361914140356839
+        },
+        "blend": {
+          "n": 268,
+          "mae": 13.530562026138952,
+          "rmse": 19.251480381420677,
+          "r2": 0.8373277006941511
+        },
+        "before_stacking": {
+          "n": 268,
+          "mae": 14.024905747807678,
+          "rmse": 19.980980294533566,
+          "r2": 0.8247657774415769
+        },
+        "before_direct": {
+          "n": 268,
+          "mae": 13.991072906953612,
+          "rmse": 20.05898968495598,
+          "r2": 0.8233948136949363
+        },
+        "before_residual": {
+          "n": 268,
+          "mae": 14.003751636715487,
+          "rmse": 19.505847981480407,
+          "r2": 0.8330005604802655
+        },
+        "before_blend": {
+          "n": 268,
+          "mae": 13.569475370090453,
+          "rmse": 19.318642435369412,
+          "r2": 0.8361907010358984
+        }
+      },
+      "5월 4일 이전": {
+        "cnn": {
+          "n": 37,
+          "mae": 13.828180343718142,
+          "rmse": 20.376597454486397,
+          "r2": 0.5877172972972
+        },
+        "current": {
+          "n": 37,
+          "mae": 12.729794868147525,
+          "rmse": 19.591420088219525,
+          "r2": 0.6188783529417713
+        },
+        "current_env": {
+          "n": 37,
+          "mae": 6.544076649594901,
+          "rmse": 9.353955660054247,
+          "r2": 0.9131194830477511
+        },
+        "current_history": {
+          "n": 37,
+          "mae": 4.912173929957551,
+          "rmse": 7.524226694244181,
+          "r2": 0.9437845714190047
+        },
+        "stacking": {
+          "n": 37,
+          "mae": 4.471779070041306,
+          "rmse": 7.192349156092959,
+          "r2": 0.9486342886311266
+        },
+        "direct": {
+          "n": 37,
+          "mae": 4.48282074016814,
+          "rmse": 7.454825337900267,
+          "r2": 0.9448168194664684
+        },
+        "residual": {
+          "n": 37,
+          "mae": 7.6209077318681855,
+          "rmse": 11.546803639931282,
+          "r2": 0.8676099508412168
+        },
+        "blend": {
+          "n": 37,
+          "mae": 5.189285608267382,
+          "rmse": 8.253185519761233,
+          "r2": 0.9323644544195038
+        },
+        "before_stacking": {
+          "n": 37,
+          "mae": 4.933487658167248,
+          "rmse": 7.633326400177083,
+          "r2": 0.9421425286649832
+        },
+        "before_direct": {
+          "n": 37,
+          "mae": 4.711015725121178,
+          "rmse": 7.29655988424626,
+          "r2": 0.9471350184653782
+        },
+        "before_residual": {
+          "n": 37,
+          "mae": 7.4442633653654005,
+          "rmse": 11.520989718204442,
+          "r2": 0.8682012289820562
+        },
+        "before_blend": {
+          "n": 37,
+          "mae": 5.1656955907278626,
+          "rmse": 8.47325081629746,
+          "r2": 0.9287094595998223
+        }
+      },
+      "5월 4일 당일": {
+        "cnn": {
+          "n": 231,
+          "mae": 17.090949720737736,
+          "rmse": 24.53157444413144,
+          "r2": 0.5554536909086408
+        },
+        "current": {
+          "n": 231,
+          "mae": 17.87818351404572,
+          "rmse": 25.602899139683576,
+          "r2": 0.5157780693085232
+        },
+        "current_env": {
+          "n": 231,
+          "mae": 17.978254253391412,
+          "rmse": 25.556600731078138,
+          "r2": 0.5175277488669465
+        },
+        "current_history": {
+          "n": 231,
+          "mae": 15.436160336951911,
+          "rmse": 21.453034387099095,
+          "r2": 0.6600276305624677
+        },
+        "stacking": {
+          "n": 231,
+          "mae": 15.456037705634047,
+          "rmse": 21.38514131126296,
+          "r2": 0.6621760675296693
+        },
+        "direct": {
+          "n": 231,
+          "mae": 15.424434384409839,
+          "rmse": 21.318092860270912,
+          "r2": 0.6642910933866779
+        },
+        "residual": {
+          "n": 231,
+          "mae": 15.010106516658615,
+          "rmse": 20.28868162779989,
+          "r2": 0.6959298287579535
+        },
+        "blend": {
+          "n": 231,
+          "mae": 14.866610629867298,
+          "rmse": 20.471262459833138,
+          "r2": 0.6904324592941702
+        },
+        "before_stacking": {
+          "n": 231,
+          "mae": 15.48110691368082,
+          "rmse": 21.303852246480822,
+          "r2": 0.6647394547056643
+        },
+        "before_direct": {
+          "n": 231,
+          "mae": 15.477488992355346,
+          "rmse": 21.407551153619924,
+          "r2": 0.6614676740120191
+        },
+        "before_residual": {
+          "n": 231,
+          "mae": 15.05440560225641,
+          "rmse": 20.497809376833214,
+          "r2": 0.6896290508698626
+        },
+        "before_blend": {
+          "n": 231,
+          "mae": 14.915535334750261,
+          "rmse": 20.530182001730783,
+          "r2": 0.6886479258859259
+        }
+      }
+    }
+  },
+  "seed_results": [
+    {
+      "seconds": 6.523586199968122,
+      "best_iteration": 1399,
+      "trees": 1400,
+      "model": "current_260725.cbm",
+      "model_sha256": "b7221276e368654ef19f5f8f346a0ca7fa1eb3e71f2b9e1480b35cd2897b99ae",
+      "tag": "current",
+      "seed": 260725,
+      "features": 163,
+      "valid": {
+        "n": 219,
+        "mae": 15.495035184709499,
+        "rmse": 21.70546071980945,
+        "r2": 0.772616812800281
+      },
+      "test": {
+        "n": 268,
+        "mae": 17.20155320484312,
+        "rmse": 24.90062284515445,
+        "r2": 0.7278516135157629
+      }
+    },
+    {
+      "seconds": 4.2634329999564216,
+      "best_iteration": 841,
+      "trees": 842,
+      "model": "current_260726.cbm",
+      "model_sha256": "5a48f90ec2f88c1046ca3d3e4a5e663b3753f2e49b5a29d1585e85ad9049b40c",
+      "tag": "current",
+      "seed": 260726,
+      "features": 163,
+      "valid": {
+        "n": 219,
+        "mae": 15.671023255985306,
+        "rmse": 21.979563462631447,
+        "r2": 0.7668376318301353
+      },
+      "test": {
+        "n": 268,
+        "mae": 17.18212412936697,
+        "rmse": 24.86580080830999,
+        "r2": 0.7286122478868312
+      }
+    },
+    {
+      "seconds": 4.650000300025567,
+      "best_iteration": 949,
+      "trees": 950,
+      "model": "current_260727.cbm",
+      "model_sha256": "f7f9e6a128769efec37546fb6f62b3490cae21167278388dd5cb10ebec5393e3",
+      "tag": "current",
+      "seed": 260727,
+      "features": 163,
+      "valid": {
+        "n": 219,
+        "mae": 15.669814382826688,
+        "rmse": 21.884386862503856,
+        "r2": 0.7688525539309156
+      },
+      "test": {
+        "n": 268,
+        "mae": 17.297709778803398,
+        "rmse": 24.969158735395165,
+        "r2": 0.7263514421641136
+      }
+    },
+    {
+      "seconds": 3.6037813000148162,
+      "best_iteration": 645,
+      "trees": 646,
+      "model": "current_env_260725.cbm",
+      "model_sha256": "c12ffca550d970c5f3f023e24da427c24cc5f4ba2e4f86888abaa8019fef1ef2",
+      "tag": "current_env",
+      "seed": 260725,
+      "features": 175,
+      "valid": {
+        "n": 219,
+        "mae": 14.611414946318314,
+        "rmse": 20.804269291655352,
+        "r2": 0.7911063368267223
+      },
+      "test": {
+        "n": 268,
+        "mae": 16.44224680574157,
+        "rmse": 24.050912265698045,
+        "r2": 0.7461083305519955
+      }
+    },
+    {
+      "seconds": 3.691798000014387,
+      "best_iteration": 688,
+      "trees": 689,
+      "model": "current_env_260726.cbm",
+      "model_sha256": "ec5e9c5cd0000c0f778b92b97f03a1f53ba25e7a082c49aa2880b3c96720c006",
+      "tag": "current_env",
+      "seed": 260726,
+      "features": 175,
+      "valid": {
+        "n": 219,
+        "mae": 14.819875014028272,
+        "rmse": 20.914281134852406,
+        "r2": 0.7888912590325097
+      },
+      "test": {
+        "n": 268,
+        "mae": 16.51389480520668,
+        "rmse": 24.013145500656044,
+        "r2": 0.7469050686095502
+      }
+    },
+    {
+      "seconds": 4.102009699912742,
+      "best_iteration": 794,
+      "trees": 795,
+      "model": "current_env_260727.cbm",
+      "model_sha256": "bced25889ee874f508856d1dcd9a87be95bfc1f7ed8488808b8fdcae5060d04b",
+      "tag": "current_env",
+      "seed": 260727,
+      "features": 175,
+      "valid": {
+        "n": 219,
+        "mae": 14.710152776809688,
+        "rmse": 20.57826914047956,
+        "r2": 0.7956201771215651
+      },
+      "test": {
+        "n": 268,
+        "mae": 16.424485575559295,
+        "rmse": 23.991911651763655,
+        "r2": 0.747352473839667
+      }
+    },
+    {
+      "seconds": 24.07405239995569,
+      "best_iteration": 3926,
+      "trees": 3927,
+      "model": "current_history_260725.cbm",
+      "model_sha256": "f4ccf4a3ff42e727e246239704af5349d8fa9be9c3855866366423a9d98a8b8c",
+      "tag": "current_history",
+      "seed": 260725,
+      "features": 291,
+      "valid": {
+        "n": 219,
+        "mae": 12.413533024327235,
+        "rmse": 17.186416981282488,
+        "r2": 0.8574421878652775
+      },
+      "test": {
+        "n": 268,
+        "mae": 14.172223772705003,
+        "rmse": 20.24849201921774,
+        "r2": 0.8200421841139681
+      }
+    },
+    {
+      "seconds": 24.196529100066982,
+      "best_iteration": 3972,
+      "trees": 3973,
+      "model": "current_history_260726.cbm",
+      "model_sha256": "2eed66c63beec2f55ded960e0fa87055df32e0e7b125635f2c1dba4c827c08f1",
+      "tag": "current_history",
+      "seed": 260726,
+      "features": 291,
+      "valid": {
+        "n": 219,
+        "mae": 11.909361471284699,
+        "rmse": 16.882176679523713,
+        "r2": 0.8624447360677636
+      },
+      "test": {
+        "n": 268,
+        "mae": 13.89295422321117,
+        "rmse": 19.97225195668545,
+        "r2": 0.8249188399446398
+      }
+    },
+    {
+      "seconds": 14.681279700016603,
+      "best_iteration": 2137,
+      "trees": 2138,
+      "model": "current_history_260727.cbm",
+      "model_sha256": "56976fd7337156350dcd48e9ed57e2210348652ac9188c374089bcc243da7c82",
+      "tag": "current_history",
+      "seed": 260727,
+      "features": 291,
+      "valid": {
+        "n": 219,
+        "mae": 12.082208258839087,
+        "rmse": 17.162744939017028,
+        "r2": 0.8578346269058135
+      },
+      "test": {
+        "n": 268,
+        "mae": 14.202683667107532,
+        "rmse": 20.322326845939624,
+        "r2": 0.8187273820518663
+      }
+    },
+    {
+      "seconds": 23.104902500053868,
+      "best_iteration": 3469,
+      "trees": 3470,
+      "model": "stacking_260725.cbm",
+      "model_sha256": "165714ae88fa132b574ff22bf65523ff1100652fe7078901509f593eb3b15209",
+      "tag": "stacking",
+      "seed": 260725,
+      "features": 303,
+      "valid": {
+        "n": 219,
+        "mae": 12.227263776744483,
+        "rmse": 17.239649400909038,
+        "r2": 0.8565577161657599
+      },
+      "test": {
+        "n": 268,
+        "mae": 14.034939808897942,
+        "rmse": 20.17360653580126,
+        "r2": 0.821370807331523
+      }
+    },
+    {
+      "seconds": 25.24968660005834,
+      "best_iteration": 3991,
+      "trees": 3992,
+      "model": "stacking_260726.cbm",
+      "model_sha256": "b9109a0c4d3402c2247efb4104e7e5c820b92bbe42e2705972a1e3654a587561",
+      "tag": "stacking",
+      "seed": 260726,
+      "features": 303,
+      "valid": {
+        "n": 219,
+        "mae": 12.064347071701759,
+        "rmse": 17.129330212426176,
+        "r2": 0.8583876611338388
+      },
+      "test": {
+        "n": 268,
+        "mae": 13.889452540164548,
+        "rmse": 19.962120978625002,
+        "r2": 0.8250964156659086
+      }
+    },
+    {
+      "seconds": 24.9447058000369,
+      "best_iteration": 3799,
+      "trees": 3800,
+      "model": "stacking_260727.cbm",
+      "model_sha256": "a9672366e11a7706ebb2eeaa636d6fe61f8dad0b258207e43df1778dd5b9c103",
+      "tag": "stacking",
+      "seed": 260727,
+      "features": 303,
+      "valid": {
+        "n": 219,
+        "mae": 12.240229579535397,
+        "rmse": 17.22697565542097,
+        "r2": 0.8567685421194711
+      },
+      "test": {
+        "n": 268,
+        "mae": 14.20692088973359,
+        "rmse": 20.20431368331171,
+        "r2": 0.8208265945168434
+      }
+    },
+    {
+      "seconds": 25.089994300040416,
+      "best_iteration": 3814,
+      "trees": 3815,
+      "model": "direct_260725.cbm",
+      "model_sha256": "8e1ae0c39942f97ae4c4e56087ed101f3426da4d11b5f24433574482596b84a5",
+      "tag": "direct",
+      "seed": 260725,
+      "features": 302,
+      "valid": {
+        "n": 219,
+        "mae": 12.189765900506,
+        "rmse": 17.21678999408908,
+        "r2": 0.8569378667708577
+      },
+      "test": {
+        "n": 268,
+        "mae": 14.016339716830608,
+        "rmse": 19.9498382662953,
+        "r2": 0.8253115861371754
+      }
+    },
+    {
+      "seconds": 11.409262600005604,
+      "best_iteration": 1542,
+      "trees": 1543,
+      "model": "direct_260726.cbm",
+      "model_sha256": "517d0143829a7708909eb657c8a8669be8d91b780308953b069fcf5fddf17333",
+      "tag": "direct",
+      "seed": 260726,
+      "features": 302,
+      "valid": {
+        "n": 219,
+        "mae": 12.523077470111904,
+        "rmse": 17.509450319095116,
+        "r2": 0.8520328335928711
+      },
+      "test": {
+        "n": 268,
+        "mae": 14.243078936632138,
+        "rmse": 20.405240579127312,
+        "r2": 0.8172452043201083
+      }
+    },
+    {
+      "seconds": 25.20414659997914,
+      "best_iteration": 3836,
+      "trees": 3837,
+      "model": "direct_260727.cbm",
+      "model_sha256": "8d9f663a779b5dd38fb82149765aa52a75ea27cb975e3580a8ecfe85b4e60b0e",
+      "tag": "direct",
+      "seed": 260727,
+      "features": 302,
+      "valid": {
+        "n": 219,
+        "mae": 12.487282321702173,
+        "rmse": 17.409547363104302,
+        "r2": 0.8537165170322318
+      },
+      "test": {
+        "n": 268,
+        "mae": 13.825612038408597,
+        "rmse": 19.819976785153916,
+        "r2": 0.8275784177801178
+      }
+    },
+    {
+      "seconds": 22.32133900001645,
+      "best_iteration": 3217,
+      "trees": 3218,
+      "model": "residual_260725.cbm",
+      "model_sha256": "c16d0f8efbcd874af998a256b73e7a707e4f873890bc2ce620fd758d74f18615",
+      "tag": "residual",
+      "seed": 260725,
+      "features": 302,
+      "valid": {
+        "n": 219,
+        "mae": 12.194981857399666,
+        "rmse": 17.030002656607728,
+        "r2": 0.8600252295804913
+      },
+      "test": {
+        "n": 268,
+        "mae": 14.083552877604118,
+        "rmse": 19.49105029088034,
+        "r2": 0.8332538454105263
+      }
+    },
+    {
+      "seconds": 21.110371900023893,
+      "best_iteration": 3010,
+      "trees": 3011,
+      "model": "residual_260726.cbm",
+      "model_sha256": "a0fb1545cacafce0b96216bf97d0fbc063ed84de84adade97149714277954c37",
+      "tag": "residual",
+      "seed": 260726,
+      "features": 302,
+      "valid": {
+        "n": 219,
+        "mae": 12.093997645029772,
+        "rmse": 17.09263877541188,
+        "r2": 0.8589936854455613
+      },
+      "test": {
+        "n": 268,
+        "mae": 14.045954750818858,
+        "rmse": 19.30178360802868,
+        "r2": 0.8364764796767425
+      }
+    },
+    {
+      "seconds": 18.768805800005794,
+      "best_iteration": 2742,
+      "trees": 2743,
+      "model": "residual_260727.cbm",
+      "model_sha256": "063198ffa61dcd19e058b7a6813fbc683b2dcb25a2f31ec21657fe3aeb34424c",
+      "tag": "residual",
+      "seed": 260727,
+      "features": 302,
+      "valid": {
+        "n": 219,
+        "mae": 11.897886783845236,
+        "rmse": 16.854293277687198,
+        "r2": 0.8628987463909432
+      },
+      "test": {
+        "n": 268,
+        "mae": 13.938820288981768,
+        "rmse": 19.275627383160487,
+        "r2": 0.836919367238365
+      }
+    }
+  ],
+  "effects": [
+    {
+      "label": "환경 추가 · 영상·추적 이력 미포함",
+      "from_tag": "current",
+      "to_tag": "current_env",
+      "delta": {
+        "전체": -0.7677434078268428,
+        "5월 4일 이전": -6.185718218552624,
+        "5월 4일 당일": 0.10007073934568488
+      }
+    },
+    {
+      "label": "환경 추가 · 영상·추적 이력 포함",
+      "from_tag": "current_history",
+      "to_tag": "stacking",
+      "delta": {
+        "전체": -0.043667677803460196,
+        "5월 4일 이전": -0.440394859916245,
+        "5월 4일 당일": 0.019877368682137374
+      }
+    },
+    {
+      "label": "영상·추적 이력 추가 · 환경 미포함",
+      "from_tag": "current",
+      "to_tag": "current_history",
+      "delta": {
+        "전체": -3.184176599334702,
+        "5월 4일 이전": -7.817620938189975,
+        "5월 4일 당일": -2.442023177093814
+      }
+    },
+    {
+      "label": "영상·추적 이력 추가 · 환경 포함",
+      "from_tag": "current_env",
+      "to_tag": "stacking",
+      "delta": {
+        "전체": -2.4601008693113195,
+        "5월 4일 이전": -2.072297579553596,
+        "5월 4일 당일": -2.522216547757362
+      }
+    }
+  ],
+  "feature_catalog": [
+    {
+      "column": "roi_area_px",
+      "group": "현재 영상",
+      "reference": "Table S1",
+      "definition": "현재 윗면 윤곽 면적. 9월 mask_area_px와 1,288행 값 동일",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "blur_score",
+      "group": "현재 영상",
+      "reference": "Table S1",
+      "definition": "frozen current input; stage CNN columns independently regenerated",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "area_cm2",
+      "group": "현재 영상",
+      "reference": "Table S1",
+      "definition": "roi_area_px * mm_per_px**2 / 100",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "perimeter_px",
+      "group": "현재 영상",
+      "reference": "Table S1",
+      "definition": "current preprocessing closed contour perimeter",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "circularity",
+      "group": "현재 영상",
+      "reference": "Table S1",
+      "definition": "4*pi*area/perimeter**2",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "solidity",
+      "group": "현재 영상",
+      "reference": "Table S1",
+      "definition": "area/convex_hull_area",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "curvature",
+      "group": "현재 영상",
+      "reference": "Table S1",
+      "definition": "저장된 외곽 둘레 / convex hull 둘레. Table S1의 각도 기반 설명과 정의 차이",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "aspect_ratio",
+      "group": "현재 영상",
+      "reference": "Table S1",
+      "definition": "frozen current input; stage CNN columns independently regenerated",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "bottom_flatness",
+      "group": "현재 영상",
+      "reference": "Table S1",
+      "definition": "저장된 윤곽 하단 15% y좌표 SD (px). Table S1의 수평 폭 비율과 정의 차이",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "upper_area_px",
+      "group": "현재 영상",
+      "reference": "Table S1",
+      "definition": "frozen current input; stage CNN columns independently regenerated",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "lower_area_px",
+      "group": "현재 영상",
+      "reference": "Table S1",
+      "definition": "frozen current input; stage CNN columns independently regenerated",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "upper_lower_area_ratio",
+      "group": "현재 영상",
+      "reference": "Table S1",
+      "definition": "frozen current input; stage CNN columns independently regenerated",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "upper_circularity",
+      "group": "현재 영상",
+      "reference": "Table S1",
+      "definition": "frozen current input; stage CNN columns independently regenerated",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "upper_edge_density",
+      "group": "현재 영상",
+      "reference": "Table S1",
+      "definition": "frozen current input; stage CNN columns independently regenerated",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "radial_min",
+      "group": "현재 영상",
+      "reference": "Table S1",
+      "definition": "frozen current input; stage CNN columns independently regenerated",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "radial_max_min_ratio",
+      "group": "현재 영상",
+      "reference": "Table S1",
+      "definition": "frozen current input; stage CNN columns independently regenerated",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "brightness_mean",
+      "group": "현재 영상",
+      "reference": "Table S1",
+      "definition": "frozen current input; stage CNN columns independently regenerated",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "dark_ratio",
+      "group": "현재 영상",
+      "reference": "Table S1",
+      "definition": "frozen current input; stage CNN columns independently regenerated",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "grad_std",
+      "group": "현재 영상",
+      "reference": "Table S1",
+      "definition": "frozen current input; stage CNN columns independently regenerated",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "inner_ratio_30",
+      "group": "현재 영상",
+      "reference": "Table S1",
+      "definition": "저장된 중심 30% 마스크 픽셀 / 윤곽 면적. Table S1의 Sato ridge와 정의 차이",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "inner_ratio_50",
+      "group": "현재 영상",
+      "reference": "Table S1",
+      "definition": "저장된 중심 50% 마스크 픽셀 / 윤곽 면적. Table S1의 Sato ridge와 정의 차이",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "ridge_circularity",
+      "group": "현재 영상",
+      "reference": "Table S1",
+      "definition": "저장된 외곽 반경 평균 / (반경 SD + 1). Table S1 식과 정의 차이",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "ridge_std_r",
+      "group": "현재 영상",
+      "reference": "Table S1",
+      "definition": "저장된 외곽 반경 SD (px). Table S1은 ridge 반경 정규화 설명",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "ridge_mean_r",
+      "group": "현재 영상",
+      "reference": "Table S1",
+      "definition": "저장된 외곽 반경 평균 (px). Table S1은 ridge 반경 정규화 설명",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "angular_cv",
+      "group": "현재 영상",
+      "reference": "Table S1",
+      "definition": "외곽 윤곽점 방향의 8구간 빈도 CV. 영상 이력에서도 같은 저장값 사용",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "cnn_pred_stage",
+      "group": "현재 단계 CNN",
+      "reference": "Table S3",
+      "definition": "argmax(p0..p4)",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "cnn_expected_stage",
+      "group": "현재 단계 CNN",
+      "reference": "Table S3",
+      "definition": "sum(k*p_k), k=0..4",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "cnn_max_prob",
+      "group": "현재 단계 CNN",
+      "reference": "Table S3",
+      "definition": "max(p0..p4)",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "cnn_entropy",
+      "group": "현재 단계 CNN",
+      "reference": "Table S3",
+      "definition": "-sum(p_k*log(p_k))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "cnn_p0",
+      "group": "현재 단계 CNN",
+      "reference": "Table S3",
+      "definition": "softmax(stage logits); owner fold or 5-fold mean",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "cnn_p1",
+      "group": "현재 단계 CNN",
+      "reference": "Table S3",
+      "definition": "softmax(stage logits); owner fold or 5-fold mean",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "cnn_p2",
+      "group": "현재 단계 CNN",
+      "reference": "Table S3",
+      "definition": "softmax(stage logits); owner fold or 5-fold mean",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "cnn_p3",
+      "group": "현재 단계 CNN",
+      "reference": "Table S3",
+      "definition": "softmax(stage logits); owner fold or 5-fold mean",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "cnn_p4",
+      "group": "현재 단계 CNN",
+      "reference": "Table S3",
+      "definition": "softmax(stage logits); owner fold or 5-fold mean",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_000",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_001",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_002",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_003",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_004",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_005",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_006",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_007",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_008",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_009",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_010",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_011",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_012",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_013",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_014",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_015",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_016",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_017",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_018",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_019",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_020",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_021",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_022",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_023",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_024",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_025",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_026",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_027",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_028",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_029",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_030",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_031",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_032",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_033",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_034",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_035",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_036",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_037",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_038",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_039",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_040",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_041",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_042",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_043",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_044",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_045",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_046",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_047",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_048",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_049",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_050",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_051",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_052",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_053",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_054",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_055",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_056",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_057",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_058",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_059",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_060",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_061",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_062",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_063",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_064",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_065",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_066",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_067",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_068",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_069",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_070",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_071",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_072",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_073",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_074",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_075",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_076",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_077",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_078",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_079",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_080",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_081",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_082",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_083",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_084",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_085",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_086",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_087",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_088",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_089",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_090",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_091",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_092",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_093",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_094",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_095",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_096",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_097",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_098",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_099",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_100",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_101",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_102",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_103",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_104",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_105",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_106",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_107",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_108",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_109",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_110",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_111",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_112",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_113",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_114",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_115",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_116",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_117",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_118",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_119",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_120",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_121",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_122",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_123",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_124",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_125",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_126",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "emb_127",
+      "group": "현재 임베딩",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "PCA_train128(fixed_ImageNet_B0(image256))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "history_n_obs",
+      "group": "추적·시간",
+      "reference": "Table S3",
+      "definition": "legacy C_stepc_common functions with actual image cutoff",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "history_days_span",
+      "group": "추적·시간",
+      "reference": "Table S3",
+      "definition": "legacy C_stepc_common functions with actual image cutoff",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "history_max_lead_days",
+      "group": "추적·시간",
+      "reference": "Table S3",
+      "definition": "legacy C_stepc_common functions with actual image cutoff",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "days_since_stage1_first",
+      "group": "추적·시간",
+      "reference": "Table S3",
+      "definition": "cutoff_date-first_predicted_stage_date; stage3 without first uses stage>=3",
+      "missing": {
+        "train": 0.0299625468164794,
+        "valid": 0.0319634703196347,
+        "test": 0.04477611940298507
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "days_since_stage2_first",
+      "group": "추적·시간",
+      "reference": "Table S3",
+      "definition": "cutoff_date-first_predicted_stage_date; stage3 without first uses stage>=3",
+      "missing": {
+        "train": 0.066167290886392,
+        "valid": 0.1004566210045662,
+        "test": 0.09701492537313433
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "days_since_stage3_first",
+      "group": "추적·시간",
+      "reference": "Table S3",
+      "definition": "cutoff_date-first_predicted_stage_date; stage3 without first uses stage>=3",
+      "missing": {
+        "train": 0.1947565543071161,
+        "valid": 0.2694063926940639,
+        "test": 0.291044776119403
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "days_since_stage4_first",
+      "group": "추적·시간",
+      "reference": "Table S3",
+      "definition": "cutoff_date-first_predicted_stage_date; stage3 without first uses stage>=3",
+      "missing": {
+        "train": 0.5892634207240949,
+        "valid": 0.589041095890411,
+        "test": 0.5895522388059702
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "stage_transition_count",
+      "group": "추적·시간",
+      "reference": "Table S3",
+      "definition": "count(stage[t]!=stage[t-1])",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "days_since_last_stage_change",
+      "group": "추적·시간",
+      "reference": "Table S3",
+      "definition": "cutoff_date-last_predicted_stage_change_date",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "cnn_pred_weight_current",
+      "group": "CNN 이력",
+      "reference": "Table S3",
+      "definition": "last_nonnull(metric | timestamp<=cutoff)",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "cnn_pred_weight_slope_3d",
+      "group": "CNN 이력",
+      "reference": "Table S3",
+      "definition": "(last-first)/actual_day_gap",
+      "missing": {
+        "train": 0.003745318352059925,
+        "valid": 0.0228310502283105,
+        "test": 0.0037313432835820895
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "cnn_pred_weight_slope_7d",
+      "group": "CNN 이력",
+      "reference": "Table S3",
+      "definition": "(last-first)/actual_day_gap",
+      "missing": {
+        "train": 0.0012484394506866417,
+        "valid": 0.0182648401826484,
+        "test": 0.0037313432835820895
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "cnn_pred_weight_delta_3d",
+      "group": "CNN 이력",
+      "reference": "Table S3",
+      "definition": "last-first",
+      "missing": {
+        "train": 0.003745318352059925,
+        "valid": 0.0228310502283105,
+        "test": 0.0037313432835820895
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "cnn_pred_weight_delta_7d",
+      "group": "CNN 이력",
+      "reference": "Table S3",
+      "definition": "last-first",
+      "missing": {
+        "train": 0.0012484394506866417,
+        "valid": 0.0182648401826484,
+        "test": 0.0037313432835820895
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "cnn_expected_stage_current",
+      "group": "CNN 이력",
+      "reference": "Table S3",
+      "definition": "last_nonnull(metric | timestamp<=cutoff)",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "cnn_expected_stage_slope_3d",
+      "group": "CNN 이력",
+      "reference": "Table S3",
+      "definition": "(last-first)/actual_day_gap",
+      "missing": {
+        "train": 0.003745318352059925,
+        "valid": 0.0228310502283105,
+        "test": 0.0037313432835820895
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "cnn_expected_stage_slope_7d",
+      "group": "CNN 이력",
+      "reference": "Table S3",
+      "definition": "(last-first)/actual_day_gap",
+      "missing": {
+        "train": 0.0012484394506866417,
+        "valid": 0.0182648401826484,
+        "test": 0.0037313432835820895
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "cnn_p4_current",
+      "group": "CNN 이력",
+      "reference": "Table S3",
+      "definition": "last_nonnull(metric | timestamp<=cutoff)",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "cnn_p4_delta_3d",
+      "group": "CNN 이력",
+      "reference": "Table S3",
+      "definition": "last-first",
+      "missing": {
+        "train": 0.003745318352059925,
+        "valid": 0.0228310502283105,
+        "test": 0.0037313432835820895
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "cnn_p4_delta_7d",
+      "group": "CNN 이력",
+      "reference": "Table S3",
+      "definition": "last-first",
+      "missing": {
+        "train": 0.0012484394506866417,
+        "valid": 0.0182648401826484,
+        "test": 0.0037313432835820895
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "cnn_entropy_current",
+      "group": "CNN 이력",
+      "reference": "Table S3",
+      "definition": "last_nonnull(metric | timestamp<=cutoff)",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "cnn_entropy_delta_7d",
+      "group": "CNN 이력",
+      "reference": "Table S3",
+      "definition": "last-first",
+      "missing": {
+        "train": 0.0012484394506866417,
+        "valid": 0.0182648401826484,
+        "test": 0.0037313432835820895
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "days_since_stage3",
+      "group": "추적·시간",
+      "reference": "Table S3",
+      "definition": "첫 Stage 3부터의 경과일. Stage 3 미관측 시 첫 Stage ≥3 사용",
+      "missing": {
+        "train": 0.17852684144818975,
+        "valid": 0.2648401826484018,
+        "test": 0.27238805970149255
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "days_since_p4_over_0_5",
+      "group": "추적·시간",
+      "reference": "Table S3",
+      "definition": "cutoff_date-first_date(p4>0.5)",
+      "missing": {
+        "train": 0.6441947565543071,
+        "valid": 0.6255707762557078,
+        "test": 0.6380597014925373
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "cnn_stage_current",
+      "group": "CNN 이력",
+      "reference": "Table S3",
+      "definition": "last_nonnull(metric | timestamp<=cutoff)",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "cnn_stage_max_history",
+      "group": "CNN 이력",
+      "reference": "Table S3",
+      "definition": "legacy C_stepc_common functions with actual image cutoff",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "cnn_expected_stage_at_last_change",
+      "group": "CNN 이력",
+      "reference": "Table S3",
+      "definition": "legacy C_stepc_common functions with actual image cutoff",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "cnn_expected_stage_delta_since_last_change",
+      "group": "CNN 이력",
+      "reference": "Table S3",
+      "definition": "legacy C_stepc_common functions with actual image cutoff",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "area_cm2_current",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "last_nonnull(metric | timestamp<=cutoff)",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "area_cm2_history_mean",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(all available daily observations<=cutoff)",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "area_cm2_stage0_mean",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric | predicted_stage=k, timestamp<=cutoff)",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0091324200913242,
+        "test": 0.026119402985074626
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "area_cm2_stage1_mean",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric | predicted_stage=k, timestamp<=cutoff)",
+      "missing": {
+        "train": 0.0299625468164794,
+        "valid": 0.0319634703196347,
+        "test": 0.04477611940298507
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "area_cm2_stage2_mean",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric | predicted_stage=k, timestamp<=cutoff)",
+      "missing": {
+        "train": 0.066167290886392,
+        "valid": 0.1004566210045662,
+        "test": 0.09701492537313433
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "area_cm2_stage3_mean",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric | predicted_stage=k, timestamp<=cutoff)",
+      "missing": {
+        "train": 0.1947565543071161,
+        "valid": 0.2694063926940639,
+        "test": 0.291044776119403
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "area_cm2_stage4_mean",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric | predicted_stage=k, timestamp<=cutoff)",
+      "missing": {
+        "train": 0.5892634207240949,
+        "valid": 0.589041095890411,
+        "test": 0.5895522388059702
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "area_cm2_delta_since_last_stage_change",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "latest_metric-metric_at_last_change",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "area_cm2_slope_since_last_stage_change",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "(latest_metric-metric_at_last_change)/elapsed_days; NA when 0",
+      "missing": {
+        "train": 0.2034956304619226,
+        "valid": 0.1689497716894977,
+        "test": 0.208955223880597
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "area_cm2_delta_stage0_to1",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric|stageB)-mean(metric|stageA); not guaranteed biological transition",
+      "missing": {
+        "train": 0.0299625468164794,
+        "valid": 0.0410958904109589,
+        "test": 0.0708955223880597
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "area_cm2_delta_stage1_to2",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric|stageB)-mean(metric|stageA); not guaranteed biological transition",
+      "missing": {
+        "train": 0.06741573033707865,
+        "valid": 0.1050228310502283,
+        "test": 0.1044776119402985
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "area_cm2_delta_stage2_to3",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric|stageB)-mean(metric|stageA); not guaranteed biological transition",
+      "missing": {
+        "train": 0.20474406991260924,
+        "valid": 0.2785388127853881,
+        "test": 0.30223880597014924
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "area_cm2_delta_stage3_to4",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric|stageB)-mean(metric|stageA); not guaranteed biological transition",
+      "missing": {
+        "train": 0.6054931335830213,
+        "valid": 0.593607305936073,
+        "test": 0.6082089552238806
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "area_cm2_days_stage0_to1",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "first_date(stageB)-first_date(stageA)",
+      "missing": {
+        "train": 0.0299625468164794,
+        "valid": 0.0410958904109589,
+        "test": 0.0708955223880597
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "area_cm2_days_stage1_to2",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "first_date(stageB)-first_date(stageA)",
+      "missing": {
+        "train": 0.06741573033707865,
+        "valid": 0.1050228310502283,
+        "test": 0.1044776119402985
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "area_cm2_days_stage2_to3",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "first_date(stageB)-first_date(stageA)",
+      "missing": {
+        "train": 0.20474406991260924,
+        "valid": 0.2785388127853881,
+        "test": 0.30223880597014924
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "area_cm2_days_stage3_to4",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "first_date(stageB)-first_date(stageA)",
+      "missing": {
+        "train": 0.6054931335830213,
+        "valid": 0.593607305936073,
+        "test": 0.6082089552238806
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "area_cm2_rate_stage0_to1",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "(meanB-meanA)/(firstB-firstA); NA when gap<=0",
+      "missing": {
+        "train": 0.031210986267166042,
+        "valid": 0.0410958904109589,
+        "test": 0.08208955223880597
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "area_cm2_rate_stage1_to2",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "(meanB-meanA)/(firstB-firstA); NA when gap<=0",
+      "missing": {
+        "train": 0.07116104868913857,
+        "valid": 0.1095890410958904,
+        "test": 0.1044776119402985
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "area_cm2_rate_stage2_to3",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "(meanB-meanA)/(firstB-firstA); NA when gap<=0",
+      "missing": {
+        "train": 0.26217228464419473,
+        "valid": 0.3242009132420091,
+        "test": 0.3582089552238806
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "area_cm2_rate_stage3_to4",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "(meanB-meanA)/(firstB-firstA); NA when gap<=0",
+      "missing": {
+        "train": 0.630461922596754,
+        "valid": 0.593607305936073,
+        "test": 0.6231343283582089
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "perimeter_px_current",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "last_nonnull(metric | timestamp<=cutoff)",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "perimeter_px_history_mean",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(all available daily observations<=cutoff)",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "perimeter_px_stage0_mean",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric | predicted_stage=k, timestamp<=cutoff)",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0091324200913242,
+        "test": 0.026119402985074626
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "perimeter_px_stage1_mean",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric | predicted_stage=k, timestamp<=cutoff)",
+      "missing": {
+        "train": 0.0299625468164794,
+        "valid": 0.0319634703196347,
+        "test": 0.04477611940298507
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "perimeter_px_stage2_mean",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric | predicted_stage=k, timestamp<=cutoff)",
+      "missing": {
+        "train": 0.066167290886392,
+        "valid": 0.1004566210045662,
+        "test": 0.09701492537313433
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "perimeter_px_stage3_mean",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric | predicted_stage=k, timestamp<=cutoff)",
+      "missing": {
+        "train": 0.1947565543071161,
+        "valid": 0.2694063926940639,
+        "test": 0.291044776119403
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "perimeter_px_stage4_mean",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric | predicted_stage=k, timestamp<=cutoff)",
+      "missing": {
+        "train": 0.5892634207240949,
+        "valid": 0.589041095890411,
+        "test": 0.5895522388059702
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "perimeter_px_delta_since_last_stage_change",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "latest_metric-metric_at_last_change",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "perimeter_px_slope_since_last_stage_change",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "(latest_metric-metric_at_last_change)/elapsed_days; NA when 0",
+      "missing": {
+        "train": 0.2034956304619226,
+        "valid": 0.1689497716894977,
+        "test": 0.208955223880597
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "perimeter_px_delta_stage0_to1",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric|stageB)-mean(metric|stageA); not guaranteed biological transition",
+      "missing": {
+        "train": 0.0299625468164794,
+        "valid": 0.0410958904109589,
+        "test": 0.0708955223880597
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "perimeter_px_delta_stage1_to2",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric|stageB)-mean(metric|stageA); not guaranteed biological transition",
+      "missing": {
+        "train": 0.06741573033707865,
+        "valid": 0.1050228310502283,
+        "test": 0.1044776119402985
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "perimeter_px_delta_stage2_to3",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric|stageB)-mean(metric|stageA); not guaranteed biological transition",
+      "missing": {
+        "train": 0.20474406991260924,
+        "valid": 0.2785388127853881,
+        "test": 0.30223880597014924
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "perimeter_px_delta_stage3_to4",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric|stageB)-mean(metric|stageA); not guaranteed biological transition",
+      "missing": {
+        "train": 0.6054931335830213,
+        "valid": 0.593607305936073,
+        "test": 0.6082089552238806
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "perimeter_px_rate_stage0_to1",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "(meanB-meanA)/(firstB-firstA); NA when gap<=0",
+      "missing": {
+        "train": 0.031210986267166042,
+        "valid": 0.0410958904109589,
+        "test": 0.08208955223880597
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "perimeter_px_rate_stage1_to2",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "(meanB-meanA)/(firstB-firstA); NA when gap<=0",
+      "missing": {
+        "train": 0.07116104868913857,
+        "valid": 0.1095890410958904,
+        "test": 0.1044776119402985
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "perimeter_px_rate_stage2_to3",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "(meanB-meanA)/(firstB-firstA); NA when gap<=0",
+      "missing": {
+        "train": 0.26217228464419473,
+        "valid": 0.3242009132420091,
+        "test": 0.3582089552238806
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "perimeter_px_rate_stage3_to4",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "(meanB-meanA)/(firstB-firstA); NA when gap<=0",
+      "missing": {
+        "train": 0.630461922596754,
+        "valid": 0.593607305936073,
+        "test": 0.6231343283582089
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "circularity_current",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "last_nonnull(metric | timestamp<=cutoff)",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "circularity_history_mean",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(all available daily observations<=cutoff)",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "circularity_stage0_mean",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric | predicted_stage=k, timestamp<=cutoff)",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0091324200913242,
+        "test": 0.026119402985074626
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "circularity_stage1_mean",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric | predicted_stage=k, timestamp<=cutoff)",
+      "missing": {
+        "train": 0.0299625468164794,
+        "valid": 0.0319634703196347,
+        "test": 0.04477611940298507
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "circularity_stage2_mean",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric | predicted_stage=k, timestamp<=cutoff)",
+      "missing": {
+        "train": 0.066167290886392,
+        "valid": 0.1004566210045662,
+        "test": 0.09701492537313433
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "circularity_stage3_mean",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric | predicted_stage=k, timestamp<=cutoff)",
+      "missing": {
+        "train": 0.1947565543071161,
+        "valid": 0.2694063926940639,
+        "test": 0.291044776119403
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "circularity_stage4_mean",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric | predicted_stage=k, timestamp<=cutoff)",
+      "missing": {
+        "train": 0.5892634207240949,
+        "valid": 0.589041095890411,
+        "test": 0.5895522388059702
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "circularity_delta_since_last_stage_change",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "latest_metric-metric_at_last_change",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "circularity_slope_since_last_stage_change",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "(latest_metric-metric_at_last_change)/elapsed_days; NA when 0",
+      "missing": {
+        "train": 0.2034956304619226,
+        "valid": 0.1689497716894977,
+        "test": 0.208955223880597
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "circularity_delta_stage0_to1",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric|stageB)-mean(metric|stageA); not guaranteed biological transition",
+      "missing": {
+        "train": 0.0299625468164794,
+        "valid": 0.0410958904109589,
+        "test": 0.0708955223880597
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "circularity_delta_stage1_to2",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric|stageB)-mean(metric|stageA); not guaranteed biological transition",
+      "missing": {
+        "train": 0.06741573033707865,
+        "valid": 0.1050228310502283,
+        "test": 0.1044776119402985
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "circularity_delta_stage2_to3",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric|stageB)-mean(metric|stageA); not guaranteed biological transition",
+      "missing": {
+        "train": 0.20474406991260924,
+        "valid": 0.2785388127853881,
+        "test": 0.30223880597014924
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "circularity_delta_stage3_to4",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric|stageB)-mean(metric|stageA); not guaranteed biological transition",
+      "missing": {
+        "train": 0.6054931335830213,
+        "valid": 0.593607305936073,
+        "test": 0.6082089552238806
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "circularity_rate_stage0_to1",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "(meanB-meanA)/(firstB-firstA); NA when gap<=0",
+      "missing": {
+        "train": 0.031210986267166042,
+        "valid": 0.0410958904109589,
+        "test": 0.08208955223880597
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "circularity_rate_stage1_to2",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "(meanB-meanA)/(firstB-firstA); NA when gap<=0",
+      "missing": {
+        "train": 0.07116104868913857,
+        "valid": 0.1095890410958904,
+        "test": 0.1044776119402985
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "circularity_rate_stage2_to3",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "(meanB-meanA)/(firstB-firstA); NA when gap<=0",
+      "missing": {
+        "train": 0.26217228464419473,
+        "valid": 0.3242009132420091,
+        "test": 0.3582089552238806
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "circularity_rate_stage3_to4",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "(meanB-meanA)/(firstB-firstA); NA when gap<=0",
+      "missing": {
+        "train": 0.630461922596754,
+        "valid": 0.593607305936073,
+        "test": 0.6231343283582089
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "aspect_ratio_current",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "last_nonnull(metric | timestamp<=cutoff)",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "aspect_ratio_history_mean",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(all available daily observations<=cutoff)",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "aspect_ratio_stage0_mean",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric | predicted_stage=k, timestamp<=cutoff)",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0091324200913242,
+        "test": 0.026119402985074626
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "aspect_ratio_stage1_mean",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric | predicted_stage=k, timestamp<=cutoff)",
+      "missing": {
+        "train": 0.0299625468164794,
+        "valid": 0.0319634703196347,
+        "test": 0.04477611940298507
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "aspect_ratio_stage2_mean",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric | predicted_stage=k, timestamp<=cutoff)",
+      "missing": {
+        "train": 0.066167290886392,
+        "valid": 0.1004566210045662,
+        "test": 0.09701492537313433
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "aspect_ratio_stage3_mean",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric | predicted_stage=k, timestamp<=cutoff)",
+      "missing": {
+        "train": 0.1947565543071161,
+        "valid": 0.2694063926940639,
+        "test": 0.291044776119403
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "aspect_ratio_stage4_mean",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric | predicted_stage=k, timestamp<=cutoff)",
+      "missing": {
+        "train": 0.5892634207240949,
+        "valid": 0.589041095890411,
+        "test": 0.5895522388059702
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "aspect_ratio_delta_since_last_stage_change",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "latest_metric-metric_at_last_change",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "aspect_ratio_slope_since_last_stage_change",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "(latest_metric-metric_at_last_change)/elapsed_days; NA when 0",
+      "missing": {
+        "train": 0.2034956304619226,
+        "valid": 0.1689497716894977,
+        "test": 0.208955223880597
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "aspect_ratio_delta_stage0_to1",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric|stageB)-mean(metric|stageA); not guaranteed biological transition",
+      "missing": {
+        "train": 0.0299625468164794,
+        "valid": 0.0410958904109589,
+        "test": 0.0708955223880597
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "aspect_ratio_delta_stage1_to2",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric|stageB)-mean(metric|stageA); not guaranteed biological transition",
+      "missing": {
+        "train": 0.06741573033707865,
+        "valid": 0.1050228310502283,
+        "test": 0.1044776119402985
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "aspect_ratio_delta_stage2_to3",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric|stageB)-mean(metric|stageA); not guaranteed biological transition",
+      "missing": {
+        "train": 0.20474406991260924,
+        "valid": 0.2785388127853881,
+        "test": 0.30223880597014924
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "aspect_ratio_delta_stage3_to4",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric|stageB)-mean(metric|stageA); not guaranteed biological transition",
+      "missing": {
+        "train": 0.6054931335830213,
+        "valid": 0.593607305936073,
+        "test": 0.6082089552238806
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "aspect_ratio_rate_stage0_to1",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "(meanB-meanA)/(firstB-firstA); NA when gap<=0",
+      "missing": {
+        "train": 0.031210986267166042,
+        "valid": 0.0410958904109589,
+        "test": 0.08208955223880597
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "aspect_ratio_rate_stage1_to2",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "(meanB-meanA)/(firstB-firstA); NA when gap<=0",
+      "missing": {
+        "train": 0.07116104868913857,
+        "valid": 0.1095890410958904,
+        "test": 0.1044776119402985
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "aspect_ratio_rate_stage2_to3",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "(meanB-meanA)/(firstB-firstA); NA when gap<=0",
+      "missing": {
+        "train": 0.26217228464419473,
+        "valid": 0.3242009132420091,
+        "test": 0.3582089552238806
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "aspect_ratio_rate_stage3_to4",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "(meanB-meanA)/(firstB-firstA); NA when gap<=0",
+      "missing": {
+        "train": 0.630461922596754,
+        "valid": 0.593607305936073,
+        "test": 0.6231343283582089
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "angular_cv_current",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "last_nonnull(metric | timestamp<=cutoff)",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "angular_cv_history_mean",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(all available daily observations<=cutoff)",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "angular_cv_stage0_mean",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric | predicted_stage=k, timestamp<=cutoff)",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0091324200913242,
+        "test": 0.026119402985074626
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "angular_cv_stage1_mean",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric | predicted_stage=k, timestamp<=cutoff)",
+      "missing": {
+        "train": 0.0299625468164794,
+        "valid": 0.0319634703196347,
+        "test": 0.04477611940298507
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "angular_cv_stage2_mean",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric | predicted_stage=k, timestamp<=cutoff)",
+      "missing": {
+        "train": 0.066167290886392,
+        "valid": 0.1004566210045662,
+        "test": 0.09701492537313433
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "angular_cv_stage3_mean",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric | predicted_stage=k, timestamp<=cutoff)",
+      "missing": {
+        "train": 0.1947565543071161,
+        "valid": 0.2694063926940639,
+        "test": 0.291044776119403
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "angular_cv_stage4_mean",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric | predicted_stage=k, timestamp<=cutoff)",
+      "missing": {
+        "train": 0.5892634207240949,
+        "valid": 0.589041095890411,
+        "test": 0.5895522388059702
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "angular_cv_delta_since_last_stage_change",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "latest_metric-metric_at_last_change",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "angular_cv_slope_since_last_stage_change",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "(latest_metric-metric_at_last_change)/elapsed_days; NA when 0",
+      "missing": {
+        "train": 0.2034956304619226,
+        "valid": 0.1689497716894977,
+        "test": 0.208955223880597
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "angular_cv_delta_stage0_to1",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric|stageB)-mean(metric|stageA); not guaranteed biological transition",
+      "missing": {
+        "train": 0.0299625468164794,
+        "valid": 0.0410958904109589,
+        "test": 0.0708955223880597
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "angular_cv_delta_stage1_to2",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric|stageB)-mean(metric|stageA); not guaranteed biological transition",
+      "missing": {
+        "train": 0.06741573033707865,
+        "valid": 0.1050228310502283,
+        "test": 0.1044776119402985
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "angular_cv_delta_stage2_to3",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric|stageB)-mean(metric|stageA); not guaranteed biological transition",
+      "missing": {
+        "train": 0.20474406991260924,
+        "valid": 0.2785388127853881,
+        "test": 0.30223880597014924
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "angular_cv_delta_stage3_to4",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "mean(metric|stageB)-mean(metric|stageA); not guaranteed biological transition",
+      "missing": {
+        "train": 0.6054931335830213,
+        "valid": 0.593607305936073,
+        "test": 0.6082089552238806
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "angular_cv_rate_stage0_to1",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "(meanB-meanA)/(firstB-firstA); NA when gap<=0",
+      "missing": {
+        "train": 0.031210986267166042,
+        "valid": 0.0410958904109589,
+        "test": 0.08208955223880597
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "angular_cv_rate_stage1_to2",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "(meanB-meanA)/(firstB-firstA); NA when gap<=0",
+      "missing": {
+        "train": 0.07116104868913857,
+        "valid": 0.1095890410958904,
+        "test": 0.1044776119402985
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "angular_cv_rate_stage2_to3",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "(meanB-meanA)/(firstB-firstA); NA when gap<=0",
+      "missing": {
+        "train": 0.26217228464419473,
+        "valid": 0.3242009132420091,
+        "test": 0.3582089552238806
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "angular_cv_rate_stage3_to4",
+      "group": "영상 이력",
+      "reference": "Table S3",
+      "definition": "(meanB-meanA)/(firstB-firstA); NA when gap<=0",
+      "missing": {
+        "train": 0.630461922596754,
+        "valid": 0.593607305936073,
+        "test": 0.6231343283582089
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "embedding_norm_current",
+      "group": "임베딩 이력",
+      "reference": "Table S3",
+      "definition": "L2 norm(latest embedding)",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "embedding_cosine_change_since_last_stage_change",
+      "group": "임베딩 이력",
+      "reference": "Table S3",
+      "definition": "1-dot(eA,eB)/(norm(eA)*norm(eB))",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "embedding_l2_change_since_last_stage_change",
+      "group": "임베딩 이력",
+      "reference": "Table S3",
+      "definition": "norm(eB-eA,2)",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "embedding_cosine_change_stage0_to1",
+      "group": "임베딩 이력",
+      "reference": "Table S3",
+      "definition": "1-dot(eA,eB)/(norm(eA)*norm(eB))",
+      "missing": {
+        "train": 0.0299625468164794,
+        "valid": 0.0410958904109589,
+        "test": 0.0708955223880597
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "embedding_cosine_change_stage1_to2",
+      "group": "임베딩 이력",
+      "reference": "Table S3",
+      "definition": "1-dot(eA,eB)/(norm(eA)*norm(eB))",
+      "missing": {
+        "train": 0.06741573033707865,
+        "valid": 0.1050228310502283,
+        "test": 0.1044776119402985
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "embedding_cosine_change_stage2_to3",
+      "group": "임베딩 이력",
+      "reference": "Table S3",
+      "definition": "1-dot(eA,eB)/(norm(eA)*norm(eB))",
+      "missing": {
+        "train": 0.20474406991260924,
+        "valid": 0.2785388127853881,
+        "test": 0.30223880597014924
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "embedding_cosine_change_stage3_to4",
+      "group": "임베딩 이력",
+      "reference": "Table S3",
+      "definition": "1-dot(eA,eB)/(norm(eA)*norm(eB))",
+      "missing": {
+        "train": 0.6054931335830213,
+        "valid": 0.593607305936073,
+        "test": 0.6082089552238806
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "embedding_l2_change_stage0_to1",
+      "group": "임베딩 이력",
+      "reference": "Table S3",
+      "definition": "norm(eB-eA,2)",
+      "missing": {
+        "train": 0.0299625468164794,
+        "valid": 0.0410958904109589,
+        "test": 0.0708955223880597
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "embedding_l2_change_stage1_to2",
+      "group": "임베딩 이력",
+      "reference": "Table S3",
+      "definition": "norm(eB-eA,2)",
+      "missing": {
+        "train": 0.06741573033707865,
+        "valid": 0.1050228310502283,
+        "test": 0.1044776119402985
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "embedding_l2_change_stage2_to3",
+      "group": "임베딩 이력",
+      "reference": "Table S3",
+      "definition": "norm(eB-eA,2)",
+      "missing": {
+        "train": 0.20474406991260924,
+        "valid": 0.2785388127853881,
+        "test": 0.30223880597014924
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "embedding_l2_change_stage3_to4",
+      "group": "임베딩 이력",
+      "reference": "Table S3",
+      "definition": "norm(eB-eA,2)",
+      "missing": {
+        "train": 0.6054931335830213,
+        "valid": 0.593607305936073,
+        "test": 0.6082089552238806
+      },
+      "used": {
+        "current": 0,
+        "current_env": 0,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "capped_gdd_cum",
+      "group": "환경",
+      "reference": "Table S2",
+      "definition": "센서 관측 시작부터 직전 완료일까지 capped GDD의 누적합",
+      "missing": {
+        "train": 0.016229712858926344,
+        "valid": 0.0182648401826484,
+        "test": 0.03731343283582089
+      },
+      "used": {
+        "current": 0,
+        "current_env": 1,
+        "current_history": 0,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "capped_gdd_day",
+      "group": "환경",
+      "reference": "Table S2",
+      "definition": "직전 완료일 max(min(분 관측의 일평균 기온, 23) − 5, 0)",
+      "missing": {
+        "train": 0.016229712858926344,
+        "valid": 0.0182648401826484,
+        "test": 0.03731343283582089
+      },
+      "used": {
+        "current": 0,
+        "current_env": 1,
+        "current_history": 0,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "past_7d_capped_gdd_sum",
+      "group": "환경",
+      "reference": "Table S2",
+      "definition": "촬영일 직전 7일 중 관측 가능한 날의 capped GDD 합",
+      "missing": {
+        "train": 0.016229712858926344,
+        "valid": 0.0182648401826484,
+        "test": 0.03731343283582089
+      },
+      "used": {
+        "current": 0,
+        "current_env": 1,
+        "current_history": 0,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "heat_hours_28_ratio",
+      "group": "환경",
+      "reference": "Table S2",
+      "definition": "직전 완료일 유효 시간 중 시간평균 기온 >28°C 비율",
+      "missing": {
+        "train": 0.016229712858926344,
+        "valid": 0.0182648401826484,
+        "test": 0.03731343283582089
+      },
+      "used": {
+        "current": 0,
+        "current_env": 1,
+        "current_history": 0,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "heat_degree_hours_28",
+      "group": "환경",
+      "reference": "Table S2",
+      "definition": "직전 완료일 유효 시간의 max(시간평균 기온 − 28, 0) 합",
+      "missing": {
+        "train": 0.016229712858926344,
+        "valid": 0.0182648401826484,
+        "test": 0.03731343283582089
+      },
+      "used": {
+        "current": 0,
+        "current_env": 1,
+        "current_history": 0,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "vpd_hours_ratio_1_8",
+      "group": "환경",
+      "reference": "Table S2",
+      "definition": "직전 완료일 유효 시간 중 시간평균 VPD ≥1.8 kPa 비율",
+      "missing": {
+        "train": 0.016229712858926344,
+        "valid": 0.0182648401826484,
+        "test": 0.03731343283582089
+      },
+      "used": {
+        "current": 0,
+        "current_env": 1,
+        "current_history": 0,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "vpd_degree_hours_1_8",
+      "group": "환경",
+      "reference": "Table S2",
+      "definition": "직전 완료일 유효 시간의 max(시간평균 VPD − 1.8, 0) 합",
+      "missing": {
+        "train": 0.016229712858926344,
+        "valid": 0.0182648401826484,
+        "test": 0.03731343283582089
+      },
+      "used": {
+        "current": 0,
+        "current_env": 1,
+        "current_history": 0,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "hot_dry_load_28_1_8",
+      "group": "환경",
+      "reference": "Table S2",
+      "definition": "직전 완료일 같은 시간의 기온 초과량 × VPD 초과량을 합산",
+      "missing": {
+        "train": 0.016229712858926344,
+        "valid": 0.0182648401826484,
+        "test": 0.03731343283582089
+      },
+      "used": {
+        "current": 0,
+        "current_env": 1,
+        "current_history": 0,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "past_7d_hot_dry_load_sum",
+      "group": "환경",
+      "reference": "Table S2",
+      "definition": "촬영일 직전 7일 중 관측 가능한 날의 복합 부하 합",
+      "missing": {
+        "train": 0.016229712858926344,
+        "valid": 0.0182648401826484,
+        "test": 0.03731343283582089
+      },
+      "used": {
+        "current": 0,
+        "current_env": 1,
+        "current_history": 0,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "daily_average_ec",
+      "group": "환경",
+      "reference": "Table S2",
+      "definition": "직전 완료일 유효 분 관측의 평균 EC (mS/cm)",
+      "missing": {
+        "train": 0.016229712858926344,
+        "valid": 0.0182648401826484,
+        "test": 0.03731343283582089
+      },
+      "used": {
+        "current": 0,
+        "current_env": 1,
+        "current_history": 0,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "water_air_gap_day",
+      "group": "환경",
+      "reference": "Table S2",
+      "definition": "직전 완료일 주간 유효 분 관측의 평균 수온 − 평균 기온 (°C)",
+      "missing": {
+        "train": 0.016229712858926344,
+        "valid": 0.0182648401826484,
+        "test": 0.03731343283582089
+      },
+      "used": {
+        "current": 0,
+        "current_env": 1,
+        "current_history": 0,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "water_air_gap_day_abs",
+      "group": "환경",
+      "reference": "Table S2",
+      "definition": "직전 완료일 주간 평균 수온−기온 차이의 절댓값 (°C)",
+      "missing": {
+        "train": 0.016229712858926344,
+        "valid": 0.0182648401826484,
+        "test": 0.03731343283582089
+      },
+      "used": {
+        "current": 0,
+        "current_env": 1,
+        "current_history": 0,
+        "stacking": 1,
+        "direct": 1,
+        "residual": 1
+      }
+    },
+    {
+      "column": "pred_weight_cnn",
+      "group": "현재 생체중 CNN",
+      "reference": "§2.5.3 / Table 2",
+      "definition": "현재 이미지의 A-step 저장 생체중 예측 (g). Stacking 입력 및 Residual 복원에 사용",
+      "missing": {
+        "train": 0.0,
+        "valid": 0.0,
+        "test": 0.0
+      },
+      "used": {
+        "current": 1,
+        "current_env": 1,
+        "current_history": 1,
+        "stacking": 1,
+        "direct": 0,
+        "residual": 0
+      }
+    }
+  ],
+  "sources": {
+    "september_config": {
+      "path": "training_evaluation_contract.json",
+      "sha256": "9f2fdff62c7aa55d5044f436c041938fc02ded1a4b562702d2d274ec03d770f7"
+    },
+    "september_completion": {
+      "path": "DATA_PREPARATION_COMPLETE.json",
+      "sha256": "62cab1141321f6dd049706d7dab16e5f1da34075742e12134ccfd7a67d7e22e5"
+    },
+    "features": {
+      "path": "feature_lists_454columns.json",
+      "sha256": "c332b5172e8578021af6e097ef2062fa2374dd9418597f3bf68ecc82535d9cc3"
+    },
+    "groups": {
+      "path": "ablation_groups_454columns.json",
+      "sha256": "397d8078cfbda0245b7d92b4198b1f5e5917706db649b30a4c4a90feb77e3d62"
+    },
+    "schema": {
+      "path": "feature_schema_454columns.csv",
+      "sha256": "3c8ec5ea843479efc5857fcdd4ad4437864da6e7bb5faf0b707e6c37a10b1594"
+    },
+    "train": {
+      "path": "train_454columns.npz",
+      "sha256": "8620fea24a977d3c648b86d7d8e0cae3c48f66a13309a8d231dd78a11eeb3e57"
+    },
+    "valid": {
+      "path": "valid_454columns.npz",
+      "sha256": "c9eb12fb29d1dee92df45541cff802688c109a848c1ec8f0f2305e3745748872"
+    },
+    "test": {
+      "path": "test_454columns.npz",
+      "sha256": "09727f39dce799f05823b2863970581532344e7a1d47ca89d625abb39cdcf0cf"
+    },
+    "metadata": {
+      "path": "all_rows_metadata.csv",
+      "sha256": "15f25400d57978fb1c42d913e711dba50a47c084a1b01ea57e4096518f92ef8f"
+    },
+    "top_manifest": {
+      "path": "current_manifest.csv",
+      "sha256": "1dce205d2ff3a82b0dc7f941c712fdf1de0da08faf70f9ac8c0b79da06138fbb"
+    },
+    "lineage": {
+      "path": "row_lineage_and_cutoff.csv",
+      "sha256": "f19401316f49c0644bb82ef490b214a1fa5eb5fd305186b436b66b6f999f7731"
+    },
+    "recomputed_cnn": {
+      "path": "current_A_replay.csv",
+      "sha256": "0eccef8e08959e0729d0a258b7b3708bd320e516919c93652b11d54d009e21a3"
+    },
+    "minute_sensor": {
+      "path": "1. minute매칭_env_minute_clean_0319_0504.xlsx",
+      "sha256": "99ecb8da37d0a47190f38e4a4187661bd44829e77f9a21a71c7f1ae63cf5eb8d"
+    },
+    "hourly_sensor": {
+      "path": "2. hourly매칭_env_hourly_summary_0319_0504.xlsx",
+      "sha256": "7e8133c51cc42bb172ac38406c1933b4194bab9cd6309253253b4d5169de4132"
+    },
+    "appendix": {
+      "path": "Lettuce harvest decision_submaterial_final_Yeonjincho.docx",
+      "sha256": "7ee59e7e9cf605387391220199610ef742597088d63b34783a721f0c89e7b5b2"
+    },
+    "before_predictions": {
+      "path": "current_predictions.csv",
+      "sha256": "222af3209e2e98c4c818aaa2fb1ab15ef7acfb10ee4601740415dcacfe5687ba"
+    }
+  },
+  "outputs": {
+    "design": {
+      "path": "design.npz",
+      "sha256": "dcb3790376da673ac848972633616a7681299b4bddc80b7e441d0a5adaf64b37"
+    },
+    "predictions": {
+      "path": "predictions.csv",
+      "sha256": "a003f009c8d2c7d437c016d8c6fb645b8d95ecab415e53610612846d31f25faa"
+    }
+  },
+  "script_sha256": "5cd1e8d2d83e75b2e9d7b514739095e54dc7eb5233893b074ae586d41749c9ab"
+}

@@ -1,0 +1,460 @@
+{
+  "frame": "bed45_20260412_082302_cam0_rf.jpg",
+  "raw_path": "bed45_20260412_082302_cam0_rf.jpg",
+  "raw_sha256": "ecebce0ed446a145b6a46d8033f9967c4987a2d3abe6150baf78472d15cfcb45",
+  "grid": {
+    "rows": 2,
+    "cols": 6,
+    "visualization_only": true,
+    "roi": [
+      675,
+      619,
+      1789,
+      565
+    ]
+  },
+  "historical": {
+    "anchor_archive": "D:\\Googledrive\\newfolder\\양상추사진\\양상추_테라웨이브\\RGB_윗면\\2. ROI_BOX\\2작기\\1. anchor 이후\\ver0_cam0.zip",
+    "anchor_csv_member": "ver0_cam0/260306-260412 변경후/per_image_results_anchor_v3.csv",
+    "slot_csv": "D:\\Googledrive\\newfolder\\양상추사진\\양상추_테라웨이브\\RGB_윗면\\2. ROI_BOX\\2작기\\3. slot center 이후\\ver0_cam0\\260306-260412 변경후\\slot_center_map_all.csv",
+    "crop_archive": "D:\\Googledrive\\newfolder\\양상추사진\\양상추_테라웨이브\\RGB_윗면\\3. ROI_LETTUCE\\2작기\\ver1_cam0.zip",
+    "crop_csv_member": "ver1_cam0/260306-260412 변경후/crop_save_results.csv",
+    "seg_csv_member": "ver1_cam0/260306-260412 변경후/seg_objects_all.csv",
+    "roi": [
+      675,
+      619,
+      1789,
+      565
+    ],
+    "roi_registration": [
+      {
+        "slot": "b1",
+        "member": "ver1_cam0/260306-260412 변경후/crops/bed45/bed45_20260412_082302_cam0_rf_b1_p01.png",
+        "roi_origin": [
+          675.3761142189443,
+          618.7370319822638
+        ],
+        "matches": 48,
+        "inliers": 48,
+        "median_inlier_residual_px": 0.078,
+        "scale": 0.999726,
+        "tx_px": 1148.137,
+        "ty_px": 827.927
+      },
+      {
+        "slot": "b2",
+        "member": "ver1_cam0/260306-260412 변경후/crops/bed45/bed45_20260412_082302_cam0_rf_b2_p01.png",
+        "roi_origin": [
+          675.898501887676,
+          619.1888689619816
+        ],
+        "matches": 35,
+        "inliers": 32,
+        "median_inlier_residual_px": 0.1,
+        "scale": 0.999223,
+        "tx_px": 1489.243,
+        "ty_px": 830.111
+      },
+      {
+        "slot": "b4",
+        "member": "ver1_cam0/260306-260412 변경후/crops/bed45/bed45_20260412_082302_cam0_rf_b4_p01.png",
+        "roi_origin": [
+          674.8862698035275,
+          618.0472705890114
+        ],
+        "matches": 31,
+        "inliers": 30,
+        "median_inlier_residual_px": 0.09,
+        "scale": 1.000215,
+        "tx_px": 2119.076,
+        "ty_px": 854.841
+      },
+      {
+        "slot": "t1",
+        "member": "ver1_cam0/260306-260412 변경후/crops/bed45/bed45_20260412_082302_cam0_rf_t1_p01.png",
+        "roi_origin": [
+          675.8714976255822,
+          619.6069236202567
+        ],
+        "matches": 33,
+        "inliers": 33,
+        "median_inlier_residual_px": 0.103,
+        "scale": 0.998702,
+        "tx_px": 1168.232,
+        "ty_px": 619.332
+      },
+      {
+        "slot": "t3",
+        "member": "ver1_cam0/260306-260412 변경후/crops/bed45/bed45_20260412_082302_cam0_rf_t3_p01.png",
+        "roi_origin": [
+          674.8857987427198,
+          618.8049045757555
+        ],
+        "matches": 29,
+        "inliers": 29,
+        "median_inlier_residual_px": 0.111,
+        "scale": 1.000115,
+        "tx_px": 1779.013,
+        "ty_px": 618.957
+      }
+    ],
+    "anchor_image_name": "crop_bed45_20260412_082302_cam0_rf.jpg",
+    "anchor_source": "detected_v2",
+    "anchors": {
+      "p1": [
+        776.9192504882812,
+        772.310546875
+      ],
+      "p2": [
+        1055.8780822753906,
+        765.8064880371094
+      ],
+      "p3": [
+        1027.6666564941406,
+        1036.6666564941406
+      ],
+      "p4": [
+        729.4625968933105,
+        1033.4370422363281
+      ]
+    },
+    "assigned": {
+      "b1": {
+        "prior": [
+          1331.8347972869874,
+          1039.9608630371094
+        ],
+        "seg": [
+          1356.1330548184949,
+          1026.8386834528312
+        ],
+        "archive_seg_id": "5",
+        "qc_status": "assigned"
+      },
+      "b2": {
+        "prior": [
+          1647.931100463867,
+          1043.3842541503907
+        ],
+        "seg": [
+          1681.5054502544435,
+          1012.3874327015267
+        ],
+        "archive_seg_id": "3",
+        "qc_status": "assigned"
+      },
+      "b3": {
+        "prior": [
+          1964.0274036407473,
+          1046.807645263672
+        ],
+        "seg": [
+          2004.1372605751983,
+          1020.3443473564416
+        ],
+        "archive_seg_id": "1",
+        "qc_status": "assigned"
+      },
+      "b4": {
+        "prior": [
+          2280.123706817627,
+          1050.2310363769532
+        ],
+        "seg": [
+          2280.953433004459,
+          1012.5503702358615
+        ],
+        "archive_seg_id": "0",
+        "qc_status": "assigned"
+      },
+      "t1": {
+        "prior": [
+          1340.4160906982422,
+          759.1723480224609
+        ],
+        "seg": [
+          1353.964904245755,
+          749.2184112767798
+        ],
+        "archive_seg_id": "2",
+        "qc_status": "assigned"
+      },
+      "t2": {
+        "prior": [
+          1636.1124523925782,
+          752.2780456542969
+        ],
+        "seg": [
+          1664.1826607453177,
+          754.6738366480015
+        ],
+        "archive_seg_id": "4",
+        "qc_status": "assigned"
+      },
+      "t3": {
+        "prior": [
+          1931.808814086914,
+          745.3837432861328
+        ],
+        "seg": [
+          1953.2046361116895,
+          758.7267994168816
+        ],
+        "archive_seg_id": "6",
+        "qc_status": "assigned"
+      },
+      "t4": {
+        "prior": [
+          2227.50517578125,
+          738.4894409179688
+        ],
+        "seg": [
+          2225.2255662751677,
+          764.0353397651006
+        ],
+        "archive_seg_id": "8",
+        "qc_status": "assigned"
+      }
+    }
+  },
+  "paper": {
+    "source_audit": "D:\\Googledrive\\양상추 분류모델\\관련논문\\8안(Machine vision and application용 수정)\\추가 실험\\1. Tracking\\261121_Bed45_배정대조\\Bed45_slot_evidence.json",
+    "status": "CAM0_SLOT_MAP_OK",
+    "slots": [
+      {
+        "slot": "t1",
+        "state": "NO_SEG_PRIOR_CELL",
+        "evidence": "hole",
+        "prior": [
+          730.08,
+          766.61
+        ],
+        "seg": null,
+        "legacy": "t1",
+        "registration": "RegStatus.CONFIRMED",
+        "flags": "",
+        "prior_ref_x": 730.27,
+        "seg_ref_x": null
+      },
+      {
+        "slot": "b1",
+        "state": "NO_SEG_PRIOR_CELL",
+        "evidence": "hole",
+        "prior": [
+          730.08,
+          1037.58
+        ],
+        "seg": null,
+        "legacy": "b1",
+        "registration": "RegStatus.CONFIRMED",
+        "flags": "",
+        "prior_ref_x": 730.32,
+        "seg_ref_x": null
+      },
+      {
+        "slot": "t2",
+        "state": "NO_SEG_PRIOR_CELL",
+        "evidence": "hole",
+        "prior": [
+          1016.22,
+          773.17
+        ],
+        "seg": null,
+        "legacy": "t2",
+        "registration": "RegStatus.CONFIRMED",
+        "flags": "",
+        "prior_ref_x": 1016.6,
+        "seg_ref_x": null
+      },
+      {
+        "slot": "b2",
+        "state": "NO_SEG_PRIOR_CELL",
+        "evidence": "hole",
+        "prior": [
+          1016.22,
+          1027.55
+        ],
+        "seg": null,
+        "legacy": "b2",
+        "registration": "RegStatus.CONFIRMED",
+        "flags": "",
+        "prior_ref_x": 1016.65,
+        "seg_ref_x": null
+      },
+      {
+        "slot": "t3",
+        "state": "SEG_ASSIGNED",
+        "evidence": "lettuce_seg",
+        "prior": [
+          1302.36,
+          779.73
+        ],
+        "seg": [
+          1354.53,
+          741.77
+        ],
+        "legacy": "t3",
+        "registration": "RegStatus.CONFIRMED",
+        "flags": "",
+        "prior_ref_x": 1302.94,
+        "seg_ref_x": 1355.14
+      },
+      {
+        "slot": "b3",
+        "state": "SEG_ASSIGNED",
+        "evidence": "lettuce_seg",
+        "prior": [
+          1302.37,
+          1017.52
+        ],
+        "seg": [
+          1355.83,
+          1026.38
+        ],
+        "legacy": "b3",
+        "registration": "RegStatus.CONFIRMED",
+        "flags": "",
+        "prior_ref_x": 1303.0,
+        "seg_ref_x": 1356.49
+      },
+      {
+        "slot": "t4",
+        "state": "SEG_ASSIGNED",
+        "evidence": "lettuce_seg",
+        "prior": [
+          1588.5,
+          786.3
+        ],
+        "seg": [
+          1664.45,
+          746.45
+        ],
+        "legacy": "t4",
+        "registration": "RegStatus.CONFIRMED",
+        "flags": "",
+        "prior_ref_x": 1589.27,
+        "seg_ref_x": 1665.27
+      },
+      {
+        "slot": "b4",
+        "state": "SEG_ASSIGNED",
+        "evidence": "hole+lettuce",
+        "prior": [
+          1588.51,
+          1007.49
+        ],
+        "seg": [
+          1679.94,
+          1011.55
+        ],
+        "legacy": "b4",
+        "registration": "RegStatus.CONFIRMED",
+        "flags": "",
+        "prior_ref_x": 1589.33,
+        "seg_ref_x": 1680.82
+      },
+      {
+        "slot": "t5",
+        "state": "SEG_ASSIGNED",
+        "evidence": "lettuce_seg",
+        "prior": [
+          1874.64,
+          792.86
+        ],
+        "seg": [
+          1954.4,
+          754.18
+        ],
+        "legacy": "t5",
+        "registration": "RegStatus.CONFIRMED",
+        "flags": "",
+        "prior_ref_x": 1875.61,
+        "seg_ref_x": 1955.42
+      },
+      {
+        "slot": "b5",
+        "state": "SEG_ASSIGNED",
+        "evidence": "lettuce_seg",
+        "prior": [
+          1874.65,
+          997.46
+        ],
+        "seg": [
+          2004.17,
+          1015.77
+        ],
+        "legacy": "b5",
+        "registration": "RegStatus.CONFIRMED",
+        "flags": "",
+        "prior_ref_x": 1875.66,
+        "seg_ref_x": 2005.27
+      },
+      {
+        "slot": "t6",
+        "state": "NO_SEG_PRIOR_CELL",
+        "evidence": "template",
+        "prior": [
+          2160.79,
+          799.43
+        ],
+        "seg": null,
+        "legacy": "t6",
+        "registration": "RegStatus.CONFIRMED",
+        "flags": "",
+        "prior_ref_x": 2161.95,
+        "seg_ref_x": null
+      },
+      {
+        "slot": "b6",
+        "state": "SEG_ASSIGNED",
+        "evidence": "lettuce_seg",
+        "prior": [
+          2160.79,
+          987.43
+        ],
+        "seg": [
+          2280.95,
+          1009.56
+        ],
+        "legacy": "b6",
+        "registration": "RegStatus.CONFIRMED",
+        "flags": "",
+        "prior_ref_x": 2161.99,
+        "seg_ref_x": 2282.24
+      },
+      {
+        "slot": "t7",
+        "state": "NO_SEG_PRIOR_CELL",
+        "evidence": "hole",
+        "prior": [
+          2446.93,
+          805.99
+        ],
+        "seg": null,
+        "legacy": "t7",
+        "registration": "RegStatus.CONFIRMED",
+        "flags": "",
+        "prior_ref_x": 2448.29,
+        "seg_ref_x": null
+      },
+      {
+        "slot": "b7",
+        "state": "SEG_ASSIGNED",
+        "evidence": "lettuce_seg",
+        "prior": [
+          2446.93,
+          977.4
+        ],
+        "seg": [
+          2503.91,
+          1012.23
+        ],
+        "legacy": "b7",
+        "registration": "RegStatus.CONFIRMED",
+        "flags": "",
+        "prior_ref_x": 2448.32,
+        "seg_ref_x": 2505.35
+      }
+    ]
+  }
+}

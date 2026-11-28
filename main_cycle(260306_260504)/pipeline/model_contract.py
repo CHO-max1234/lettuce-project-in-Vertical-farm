@@ -1,136 +1,150 @@
-"""Validate C-step model inputs without loading images or running inference."""
-from pathlib import Path
-import json
+"""Validate the released E05 Blend and its prediction inputs."""
 
+import hashlib
+import json
+from pathlib import Path
+
+MODEL_TAG = 'e05_blend50'
+SEEDS = (260725, 260726, 260727)
 ENVIRONMENT_FEATURES = [
     'capped_gdd_cum', 'capped_gdd_day', 'past_7d_capped_gdd_sum',
     'heat_hours_28_ratio', 'heat_degree_hours_28', 'vpd_hours_ratio_1_8',
     'vpd_degree_hours_1_8', 'hot_dry_load_28_1_8', 'past_7d_hot_dry_load_sum',
-    'ec_mean', 'water_air_gap_day', 'water_air_gap_day_abs',
+    'daily_average_ec', 'water_air_gap_day', 'water_air_gap_day_abs',
 ]
-MODEL_ENVIRONMENT_FEATURES = [
-    'effective_gdd_cum', 'effective_gdd_day', 'gdd_loss_ratio',
-    'daily_env_penalty', 'past_7d_env_penalty_mean',
-    'heat_hours_28_ratio', 'heat_degree_hours_28',
-    'vpd_hours_ratio_1_8', 'vpd_degree_hours_1_8',
-    'hot_dry_load_28_1_8', 'past_7d_hot_dry_load_sum', 'ec_penalty',
-    'water_air_gap_day', 'water_air_gap_day_abs',
-    'past_7d_effective_gdd_sum', 'past_7d_gdd_loss_ratio_mean',
-]
-SHARED_ENVIRONMENT_FEATURES = [c for c in MODEL_ENVIRONMENT_FEATURES if c in ENVIRONMENT_FEATURES]
-UNAVAILABLE_ENVIRONMENT_FEATURES = [c for c in MODEL_ENVIRONMENT_FEATURES if c not in ENVIRONMENT_FEATURES]
-MODEL_ENVIRONMENT_POLICY = 'legacy16_nan_adapter'
 
 
-def align_model_environment(frame):
-    """Keep equivalent inputs and add unavailable frozen-model columns as NaN.
+def read_json(path):
+    return json.loads(path.read_text(encoding='utf-8-sig'))
 
-    Existing explicitly supplied legacy values are preserved for the separate
-    validation-cycle adapters. No aliases, zeros, means or penalties are inferred.
-    """
-    import numpy as np
-    import pandas as pd
-    result = frame.copy()
-    for name in MODEL_ENVIRONMENT_FEATURES:
-        if name not in result:
-            result[name] = np.nan
-        else:
-            result[name] = pd.to_numeric(result[name], errors='coerce')
-            result[name] = result[name].where(np.isfinite(result[name]), np.nan)
-    return result
+
+def file_digest(path):
+    digest = hashlib.sha256()
+    with path.open('rb') as source:
+        for block in iter(lambda: source.read(4 * 1024 * 1024), b''):
+            digest.update(block)
+    return digest.hexdigest()
 
 
 def environment_contract():
-    return dict(calculation_schema='manuscript12', model_schema='legacy16',
-                policy=MODEL_ENVIRONMENT_POLICY,
-                calculated_features=ENVIRONMENT_FEATURES,
-                model_features=MODEL_ENVIRONMENT_FEATURES,
-                shared_features=SHARED_ENVIRONMENT_FEATURES,
-                unavailable_features=UNAVAILABLE_ENVIRONMENT_FEATURES,
-                missing_value='NaN; handled by the unchanged frozen CatBoost models',
-                scope='Inference adapter; not a model retrained with 12 inputs')
+    return {
+        'schema': 'e05_manuscript12',
+        'features': ENVIRONMENT_FEATURES,
+        'daily_cutoff': 'Previous completed calendar day and preceding seven completed days',
+        'missing_value': 'NaN, handled by the released CatBoost fits',
+        'external_cycle_2': 'All 12 inputs missing',
+        'external_cycle_3': 'Observed temperature, humidity and EC. Both daytime water-air inputs missing.',
+    }
 
 
 def component_contracts(root):
-    """Read ordered feature lists and validate the frozen input schema for the declared NaN adapter."""
+    """Read the ordered 303/302 inputs and model hashes from the E05 receipt."""
+    root = Path(root)
+    receipt = root / 'run.json'
+    run = read_json(receipt)
+    if not run['complete'] or tuple(run['random_seeds']) != SEEDS:
+        raise ValueError('Unexpected E05 training receipt or seed list')
+    catalog = run['feature_catalog']
     result = {}
-    for mode in ('direct_stacking', 'residual'):
-        folder = Path(root) / mode
-        if not (folder / 'ensemble.json').is_file():
-            folder = Path(root) / ('454columns_' + mode)
-        path = folder / 'ensemble.json'
-        metadata = json.loads(path.read_text(encoding='utf-8-sig'))
-        names = metadata['features']
-        if not names or len(names) != len(set(names)):
-            raise ValueError(f'{mode}: empty or duplicate model feature names')
-        ordered_environment = [c for c in names if c in MODEL_ENVIRONMENT_FEATURES]
-        if ordered_environment != MODEL_ENVIRONMENT_FEATURES:
-            raise ValueError(f'{mode}: frozen legacy16 input names/order differ from the declared contract')
-        if any(c in names for c in set(ENVIRONMENT_FEATURES) - set(MODEL_ENVIRONMENT_FEATURES)):
-            raise ValueError(f'{mode}: unexpected mix of manuscript12 and legacy16 inputs')
-        if metadata.get('mode') != mode:
-            raise ValueError(f'Wrong component mode in {path}')
-        if not metadata.get('seeds'):
-            raise ValueError(f'No ensemble members in {path}')
-        result[mode] = (folder, metadata)
-    residual = result['residual'][1]['features']
-    stacking = result['direct_stacking'][1]['features']
-    if stacking != residual + ['pred_weight_cnn']:
-        raise ValueError('Stacking must use the residual feature order plus pred_weight_cnn')
+    for mode, tag, count in (('direct_stacking', 'stacking', 303), ('residual', 'residual', 302)):
+        features = [row['column'] for row in catalog if row['used'][tag]]
+        environment = [row['column'] for row in catalog if row['used'][tag] and row['group'] == '환경']
+        if len(features) != count or len(set(features)) != count or environment != ENVIRONMENT_FEATURES:
+            raise ValueError(f'{mode}: E05 feature catalog differs from the manuscript contract')
+        fits = {item['seed']: item for item in run['seed_results'] if item['tag'] == tag}
+        if set(fits) != set(SEEDS):
+            raise ValueError(f'{mode}: incomplete E05 model ensemble')
+        members = [fits[seed] for seed in SEEDS]
+        if any(member['features'] != count or member['model'] != f"{tag}_{member['seed']}.cbm"
+               for member in members):
+            raise ValueError(f'{mode}: invalid E05 model record')
+        result[mode] = (root / 'models', {
+            'features': features, 'seeds': members, 'receipt': receipt, 'catboost': run['catboost'],
+        })
+    if result['direct_stacking'][1]['features'] != result['residual'][1]['features'] + ['pred_weight_cnn']:
+        raise ValueError('E05 Stacking must add exactly the baseline CNN fresh-weight prediction')
     return result
 
 
-def inspect_artifacts(root, expected_model_tag='454columns_blend50'):
-    """Check bundled file integrity and report C-step compatibility separately.
+def validate_harvest_rule(path, original):
+    """Check the applied E05 rule against the archived validation selection."""
+    rule = read_json(path)
+    source = read_json(original)
+    choice = rule['selected']['fusion_selected']
+    source_choice = source['selected'][source['primary_rule']]
+    if (rule['weight_model'] != MODEL_TAG or rule['selection_split'] != 'valid'
+            or rule['test_read_for_selection'] is not False
+            or source['selection_split'] != 'valid' or source['test_read_for_selection'] is not False
+            or rule['target_definition'] != source['target_definition']
+            or rule['frozen_utc'] != source['frozen_utc']
+            or rule['threshold_source_sha256'] != file_digest(original)
+            or rule['threshold_source_weight_model'] != source['weight_model']
+            or choice['strategy'] != 'fusion_selected'
+            or (choice['p4_threshold'], choice['weight_threshold_g']) != (0.30, 120.0)
+            or any(choice[k] != source_choice[k] for k in ('p4_threshold', 'weight_threshold_g'))):
+        raise ValueError('The E05 harvest rule differs from the frozen validation thresholds')
+    return rule
 
-    This read-only check does not load model tensors, run inference or require
-    image/sensor/survey inputs. The calculation uses manuscript12; the frozen model retains legacy16
-    inputs through the explicitly declared missing-value adapter.
-    """
-    import hashlib
+
+def inspect_artifacts(root, expected_model_tag=MODEL_TAG, model_root=None, rule_path=None):
+    """Check the active pipeline artifacts without image inference or file writes."""
     root = Path(root).resolve()
-    manifest_path = root / 'manifest.json'
-    if not manifest_path.is_file():
-        return dict(status='FILES_INCOMPLETE', missing=['manifest.json'],
-                    mismatched=[], files_checked=0, pipeline_ready=False,
-                    model_inference=False, writes=0)
-    manifest = json.loads(manifest_path.read_text(encoding='utf-8-sig'))
+    main = Path(__file__).resolve().parents[1]
+    model_root = Path(model_root) if model_root is not None else main.parent / 'evaluation' / 'data' / 'mva' / 'e5'
+    rule_path = Path(rule_path) if rule_path is not None else main / 'artifacts' / 'mva_harvest_rule.json'
     missing, mismatched, seen = [], [], set()
     total_bytes = 0
+
+    def check(path, digest, size=None):
+        nonlocal total_bytes
+        path = path.resolve()
+        if not path.is_file():
+            missing.append(str(path))
+            return
+        actual_size = path.stat().st_size
+        total_bytes += actual_size
+        if (size is not None and actual_size != size) or file_digest(path) != digest:
+            mismatched.append(str(path))
+
+    manifest_path = root / 'manifest.json'
+    manifest = read_json(manifest_path) if manifest_path.is_file() else {'files': []}
+    if not manifest_path.is_file():
+        missing.append(str(manifest_path))
     for item in manifest['files']:
         name = item['path']
         path = (root / name).resolve()
         if not path.is_relative_to(root) or name in seen:
-            raise ValueError('Invalid or duplicate artifact path: ' + name)
+            raise ValueError(f'Invalid or duplicate artifact path: {name}')
         seen.add(name)
-        if not path.is_file():
-            missing.append(name)
-            continue
-        total_bytes += path.stat().st_size
-        digest = hashlib.sha256()
-        with path.open('rb') as stream:
-            for block in iter(lambda: stream.read(4 * 1024 * 1024), b''):
-                digest.update(block)
-        if path.stat().st_size != item['bytes'] or digest.hexdigest() != item['sha256']:
-            mismatched.append(name)
-    c_step = dict(packaged_model=manifest['packaged_c_model_tag'],
-                  packaged_environment_schema=manifest['packaged_c_environment_schema'],
-                  active_environment_schema=manifest['active_environment_schema'],
-                  inference_adapter=environment_contract())
+        if not name.startswith('c_step/'):
+            check(path, item['sha256'], item['bytes'])
+    counts, model_error = {}, None
     try:
-        components = component_contracts(root / 'c_step')
-        c_step.update(compatible=True, feature_counts={mode: len(meta['features'])
-                      for mode, (_, meta) in components.items()})
-    except (ValueError, KeyError, FileNotFoundError) as exc:
-        c_step.update(compatible=False, reason=str(exc))
-    rule_path = root / 'harvest_rule.json'
-    rule = json.loads(rule_path.read_text(encoding='utf-8-sig')) if rule_path.is_file() else {}
-    rule_tag = rule.get('weight_model')
-    harvest = dict(packaged_weight_model=rule_tag, expected_weight_model=expected_model_tag,
-                   compatible=rule_tag == expected_model_tag)
-    files_ok = bool(seen) and not missing and not mismatched
-    return dict(status='FILES_VERIFIED' if files_ok else 'FILES_INCOMPLETE',
-                files_checked=len(seen), total_bytes=total_bytes, missing=missing,
-                mismatched=mismatched, c_step=c_step, harvest_rule=harvest,
-                pipeline_ready=files_ok and c_step['compatible'] and harvest['compatible'],
-                model_inference=False, writes=0)
+        components = component_contracts(model_root)
+        for mode, (folder, metadata) in components.items():
+            counts[mode] = len(metadata['features'])
+            for item in metadata['seeds']:
+                check(folder / item['model'], item['model_sha256'])
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        model_error = str(exc)
+    rule_error = None
+    try:
+        if expected_model_tag != MODEL_TAG:
+            raise ValueError(f'Unexpected active Blend: {expected_model_tag}')
+        validate_harvest_rule(rule_path, root / 'harvest_rule.json')
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        rule_error = str(exc)
+
+    ready = bool(seen) and not (missing or mismatched or model_error or rule_error)
+    return dict(
+        status='FILES_VERIFIED' if ready else 'FILES_INCOMPLETE',
+        files_checked=sum(not name.startswith('c_step/') for name in seen) + (6 if counts else 0),
+        total_bytes=total_bytes, missing=missing, mismatched=mismatched, pipeline_ready=ready,
+        c_step=dict(model=MODEL_TAG, compatible=not model_error, feature_counts=counts,
+                    environment=environment_contract(), error=model_error),
+        harvest_rule=dict(compatible=not rule_error, error=rule_error),
+        classification=dict(standalone='single_refitted_reference', operational='five_paired_stage_weight_folds',
+                            matched_comparison='E07'),
+        model_inference=False, writes=0,
+    )
+

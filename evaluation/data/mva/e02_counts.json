@@ -1,0 +1,38 @@
+[
+  {
+    "n": 304,
+    "correct": 176,
+    "wrong": 0,
+    "usable": 147,
+    "method": "A",
+    "overlap_n": 189,
+    "overlap_correct": 98,
+    "archived_mask_capture_fraction": 0.6829,
+    "adjacent_pairs": 1512,
+    "anomalies": 411
+  },
+  {
+    "n": 304,
+    "correct": 119,
+    "wrong": 56,
+    "usable": null,
+    "method": "B",
+    "overlap_n": 189,
+    "overlap_correct": 67,
+    "archived_mask_capture_fraction": 0.9214,
+    "adjacent_pairs": 16648,
+    "anomalies": 3534
+  },
+  {
+    "n": 304,
+    "correct": 214,
+    "wrong": 22,
+    "usable": 198,
+    "method": "C",
+    "overlap_n": 189,
+    "overlap_correct": 140,
+    "archived_mask_capture_fraction": 1.0,
+    "adjacent_pairs": 95830,
+    "anomalies": 3819
+  }
+]

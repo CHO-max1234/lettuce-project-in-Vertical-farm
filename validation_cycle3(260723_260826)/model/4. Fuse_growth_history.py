@@ -89,7 +89,8 @@ def infer():
     out = OUTPUT_ROOT / ('run_' + s4.stamp())
     out.mkdir(parents=True, exist_ok=False)
     t = time.time()
-    report = dict(status='RUNNING', a_run=str(A_RUN), prepared=str(PREP), environment_run=str(ENV_RUN), source_hashes=hashes, model_training=False, selected='454columns_blend50', environment_policy='Explicit frozen17 asof; no EC calendar re-derivation, pH not added', history_policy='same season/bed/physical slot, latest actual observation per day <= capture timestamp', current_targets=89, fixed_evaluation_n=85)
+    report = dict(status='RUNNING', a_run=str(A_RUN), prepared=str(PREP), environment_run=str(ENV_RUN), source_hashes=hashes, model_training=False, selected=CYCLE.C_MODEL_TAG, environment_policy='Previous completed day, prior seven completed days and observed EC; daytime water-air inputs missing', history_policy='same season/bed/physical slot, latest actual observation per day <= capture timestamp', current_targets=89, fixed_evaluation_n=85)
+    report['prediction_role'] = adone['prediction_role']
     s4.js(out / 'started.json', report)
     shutil.copy2(__file__, out / '실행코드_보존.py')
     s4.js(out / 'feature_contract.json', dict(features={k: v[0] for (k, v) in models.items()}, environment=cm.ENV_COLS, common_embedding='fixed ImageNet B0 256 + frozen train-only PCA128', stage_probabilities='A fivefold mean; history-only recovery from same frozen A', output='three seeds per component; blend50=(direct_stacking+residual)/2; no added clipping', current_unavailable='all four A failures stay unavailable even if useful as past observations'))
@@ -132,6 +133,8 @@ def evaluate(out):
     assert truth.record_id.tolist() == [r['record_id'] for r in c[:89]]
     current = pd.DataFrame(c[:89])
     result = truth.copy()
+    result['heading_stage_source'] = 'single_refitted_reference'
+    result['harvest_stage_probability_source'] = 'five_paired_stage_weight_folds'
     for name in cm.EXTRA:
         result[name] = current[name].replace('', np.nan).to_numpy()
     for name in ['c_step_pred_weight_g', 'c_step_stacking_g', 'c_step_residual_g']:

@@ -10,7 +10,7 @@ import sys
 # --------------------------- USER PATHS ---------------------------
 PROJECT_ROOT = Path(__file__).resolve().parent
 MAIN_ROOT = Path(os.environ.get('LETTUCE_MAIN_ROOT', PROJECT_ROOT.parent / 'main_cycle(260306_260504)')).resolve()
-ARTIFACT_ROOT = MAIN_ROOT / 'artifacts'
+ARTIFACT_ROOT = Path(os.environ.get('LETTUCE_ARTIFACT_ROOT', MAIN_ROOT / 'artifacts')).resolve()
 DATA_ROOT = Path(os.environ.get('LETTUCE_S3_DATA_ROOT', PROJECT_ROOT / 'data')).resolve()
 OUTPUT_ROOT = Path(os.environ.get('LETTUCE_S3_OUTPUT_ROOT', PROJECT_ROOT / 'runs' / 'cycle3')).resolve()
 RAW_TOP_ROOT = DATA_ROOT / 'raw' / 'top'
@@ -29,10 +29,11 @@ BED_FRONT_MODEL = ARTIFACT_ROOT / 'segmentation' / 'bed_front.pt'
 PLANT_MODEL = ARTIFACT_ROOT / 'segmentation' / 'plant.pt'
 STAGE_MODEL = ARTIFACT_ROOT / 'cnn' / 'stage.pt'
 A_MODEL = ARTIFACT_ROOT / 'a_step'
-C_MODELS = ARTIFACT_ROOT / 'c_step'
+C_MODELS = Path(os.environ.get('LETTUCE_E5_MODEL_ROOT', MAIN_ROOT.parent / 'evaluation' / 'data' / 'mva' / 'e5')).resolve()
 PCA_FILE = ARTIFACT_ROOT / 'pca128_train_only.npz'
 BACKBONE_FILE = ARTIFACT_ROOT / 'efficientnet_b0.pth'
-HARVEST_RULE = ARTIFACT_ROOT / 'harvest_rule.json'
+LEGACY_HARVEST_RULE = ARTIFACT_ROOT / 'harvest_rule.json'
+HARVEST_RULE = MAIN_ROOT / 'artifacts' / 'mva_harvest_rule.json'
 OCR_MODEL_DIR = ARTIFACT_ROOT / 'ocr'
 
 # Existing dataset layout and field identifiers are retained for compatibility.
@@ -55,8 +56,8 @@ WORKERS = 4
 SEASON_ID = '3작기'
 SEASON_START = '2026-05-08'
 SEASON_END = '2026-06-20'
-C_MODEL_TAG = '454columns_blend50'
-ENVIRONMENT_SCHEMA = 'legacy16_all_missing_external_validation'
+C_MODEL_TAG = 'e05_blend50'
+ENVIRONMENT_SCHEMA = 'e05_all_12_inputs_missing'
 PREPROCESS_PROFILE = None
 EXPECTED_TARGETS = 32
 

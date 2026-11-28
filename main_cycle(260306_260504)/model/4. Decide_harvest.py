@@ -6,6 +6,8 @@ _CYCLE_ROOT = _Path(__file__).resolve().parents[1]
 if str(_CYCLE_ROOT) not in _sys.path:
     _sys.path.insert(0, str(_CYCLE_ROOT))
 import settings as CYCLE
+_sys.path.insert(0, str(_CYCLE_ROOT / 'pipeline'))
+from model_contract import validate_harvest_rule
 import argparse
 import csv
 import hashlib
@@ -57,7 +59,7 @@ def choose_c_run(explicit: Path | None) -> Path:
     return max(candidates, key=lambda p: p.name).resolve()
 
 def frozen_rule() -> tuple[float, float, dict]:
-    selection = read_json(SELECTION)
+    selection = validate_harvest_rule(SELECTION, CYCLE.LEGACY_HARVEST_RULE)
     require(selection.get('selection_split') == 'valid' and selection.get('test_read_for_selection') is False, 'D-step selection is not frozen on validation')
     require(selection.get('target_definition') == 'actual_stage == 4 AND fresh_weight_g >= 120', 'D-step target definition changed')
     require(selection.get('weight_model') == SELECTED_WEIGHT_MODEL, 'D-step selected weight model differs')
@@ -162,7 +164,7 @@ def export(run: Path, target: Path, csv_path: Path, prob_path: Path, n: int, p4_
     require(stats['harvest'] + stats['not_harvest'] == stats['predicted'], 'D-step decision counts differ')
     return stats
 
-def main() -> None:
+def main(argv=None) -> Path | None:
     global SUPPORTED_SEASON, MODEL_SCOPE, SELECTION
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--c-run', type=Path, help='main: C-step run. Output run')
@@ -171,7 +173,7 @@ def main() -> None:
     parser.add_argument('--model-scope', default=MODEL_SCOPE)
     parser.add_argument('--selection', type=Path, default=SELECTION)
     parser.add_argument('--check', action='store_true', help='main: Input')
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     (SUPPORTED_SEASON, MODEL_SCOPE, SELECTION) = (args.season_id, args.model_scope, args.selection)
     (p4_limit, weight_limit, frozen) = frozen_rule()
     run = choose_c_run(args.c_run)
@@ -181,9 +183,9 @@ def main() -> None:
         return
     output_dir = args.output_dir / ('run_' + datetime.now().strftime('%Y%m%d_%H%M%S_%f'))
     output_dir.mkdir(parents=True, exist_ok=False)
-    sources = [run / 'completion.json', csv_path, prob_path, SELECTION]
+    sources = [run / 'completion.json', csv_path, prob_path, SELECTION, CYCLE.LEGACY_HARVEST_RULE]
     hashes = {str(path): sha256(path) for path in sources}
-    info = {'status': 'RUNNING', 'c_run': str(run), 'source_hashes': hashes, 'script_sha256': sha256(Path(__file__)), 'frozen_selection_utc': frozen['frozen_utc'], 'selected_weight_model': SELECTED_WEIGHT_MODEL, 'p4_threshold': p4_limit, 'weight_threshold_g': weight_limit, 'prediction_role': 'operational_ensemble_not_oof', 'stage_source': 'C-step stage_probabilities.npy: A-step five-fold mean', 'label_policy': 'No human labels or measured weights in operational input', 'scope': MODEL_SCOPE, 'season_id': SUPPORTED_SEASON, 'c_step_input': done.get('a_step_input'), 'started_utc': datetime.now(timezone.utc).isoformat()}
+    info = {'status': 'RUNNING', 'c_run': str(run), 'source_hashes': hashes, 'script_sha256': sha256(Path(__file__)), 'frozen_selection_utc': frozen['frozen_utc'], 'threshold_source_weight_model': frozen['threshold_source_weight_model'], 'selected_weight_model': SELECTED_WEIGHT_MODEL, 'p4_threshold': p4_limit, 'weight_threshold_g': weight_limit, 'prediction_role': 'operational_ensemble_not_oof', 'stage_source': 'C-step stage_probabilities.npy: A-step five-fold mean', 'label_policy': 'No human labels or measured weights in operational input', 'scope': MODEL_SCOPE, 'season_id': SUPPORTED_SEASON, 'c_step_input': done.get('a_step_input'), 'started_utc': datetime.now(timezone.utc).isoformat()}
     write_json(output_dir / 'started.json', info)
     try:
         target = output_dir / '01_D_step_harvest_decisions.csv'
@@ -192,7 +194,8 @@ def main() -> None:
             require(sha256(path) == hashes[str(path)], f'Source changed during execution: {path}')
         info.update(status='COMPLETE_WITH_ROW_ERRORS' if stats['unavailable'] else 'COMPLETE', counts=stats, output_sha256=sha256(target), completed_utc=datetime.now(timezone.utc).isoformat())
         write_json(output_dir / 'completion.json', info)
-        print('main: D-step :', output_dir, flush=True)
+        print('D-step:', output_dir, flush=True)
+        return output_dir
     except BaseException as exc:
         write_json(output_dir / 'failure.json', {'status': 'FAILED', 'error': str(exc), 'traceback': traceback.format_exc()})
         raise
