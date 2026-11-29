@@ -22,7 +22,9 @@ Notes. The orange line marks the left rail used as a reference for slot numberin
 
 ## Figure 5
 
-Temporal tracking of an individual lettuce plant across cultivation stages using extracted image crops.
+Archived lettuce image crops from Bed 14 across cultivation stages.
+
+Note. The source records identify slot `t3` in the first panel and slot `b3` in the following three panels. The first three date labels differ from the recorded capture dates. See the [Figure 5 source crops](Index.md#figure-5-source-crops).
 
 ## Figure 6
 

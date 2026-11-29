@@ -6,7 +6,7 @@
 | Fig. 2 | Figure 2 | [Figure 2.cjs](code/Figure%202.cjs) | Editable diagrams.net source. Review the final wording of the preprocessing and model inputs. |
 | Fig. 3 | Figure 3 | [Figure 3.py](code/Figure%203.py) | Three original camera views and manuscript placement coordinates. |
 | Fig. 4 | Figure 4 | [Figure 4.py](code/Figure%204.py) | Frozen example. The default is the clean overlay. Use --debug-header for the archived header. |
-| Fig. 5 | Figure 5 | [Figure 5.py](code/Figure%205.py) | Original PowerPoint photo composition. Archived plant identity is unverified. |
+| Fig. 5 | Figure 5 | [Figure 5.py](code/Figure%205.py) | Archived PowerPoint composition. See the [verified source crops and date labels](#figure-5-source-crops). |
 | Fig. 6 | Figure 6 | [Figure 6.py](code/Figure%206.py) | Archived representative photographs and layout code. |
 | Fig. 7 | Figure 7 | [Figure 7.py](code/Figure%207.py) | Retained manuscript analysis. |
 | Fig. 8 | Figure 8 | [Figure 8.py](code/Figure%208.py) | Retained manuscript analysis. |
@@ -26,3 +26,14 @@
 | Fig. S11 | Figure S11 | [Figure S11.mjs](code/Figure%20S11.mjs) | Archived English website capture. Recapture uses the source website build. |
 | Fig. S12 | Figure S12 | [Figure S12.py](code/Figure%20S12.py) | Cycle 2 growth QC. |
 | Fig. S13 | Figure S13 | [Figure S13.py](code/Figure%20S13.py) | Cycle 3 growth QC. |
+
+## Figure 5 source crops
+
+The four photos embedded in the archived PowerPoint slide match the saved CAM0 crops from Bed 14 byte for byte. Panel numbers run from left to right.
+
+| Panel | Date label in the figure | Recorded capture date | Recorded slot | Archived crop filename |
+| --- | --- | --- | --- | --- |
+| 1 | `260314` | 2026-03-20 | `t3` | `bed14_20260320_110024_cam0_rf__t3.png` |
+| 2 | `260401` | 2026-03-24 | `b3` | `bed14_20260324_141123_cam0_rf__b3.png` |
+| 3 | `260420` | 2026-04-11 | `b3` | `bed14_20260411_190109_cam0_rf__b3.png` |
+| 4 | `260504` | 2026-05-04 | `b3` | `bed14_20260504_042123_cam0_rf__b3.png` |
